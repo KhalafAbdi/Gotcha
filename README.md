@@ -1,5 +1,7 @@
 # Gotcha
 
+**Play it at [gotcha.jngl.dk](https://gotcha.jngl.dk)**
+
 Party games for a team in the same room, with no ads and no accounts. One person makes a room, everyone else joins
 from their own phone or laptop with a four-letter code, and the host picks what to play.
 
