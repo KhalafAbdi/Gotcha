@@ -1,0 +1,160 @@
+/* Bluff: scores down the left, the question and answers big beside them */
+.bluff-body {
+  flex: 1; min-height: 0; display: grid; gap: 20px;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-areas: "scores main";
+}
+.bluff-main {
+  grid-area: main; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 22px;
+  overflow-y: auto; scrollbar-width: none; padding: 4px 4px 8px;
+}
+.game .bluff-score-you { border-color: var(--line-strong); }
+
+/* The question */
+.bluff-top { position: relative; }
+.bluff-top .timer { position: absolute; top: 0; right: 0; }
+.bluff-question { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 8px 84px 0; }
+.bluff-ask { font-size: 18px; font-weight: 700; color: var(--muted); }
+.bluff-word {
+  margin: 0; font: 800 clamp(48px, 7vw, 104px) / 1 var(--display); letter-spacing: -0.045em; color: var(--sky);
+  overflow-wrap: anywhere;
+}
+.bluff-sentence {
+  margin: 0; max-width: 30ch; font: 800 clamp(28px, 3.3vw, 50px) / 1.18 var(--display); letter-spacing: -0.03em;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.bluff-blank {
+  display: inline-block; width: 3.2em; height: 0.9em; margin: 0 0.18em; vertical-align: -0.12em;
+  border-bottom: 0.09em solid var(--sky); border-radius: 2px;
+}
+.bluff-filled { color: var(--lime); animation: bluff-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); display: inline-block; }
+.bluff-truth-line { max-width: 34ch; font: 800 clamp(22px, 2.4vw, 32px) / 1.2 var(--display); color: var(--lime); animation: bluff-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.bluff-question-small { gap: 6px; }
+.bluff-question-small .bluff-ask { font-size: 15px; }
+.bluff-question-small .bluff-word { font-size: clamp(36px, 4.4vw, 64px); }
+.bluff-question-small .bluff-sentence { font-size: clamp(22px, 2.2vw, 34px); }
+
+.bluff-hint { font-size: 15px; font-weight: 700; color: var(--muted); }
+.bluff-hint-strong { color: var(--text); }
+.bluff-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+
+/* Writing */
+.bluff-write { width: min(680px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.bluff-write-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bluff-write-title { font: 800 26px / 1.1 var(--display); letter-spacing: -0.02em; }
+.bluff-field { min-height: 0; resize: none; padding: 16px 18px; border-radius: 18px; background: var(--surface); font-size: 21px; font-weight: 700; line-height: 1.3; }
+.bluff-field:focus { border-color: var(--sky); }
+.bluff-field[aria-invalid="true"] { border-color: var(--pink); }
+.bluff-write-foot { display: flex; align-items: center; gap: 12px; }
+.bluff-write-foot .btn-lime { min-width: 140px; }
+.bluff-error { flex: 1; font-size: 15px; font-weight: 700; color: var(--pink); }
+.bluff-count { flex: 1; font-size: 14px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+.bluff-sent, .bluff-wait { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin: auto 0; }
+.bluff-sent { animation: bluff-rise 0.3s ease-out; }
+.bluff-sent-text { margin: 0; max-width: 28ch; font: 800 clamp(24px, 2.6vw, 34px) / 1.2 var(--display); color: var(--sky); overflow-wrap: anywhere; }
+.bluff-wait-big { font: 800 clamp(30px, 3.4vw, 44px) var(--display); }
+
+/* Answers: picking, then the reveal */
+.bluff-pick { display: flex; flex-direction: column; gap: 12px; }
+.bluff-pick-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bluff-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bluff-answers > li { display: flex; flex-direction: column; min-width: 0; }
+.bluff-answer {
+  flex: 1; width: 100%; min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 12px 18px;
+  border: 2px solid transparent; border-radius: 18px; background: var(--surface); color: var(--text);
+  text-align: left; font: 700 19px / 1.28 var(--body);
+  transition: background 0.2s, color 0.2s, transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+}
+.bluff-choice { cursor: pointer; background: var(--raised); box-shadow: 0 5px 0 rgb(0 0 0 / 0.45); }
+.bluff-choice:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgb(0 0 0 / 0.45); }
+.bluff-choice:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(0 0 0 / 0.45); }
+.bluff-choice:disabled { cursor: default; }
+.bluff-answers:has(.bluff-chosen) .bluff-choice:not(.bluff-chosen) { opacity: 0.45; }
+.bluff-chosen { background: var(--sky); color: var(--ink); }
+.bluff-n { width: 22px; flex-shrink: 0; font: 800 20px var(--display); opacity: 0.5; font-variant-numeric: tabular-nums; }
+.bluff-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bluff-tag, .bluff-mypick {
+  flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: rgb(19 17 28 / 0.16);
+}
+.bluff-mypick { display: inline-block; margin-left: 10px; vertical-align: 2px; background: var(--raised); color: var(--text-soft); }
+.bluff-owner { flex-shrink: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--text-soft); animation: bluff-rise 0.35s ease-out; }
+.bluff-fooled { display: flex; }
+.bluff-fooled .avatar { border: 2px solid var(--surface); margin-left: -6px; }
+.bluff-fooled .avatar:first-child { margin-left: 0; }
+.bluff-mine { border-color: var(--sky); }
+.bluff-open:not(.bluff-real) { background: #1a1826; }
+.bluff-open:not(.bluff-real) .bluff-text { color: var(--text-soft); }
+.bluff-real { background: var(--lime); color: var(--ink); }
+.bluff-real .bluff-owner { color: var(--ink); }
+.bluff-real .bluff-fooled .avatar { border-color: var(--lime); }
+.bluff-real .bluff-mypick { background: rgb(19 17 28 / 0.14); color: var(--ink); }
+.bluff-fresh { animation: bluff-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+/* Points for this question: everyone, best first */
+.bluff-points { display: flex; flex-direction: column; gap: 18px; }
+.bluff-tally { list-style: none; margin: 0 auto; padding: 0; width: min(560px, 100%); display: grid; gap: 8px; }
+.bluff-tally-row {
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 16px; background: var(--surface);
+  animation: bluff-rise 0.35s ease-out both;
+}
+.bluff-tally-you { box-shadow: inset 0 0 0 2px var(--lime); }
+.bluff-tally-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bluff-tally-name strong { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bluff-tally-name span { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bluff-tally-points { font: 800 24px var(--display); color: var(--lime); font-variant-numeric: tabular-nums; }
+.bluff-tally-none .bluff-tally-points { color: var(--muted); }
+.bluff-tally-none { opacity: 0.65; }
+.bluff-next { display: flex; justify-content: center; }
+.bluff-next .btn { min-width: 240px; }
+
+@keyframes bluff-pop { from { transform: scale(0.92); opacity: 0.4; } }
+@keyframes bluff-rise { from { transform: translateY(8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bluff-filled, .bluff-truth-line, .bluff-fresh, .bluff-owner, .bluff-sent, .bluff-tally-row { animation: none; }
+}
+
+/* Wide main area: answers and points in two columns when there are many */
+@media (min-width: 1100px) {
+  .bluff-answers-two { grid-template-columns: 1fr 1fr; }
+  .bluff-tally-two { grid-template-columns: 1fr 1fr; width: min(900px, 100%); }
+}
+
+/* Short laptop windows */
+@media (min-width: 761px) and (max-height: 820px) {
+  .bluff-main { gap: 16px; }
+  .bluff-answer { min-height: 52px; padding: 9px 16px; font-size: 17px; }
+  .bluff-question-small .bluff-word { font-size: clamp(32px, 4vw, 52px); }
+}
+
+/* Phones: everything stacked, scores at the bottom */
+@media (max-width: 760px) {
+  .bluff-body { display: flex; flex-direction: column; gap: 18px; }
+  .bluff-main { order: 1; overflow: visible; gap: 18px; padding: 0; }
+  .game .bluff-scores { order: 2; }
+  .bluff-question { padding: 4px 64px 0; gap: 6px; }
+  .bluff-top .timer { width: 52px !important; height: 52px !important; font-size: 21px !important; }
+  .bluff-ask { font-size: 15px; }
+  .bluff-word { font-size: clamp(30px, 9vw, 44px); }
+  .bluff-sentence { font-size: 22px; }
+  .bluff-question-small .bluff-word { font-size: clamp(26px, 8vw, 36px); }
+  .bluff-question-small .bluff-sentence { font-size: 19px; }
+  .bluff-truth-line { font-size: 20px; }
+  .bluff-write-title { font-size: 22px; }
+  .bluff-field { font-size: 18px; padding: 12px 14px; }
+  .bluff-write-foot .btn-lime { min-width: 110px; height: 50px; }
+  .bluff-answer { min-height: 50px; gap: 10px; padding: 10px 14px; font-size: 16px; border-radius: 15px; }
+  .bluff-n { width: 16px; font-size: 16px; }
+  .bluff-open { flex-wrap: wrap; }
+  .bluff-open .bluff-owner { width: 100%; justify-content: flex-end; font-size: 13px; }
+  .bluff-tally-row { padding: 6px 12px 6px 6px; }
+  .bluff-tally-name strong { font-size: 15px; }
+  .bluff-tally-name span { white-space: normal; }
+  .bluff-tally-points { font-size: 20px; }
+  .bluff-next .btn { width: 100%; }
+}
+
+.bluff-keep { white-space: nowrap; }
+.bluff-main > :first-child { margin-top: auto; }
+.bluff-main > :last-child { margin-bottom: auto; }

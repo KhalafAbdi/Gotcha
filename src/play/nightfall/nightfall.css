@@ -1,0 +1,131 @@
+/* Nightfall: the narrator big in the middle, your own panel beside it, the village down the right */
+.nf { transition: background 0.6s; }
+.nf-dark { background: var(--ink-deep); }
+
+.nf-body {
+  flex: 1; min-height: 0; display: grid; gap: 16px;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 20vw, 290px);
+}
+.nf-main {
+  min-width: 0; min-height: 0; display: grid; gap: 16px;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 430px);
+}
+.nf-main-solo { grid-template-columns: minmax(0, 1fr); }
+
+.nf-narrator {
+  min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 32px clamp(20px, 4vw, 56px); text-align: center; border-radius: 28px;
+  background: var(--surface); border: 1px solid var(--line); transition: background 0.6s, border-color 0.6s;
+}
+.nf-dark .nf-narrator { background: #100e19; border-color: #1d1a2a; }
+.nf-sky { width: 84px; height: 84px; border-radius: 26px; display: inline-flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+.nf-sky-moon { background: rgb(155 107 255 / 0.16); color: var(--violet); }
+.nf-sky-sun { background: rgb(255 210 63 / 0.14); color: var(--yellow); }
+.nf-head {
+  margin: 0; max-width: 900px; font: 800 clamp(36px, 5vw, 72px) / 1 var(--display); letter-spacing: -0.045em;
+  animation: nf-in 0.6s ease-out; text-wrap: balance;
+}
+.nf-reveal { font: 800 clamp(20px, 2.2vw, 28px) var(--display); color: var(--text-soft); animation: nf-in 0.6s 0.4s ease-out both; }
+.nf-sub { margin: 0; max-width: 640px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; color: var(--text-soft); text-wrap: balance; animation: nf-in 0.6s 0.2s ease-out both; }
+.nf-controls { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+@keyframes nf-in { from { opacity: 0; transform: translateY(8px); } }
+
+.nf-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; scrollbar-width: none; }
+
+.nf-role {
+  width: 100%; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer;
+  padding: 16px 18px; border-radius: 22px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--text);
+}
+.nf-role:disabled { cursor: default; }
+.nf-role-shown { background: var(--raised); }
+.nf-role-hint { font-size: 13px; font-weight: 700; color: var(--muted); }
+.nf-role-name { font: 800 34px / 1.05 var(--display); letter-spacing: -0.03em; }
+.nf-role-line { font-size: 15px; line-height: 1.4; color: var(--text-soft); }
+
+.nf-act { display: flex; flex-direction: column; gap: 10px; }
+.nf-ask { font: 800 24px / 1.15 var(--display); letter-spacing: -0.02em; }
+.nf-small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.nf-wide { width: 100%; }
+.nf-finding { padding: 14px 16px; border-radius: 18px; background: var(--raised); font-weight: 700; line-height: 1.4; }
+
+.nf-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.nf-pick {
+  min-width: 0; height: 56px; border: 2px solid transparent; border-radius: 16px; cursor: pointer;
+  display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px; text-align: left;
+  background: var(--surface); color: var(--text); font-weight: 700; font-size: 16px;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.45); transition: transform 0.12s, box-shadow 0.12s, border-color 0.15s;
+}
+.nf-dark .nf-pick { background: #1a1726; }
+.nf-pick:hover:not(:disabled) { transform: translateY(-2px); }
+.nf-pick:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.45); }
+.nf-pick:disabled { opacity: 0.4; cursor: default; }
+.nf-pick-on, .nf-dark .nf-pick-on { border-color: var(--lime); background: #24301a; }
+.nf-pick-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-pick-note { margin-left: auto; flex-shrink: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--pink); }
+.nf-pick-on .nf-pick-note { color: var(--lime); }
+.nf-skip { justify-content: flex-start; padding-left: 16px; }
+.nf-skip .nf-pick-note { color: var(--muted); }
+
+.nf-votes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.nf-vote-row { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 16px; background: var(--surface); animation: rise 0.35s ease-out both; }
+.nf-vote-skip { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--raised); color: var(--muted); font-weight: 800; flex-shrink: 0; }
+.nf-vote-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.nf-vote-name strong { font-size: 16px; }
+.nf-vote-name span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.nf-vote-count { font: 800 22px var(--display); color: var(--lime); font-variant-numeric: tabular-nums; }
+
+.nf-village { min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: none; }
+.nf-village-head { display: flex; justify-content: space-between; gap: 8px; padding: 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.nf-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nf-person { display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 14px; }
+.nf-me { background: var(--surface); }
+.nf-dark .nf-me { background: #16131f; }
+.nf-out { opacity: 0.45; }
+.nf-out .avatar { filter: grayscale(1); }
+.nf-person-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.nf-person-name strong { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-person-name span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.nf-tag { flex-shrink: 0; font: 800 13px var(--display); }
+.nf-history { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.nf-log { margin: 0; padding: 0 6px; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.4; color: var(--text-soft); }
+
+.nf-setting-value { width: 230px; font-weight: 700; color: var(--text-soft); }
+
+.over-title.nf-over-raiders { color: var(--pink); }
+.nf-over-you { font: 800 20px var(--display); color: var(--text-soft); }
+.nf-over-list .over-row { gap: 10px; }
+.nf-over-fate { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.nf-lost { opacity: 0.6; }
+.over .nf-history { width: 100%; text-align: left; }
+
+/* Tall windows: the narrator over your panel */
+@media (min-width: 761px) and (orientation: portrait) {
+  .nf-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .nf-narrator { padding: 28px 24px; }
+  .nf-panel { overflow: visible; }
+}
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) {
+  .nf-main { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+
+/* Phones: the narrator on top, then you, then the village */
+@media (max-width: 760px) {
+  .nf-body, .nf-main { display: flex; flex-direction: column; gap: 14px; }
+  .nf-narrator { gap: 10px; padding: 20px 16px; border-radius: 22px; }
+  .nf-sky { width: 52px; height: 52px; border-radius: 16px; }
+  .nf-sky svg { width: 28px; height: 28px; }
+  .nf-head { font-size: 32px; }
+  .nf-sub { font-size: 16px; }
+  .nf-controls .timer { width: 46px !important; height: 46px !important; font-size: 18px !important; }
+  .nf-panel { overflow: visible; }
+  .nf-role { padding: 12px 14px; }
+  .nf-role-name { font-size: 28px; }
+  .nf-picks { grid-template-columns: 1fr 1fr; }
+  .nf-pick { height: 52px; font-size: 15px; gap: 8px; padding: 0 8px; }
+  .nf-pick .avatar { width: 28px !important; height: 28px !important; font-size: 10px !important; }
+  .nf-pick-note { display: none; }
+  .nf-pick-on .nf-pick-note, .nf-pick:has(.nf-pick-note:not(:empty)) .nf-pick-note { display: block; font-size: 11px; }
+  .nf-village { overflow: visible; }
+  .nf-setting-value { width: 150px; }
+  .nf-over-fate { display: none; }
+}

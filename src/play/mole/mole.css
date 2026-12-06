@@ -1,0 +1,142 @@
+/* Mole: scores on the left, the turn and every place in the middle, your secret card on the right */
+.mole-body {
+  flex: 1; min-height: 0; display: grid; gap: 18px;
+  grid-template-columns: 210px minmax(0, 1fr) clamp(260px, 22vw, 320px);
+  grid-template-areas: "scores main side";
+}
+.mole-body-noside { grid-template-columns: 210px minmax(0, 1fr); grid-template-areas: "scores main"; }
+.mole-game .mole-scores { grid-area: scores; }
+.mole-main { grid-area: main; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; scrollbar-width: none; }
+.mole-side { grid-area: side; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.mole-clock-row { display: flex; align-items: center; gap: 16px; min-height: 52px; }
+.mole-clock { font: 800 46px / 1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--text); }
+.mole-clock-low { color: var(--pink); }
+.mole-clock-stopped { color: var(--faint); }
+.mole-clock-place { color: var(--lime); font-size: 40px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.mole-round { flex: 1; font-size: 14px; font-weight: 700; color: var(--muted); }
+
+.mole-panel {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--line); animation: rise 0.3s ease-out;
+}
+.mole-panel-center { align-items: center; text-align: center; }
+.mole-panel-title { margin: 0; font: 800 clamp(26px, 3vw, 36px) / 1.05 var(--display); letter-spacing: -0.03em; }
+.mole-panel-line { margin: 0; font-size: 15px; color: var(--muted); }
+.mole-panel-kicker { font-size: 13px; font-weight: 700; color: var(--muted); }
+.mole-panel > .btn-sm { align-self: flex-start; }
+.mole-note { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--ink); font-size: 14px; font-weight: 700; color: var(--yellow); }
+
+.mole-asker { display: flex; align-items: center; gap: 16px; }
+.mole-asker-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mole-asker-text strong { font: 800 clamp(30px, 3.6vw, 46px) / 1 var(--display); letter-spacing: -0.035em; }
+
+.mole-picks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.mole-pick {
+  width: 100%; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 8px;
+  border: 2px solid var(--line-strong); border-radius: 16px; background: var(--raised); cursor: pointer; text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mole-pick:hover:not(:disabled) { border-color: var(--lime); }
+.mole-pick:disabled { opacity: 0.45; cursor: default; }
+.mole-pick-on { border-color: var(--lime); background: #2a3418; }
+.mole-pick-name { min-width: 0; display: flex; flex-direction: column; font-weight: 800; font-size: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mole-pick-name small { font-size: 11px; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+
+.mole-versus { display: flex; align-items: center; gap: 14px; }
+.mole-versus-arrow { font: 800 30px var(--display); color: var(--pink); }
+.mole-vote { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.mole-result { align-items: center; text-align: center; gap: 10px; }
+.mole-result-kicker { font-size: 15px; font-weight: 700; }
+.mole-good { color: var(--lime); }
+.mole-bad { color: var(--pink); }
+.mole-result-title { margin: 0 0 6px; font: 800 clamp(28px, 3.4vw, 44px) / 1.05 var(--display); letter-spacing: -0.035em; }
+.mole-tally { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; width: min(380px, 100%); }
+.mole-tally-two { grid-template-columns: 1fr 1fr; width: min(680px, 100%); }
+.mole-tally-row {
+  display: flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 999px;
+  background: var(--ink); text-align: left; animation: rise 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+.mole-tally-you { box-shadow: inset 0 0 0 2px var(--lime); }
+.mole-tally-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 800; line-height: 1.15; }
+.mole-tally-name, .mole-tally-name small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mole-tally-name small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.mole-tally-name .mole-tally-mole { color: var(--pink); font-weight: 800; }
+.mole-tally-points { font: 800 20px var(--display); color: var(--lime); }
+.mole-tally-none .mole-tally-points { color: var(--faint); }
+
+.mole-places { display: flex; flex-direction: column; gap: 10px; }
+.mole-places-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+.mole-places-guess .mole-places-head .mole-panel-kicker { color: var(--pink); font-size: 15px; }
+.mole-place-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.mole-place {
+  width: 100%; min-height: 38px; padding: 6px 10px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--raised); color: var(--text); font-weight: 700; font-size: 14px; line-height: 1.1;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+.mole-place:hover:not(:disabled) { background: var(--line-strong); }
+.mole-place:disabled { cursor: default; }
+.mole-place-off { background: var(--surface); color: #5c5770; text-decoration: line-through; }
+.mole-places-guess .mole-place { box-shadow: inset 0 0 0 2px rgb(255 79 163 / 0.35); }
+.mole-places-guess .mole-place:hover { box-shadow: inset 0 0 0 2px var(--pink); }
+.mole-place-picked, .mole-places-guess .mole-place-picked { background: var(--pink); color: var(--ink); }
+.mole-place-answer { background: var(--lime); color: var(--ink); }
+.mole-place-wrong { background: var(--pink); color: var(--ink); text-decoration: line-through; }
+.mole-game .mole-places:has(.mole-place-answer) .mole-place:not(.mole-place-answer):not(.mole-place-wrong) { opacity: 0.4; }
+
+.mole-confirm { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 16px; background: var(--surface); border: 2px solid var(--pink); animation: rise 0.2s ease-out; }
+.mole-confirm span { flex: 1; font-weight: 700; }
+.mole-confirm strong { font: 800 20px var(--display); color: var(--pink); }
+
+.mole-card {
+  min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 22px; border: 0; border-radius: 26px; cursor: pointer; text-align: center;
+  background: var(--raised); color: var(--text); box-shadow: 0 6px 0 rgb(0 0 0 / 0.5);
+  transform: rotate(-1.5deg); transition: background 0.2s, transform 0.15s;
+}
+.mole-card:hover { transform: rotate(0deg) translateY(-2px); }
+.mole-card-open { background: var(--violet); color: var(--ink); }
+.mole-card-mole { background: var(--pink); color: var(--ink); }
+.mole-card-hint { font-size: 13px; font-weight: 700; opacity: 0.75; }
+.mole-card-title { font: 800 clamp(30px, 2.8vw, 40px) / 1 var(--display); letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.mole-card-dots { color: var(--faint); letter-spacing: 0.1em; }
+.mole-card-sub { font-size: 15px; font-weight: 700; opacity: 0.85; }
+.mole-actions { display: flex; flex-direction: column; gap: 12px; }
+.mole-btn-pink { background: var(--pink); color: var(--ink); }
+
+/* Tall windows: the side under the scores, so the middle keeps its width */
+@media (min-width: 761px) and (orientation: portrait) {
+  .mole-body { grid-template-columns: 210px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "side main" "scores main"; }
+  .mole-body-noside { grid-template-areas: "scores main"; grid-template-rows: minmax(0, 1fr); }
+  .mole-card { min-height: 170px; padding: 16px; }
+  .mole-card-title { font-size: 28px; }
+  .mole-actions .btn, .mole-side > .btn { height: auto; min-height: 50px; padding: 8px 14px; font-size: 16px; }
+  .mole-place { min-height: 48px; font-size: 15px; }
+}
+
+/* Phones: card first, then the turn and the places, scores last */
+@media (max-width: 760px) {
+  .mole-body, .mole-body-noside { display: flex; flex-direction: column; gap: 12px; }
+  .mole-side { order: 1; }
+  .mole-main { order: 2; overflow: visible; }
+  .mole-game .mole-scores { order: 3; overflow: visible; }
+  .mole-card { min-height: 0; padding: 16px; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; transform: none; }
+  .mole-card:hover { transform: none; }
+  .mole-card-title { font-size: 28px; flex-basis: 100%; }
+  .mole-card-hint, .mole-card-sub { font-size: 13px; }
+  .mole-actions { flex-direction: row; }
+  .mole-actions .btn, .mole-side > .btn { flex: 1; height: auto; min-height: 50px; padding: 8px 12px; font-size: 15px; }
+  .mole-clock { font-size: 36px; }
+  .mole-clock-place { font-size: 28px; }
+  .mole-panel { padding: 14px; gap: 10px; border-radius: 20px; }
+  .mole-asker-text strong { font-size: 28px; }
+  .mole-picks { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mole-pick { height: 46px; }
+  .mole-pick-name { font-size: 14px; }
+  .mole-vote .btn-lg { height: 56px; font-size: 18px; }
+  .mole-tally-two { grid-template-columns: 1fr; }
+  .mole-tally-row { padding: 3px 12px 3px 4px; }
+  .mole-place-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .mole-place { min-height: 40px; padding: 4px 6px; font-size: 13px; }
+}

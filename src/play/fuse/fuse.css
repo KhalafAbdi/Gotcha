@@ -1,0 +1,140 @@
+/* Fuse: the bomb in the middle of a circle of players, your word beside it */
+.fuse-body {
+  flex: 1; min-height: 0; display: grid; gap: 20px;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 380px);
+}
+.fuse-arena { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.fuse-ring { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; container-type: inline-size; }
+
+/* The bomb */
+.fuse-core {
+  position: absolute; left: 50%; top: 46%; width: 34cqw; height: 34cqw; transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+}
+.fuse-bomb-art, .fuse-burst { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fuse-bomb-art { animation: fuse-wobble 1.3s ease-in-out infinite; transform-origin: 50% 55%; }
+.fuse-core-mine .fuse-bomb-art { animation-duration: 0.6s; }
+.fuse-shell { fill: var(--surface); stroke: var(--line-strong); stroke-width: 4; }
+.fuse-core-mine .fuse-shell { stroke: var(--pink); stroke-width: 6; }
+.fuse-shine { fill: none; stroke: var(--raised); stroke-width: 7; stroke-linecap: round; }
+.fuse-cap { fill: var(--raised); }
+.fuse-wick { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; }
+.fuse-spark { fill: var(--yellow); animation: fuse-spark 0.35s ease-in-out infinite alternate; transform-origin: 172px 12px; }
+.fuse-burst { fill: var(--pink); animation: fuse-burst 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.fuse-core-text { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 3cqw; }
+.fuse-contains { font-size: max(11px, 1.7cqw); font-weight: 700; color: var(--muted); }
+.fuse-chunk {
+  font: 800 10cqw / 1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text);
+  animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.fuse-core-mine .fuse-chunk { color: var(--pink); }
+.fuse-count { font: 800 13cqw / 1 var(--display); color: var(--lime); animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.fuse-boom-word { font: 800 6.4cqw / 1 var(--display); color: var(--ink); text-transform: uppercase; letter-spacing: 0.02em; animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+.fuse-pointer { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.fuse-pointer span {
+  position: absolute; left: 19.5cqw; top: -1.8cqw; width: 0; height: 0;
+  border-top: 1.8cqw solid transparent; border-bottom: 1.8cqw solid transparent; border-left: 3cqw solid var(--pink);
+}
+
+/* What the bomb holder is typing, live */
+.fuse-draft {
+  position: absolute; left: 50%; top: 66.5%; width: 58cqw; transform: translateX(-50%);
+  display: flex; justify-content: center; text-align: center; white-space: nowrap;
+  font-family: var(--display); font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.fuse-draft-empty { font: 700 max(12px, 1.9cqw) / 1.3 var(--body); text-transform: none; letter-spacing: 0; color: var(--faint); }
+.fuse-draft-miss { color: var(--pink); text-decoration: line-through; text-decoration-thickness: 0.12em; animation: fuse-shake 0.4s; }
+.fuse-mark { background: none; color: var(--pink); }
+.fuse-draft-empty .fuse-mark { font-weight: 800; text-transform: uppercase; }
+
+/* Players round the circle */
+.fuse-seats { list-style: none; margin: 0; padding: 0; }
+.fuse-seat {
+  position: absolute; width: 19cqw; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.6cqw; text-align: center;
+  transition: opacity 0.3s;
+}
+.fuse-seat .avatar {
+  width: max(30px, 8.5cqw) !important; height: max(30px, 8.5cqw) !important; font-size: max(11px, 3cqw) !important;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.fuse-seat-turn .avatar { box-shadow: 0 0 0 0.6cqw var(--ink), 0 0 0 1.3cqw var(--pink); transform: scale(1.08); }
+.fuse-seat-name { max-width: 100%; font-weight: 700; font-size: max(11px, 2.1cqw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fuse-seat-you .fuse-seat-name { color: var(--lime); }
+.fuse-seat-note { font-size: max(10px, 1.6cqw); font-weight: 700; color: var(--faint); }
+.fuse-seat-out { opacity: 0.35; }
+.fuse-seat-blown { animation: fuse-shake 0.5s; }
+.fuse-hearts { display: flex; gap: 0.3cqw; }
+.fuse-heart { width: max(10px, 1.9cqw); height: max(10px, 1.9cqw); fill: var(--line-strong); }
+.fuse-heart-on { fill: var(--pink); }
+
+/* Beside it: your word, your letters, the words so far */
+.fuse-side { min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.fuse-play { display: flex; flex-direction: column; gap: 8px; }
+.fuse-form { display: flex; flex-direction: column; gap: 10px; }
+.fuse-label { font: 800 28px / 1.1 var(--display); letter-spacing: -0.02em; }
+.fuse-form-row { display: flex; gap: 10px; }
+.fuse-input {
+  flex: 1; min-width: 0; height: 60px; border-radius: 18px; border: 2px solid var(--line-strong); background: var(--surface);
+  padding: 0 16px; font: 800 24px var(--display); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.fuse-input:focus { outline: none; border-color: var(--pink); }
+.fuse-input:disabled { opacity: 0.5; }
+.fuse-input::placeholder { color: #5c5770; text-transform: none; letter-spacing: 0; font: 500 17px var(--body); }
+.fuse-input-miss { border-color: var(--pink); }
+.fuse-send { height: 60px; padding: 0 22px; }
+.fuse-watch { margin: 0; font: 800 22px / 1.2 var(--display); color: var(--text-soft); }
+.fuse-note { margin: 0; min-height: 22px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.fuse-note-bad { color: var(--yellow); animation: fuse-shake 0.4s; }
+.fuse-note-good { color: var(--lime); }
+
+.fuse-side-head { font-size: 13px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.fuse-count-small { font: 800 13px var(--display); color: var(--text-soft); }
+.fuse-letters-box { display: flex; flex-direction: column; gap: 8px; }
+.fuse-letters { display: flex; flex-wrap: wrap; gap: 5px; }
+.fuse-letter {
+  width: 30px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+  font: 800 14px var(--display); text-transform: uppercase; background: var(--surface); color: var(--faint);
+}
+.fuse-letter-on { background: var(--pink); color: var(--ink); }
+
+.fuse-log-box { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.fuse-log { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 4px; }
+.fuse-log-row { display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 5px; border-radius: 12px; background: var(--surface); animation: rise 0.3s ease-out; }
+.fuse-log-name { width: 84px; flex-shrink: 0; font-size: 14px; font-weight: 700; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fuse-log-word { flex: 1; min-width: 0; font: 800 17px var(--display); text-transform: uppercase; letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fuse-empty { margin: 0; color: var(--faint); font-size: 14px; }
+
+@keyframes fuse-wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes fuse-spark { from { transform: scale(0.7); opacity: 0.7; } to { transform: scale(1.25); opacity: 1; } }
+@keyframes fuse-burst { from { transform: scale(0.3) rotate(-20deg); opacity: 0; } }
+@keyframes fuse-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.fuse-seat-blown { animation-name: fuse-seat-shake; }
+@keyframes fuse-seat-shake { 0%, 100% { transform: translate(-50%, -50%); } 25% { transform: translate(calc(-50% - 6px), -50%); } 75% { transform: translate(calc(-50% + 6px), -50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fuse-bomb-art, .fuse-spark, .fuse-seat-blown, .fuse-draft-miss, .fuse-note-bad { animation: none; }
+}
+
+/* Tall windows: the circle on top, your word and the words so far side by side under it */
+@media (min-width: 761px) and (orientation: portrait) {
+  .fuse-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .fuse-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 28px; row-gap: 16px; }
+  .fuse-play { grid-column: 1; grid-row: 1; }
+  .fuse-letters-box { grid-column: 1; grid-row: 2; }
+  .fuse-log-box { grid-column: 2; grid-row: 1 / span 2; height: 230px; }
+}
+
+/* Phones: the circle full width, then your word */
+@media (max-width: 760px) {
+  .fuse-body { display: flex; flex-direction: column; gap: 14px; }
+  .fuse-arena { display: block; container-type: normal; }
+  .fuse-ring { width: 100%; }
+  .fuse-label { font-size: 22px; }
+  .fuse-input { height: 54px; font-size: 21px; }
+  .fuse-send { height: 54px; }
+  .fuse-letter { width: 28px; height: 32px; }
+  .fuse-log { max-height: 260px; }
+}
+.fuse-seat-turn .fuse-seat-name { margin-top: 1cqw; color: var(--pink); }

@@ -1,0 +1,112 @@
+/* Dial: teams down the left, the dial as big as the window allows */
+.dial-body { flex: 1; min-height: 0; display: grid; gap: 20px; grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: "teams main"; }
+.dial-main { grid-area: main; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.dial-teams { grid-area: teams; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 14px; }
+
+.dial-top { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+.dial-top-side { width: 72px; flex-shrink: 0; }
+.dial-turn { margin-left: auto; text-align: right; font-size: 13px; font-weight: 700; color: var(--muted); }
+.dial-clue { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.dial-clue-text {
+  font: 800 clamp(28px, 4vw, 52px) / 1.05 var(--display); letter-spacing: -0.03em; text-align: center;
+  overflow-wrap: anywhere; animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.dial-waiting { display: inline-flex; align-items: center; gap: 12px; font: 800 24px var(--display); color: var(--muted); }
+.dial-clue-form { width: min(620px, 100%); display: flex; gap: 10px; }
+.dial-input {
+  flex: 1; min-width: 0; height: 56px; border-radius: 18px; border: 2px solid var(--line-strong); background: var(--surface);
+  padding: 0 18px; font: 800 22px var(--display);
+}
+.dial-input:focus { outline: none; border-color: var(--orange); }
+.dial-input::placeholder { color: #5c5770; font-weight: 600; }
+.dial-notice { margin: 0; text-align: center; font-weight: 700; color: var(--yellow); }
+
+.dial-stage { flex: 1; min-height: 0; container-type: size; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+.dial-face { width: min(100cqw, calc((100cqh - 64px - 96px) * 220 / 122)); display: flex; flex-direction: column; gap: 6px; }
+.dial-svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+.dial-svg-live { cursor: grab; touch-action: none; }
+.dial-svg-live:active { cursor: grabbing; }
+.dial-svg:focus-visible { outline: none; }
+.dial-svg:focus-visible .dial-rim { stroke: var(--lime); stroke-width: 2; }
+.dial-rim { fill: var(--ink-deep); stroke: var(--line-strong); stroke-width: 1; }
+.dial-plate { fill: var(--surface); }
+.dial-tick { stroke: var(--faint); stroke-width: 1.2; stroke-linecap: round; }
+.dial-band-2 { fill: var(--yellow); }
+.dial-band-3 { fill: var(--orange); }
+.dial-band-4 { fill: var(--lime); }
+.dial-band-label { font: 800 8px var(--display); fill: var(--ink); }
+.dial-bands-in { animation: dial-open 0.6s cubic-bezier(0.2, 1.2, 0.4, 1); transform-origin: 0 0; }
+@keyframes dial-open { from { opacity: 0; transform: scale(0.4); } }
+.dial-needle { transform-origin: 0 0; }
+.dial-needle-ease { transition: transform 0.18s ease-out; }
+.dial-needle-line { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+.dial-needle-knob { stroke: var(--ink); stroke-width: 2.5; }
+.dial-hub { fill: var(--text); stroke: var(--ink); stroke-width: 2.5; }
+
+.dial-ends { display: flex; justify-content: space-between; gap: 16px; }
+.dial-end { max-width: 48%; font: 800 clamp(18px, 2.2vw, 30px) / 1.1 var(--display); letter-spacing: -0.02em; }
+.dial-end-left { color: var(--sky); }
+.dial-end-right { color: var(--pink); text-align: right; }
+
+.dial-actions { width: 100%; min-height: 68px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.dial-mover { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--muted); }
+.dial-lock { min-width: 220px; }
+.dial-calls { display: flex; gap: 14px; }
+.dial-call { min-width: 180px; }
+.dial-result { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.dial-result-row {
+  display: flex; align-items: baseline; gap: 10px; padding: 8px 16px; border-radius: 16px; background: var(--surface);
+  border-left: 5px solid; animation: rise 0.35s ease-out both;
+}
+.dial-result-team { font: 800 18px var(--display); }
+.dial-result-note { font-size: 14px; color: var(--muted); }
+.dial-result-points { font: 800 22px var(--display); color: var(--lime); }
+.dial-result-none .dial-result-points { color: var(--muted); }
+
+.dial-team { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 18px; border: 2px solid transparent; }
+.dial-team-active { background: var(--surface); border-color: var(--team); }
+.dial-team-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 4px; }
+.dial-team-name { font: 800 20px var(--display); color: var(--team); }
+.dial-team-score { font: 800 30px var(--display); font-variant-numeric: tabular-nums; }
+.dial-team-score span { font-size: 15px; color: var(--faint); }
+.dial-members { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.dial-member { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 12px; }
+.dial-member-me { background: var(--raised); }
+.dial-member-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dial-member-name strong { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dial-member-name span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.dial-gain { font: 800 17px var(--display); color: var(--lime); animation: rise 0.4s ease-out; }
+.dial-gain-none { color: var(--faint); }
+
+/* Picking teams */
+.dial-picker { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; overflow-y: auto; }
+.dial-picker-teams { width: min(900px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dial-pick { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: var(--surface); border-top: 6px solid var(--team); }
+.dial-pick-name { margin: 0; display: flex; align-items: baseline; justify-content: space-between; font: 800 30px var(--display); color: var(--team); }
+.dial-pick-name span { font: 700 14px var(--body); color: var(--muted); }
+.dial-pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dial-pick-row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.dial-pick-who { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dial-picker-actions { display: flex; gap: 12px; }
+.dial-picker-wait { margin: 0; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .dial-body { display: flex; flex-direction: column; gap: 12px; }
+  .dial-teams { overflow: visible; }
+  .dial-top { min-height: 52px; gap: 10px; }
+  .dial-top-side { width: 52px; }
+  .dial-clue-text { font-size: 30px; }
+  .dial-waiting { font-size: 19px; }
+  .dial-top { flex-wrap: wrap; }
+  .dial-clue:has(.dial-clue-form) { order: 3; flex-basis: 100%; }
+  .dial-input { height: 52px; font-size: 19px; }
+  .dial-clue-form .btn { height: 52px; padding: 0 18px; }
+  .dial-stage { flex: none; container-type: normal; }
+  .dial-face { width: 100%; }
+  .dial-end { font-size: 17px; }
+  .dial-actions { min-height: 0; }
+  .dial-lock, .dial-calls { width: 100%; }
+  .dial-call { flex: 1; min-width: 0; }
+  .dial-picker-teams { grid-template-columns: 1fr; gap: 12px; }
+  .dial-pick-name { font-size: 24px; }
+}

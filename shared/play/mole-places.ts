@@ -1,0 +1,46 @@
+/** Mole’s places: a name and the roles people there have. */
+export interface MolePlace {
+  name: string;
+  roles: string[];
+}
+
+export const molePlaces: MolePlace[] = [
+  { name: "Airport", roles: ["Pilot", "Security guard", "Late traveller", "Baggage handler", "Duty-free clerk", "Lost child"] },
+  { name: "Bakery", roles: ["Baker", "Early customer", "Apprentice", "Delivery driver", "Cake decorator", "Food inspector"] },
+  { name: "Bank", roles: ["Cashier", "Branch manager", "Robber", "Customer", "Security guard", "Loan adviser"] },
+  { name: "Beach", roles: ["Lifeguard", "Surfer", "Ice cream seller", "Sunbather", "Kid with a bucket", "Photographer"] },
+  { name: "Cinema", roles: ["Projectionist", "Ticket seller", "Couple on a date", "Popcorn seller", "Film critic", "Noisy viewer"] },
+  { name: "Circus", roles: ["Clown", "Acrobat", "Lion tamer", "Ringmaster", "Juggler", "Audience member"] },
+  { name: "Cruise ship", roles: ["Captain", "Bartender", "Entertainer", "Seasick passenger", "Cook", "Cabin cleaner"] },
+  { name: "Farm", roles: ["Farmer", "Vet", "Tractor driver", "Milkmaid", "City visitor", "Beekeeper"] },
+  { name: "Fire station", roles: ["Firefighter", "Chief", "Dispatcher", "Rookie", "Visiting school kid", "Station dog"] },
+  { name: "Football stadium", roles: ["Striker", "Referee", "Coach", "Fan", "Hot dog seller", "Commentator"] },
+  { name: "Gym", roles: ["Personal trainer", "Bodybuilder", "Beginner", "Receptionist", "Yoga teacher", "Cleaner"] },
+  { name: "Hospital", roles: ["Surgeon", "Nurse", "Patient", "Visitor", "Porter", "Intern"] },
+  { name: "Hotel", roles: ["Receptionist", "Bellboy", "Guest", "Housekeeper", "Hotel manager", "Chef"] },
+  { name: "Ice hotel", roles: ["Ice sculptor", "Honeymooner", "Guide", "Bartender", "Frozen tourist", "Husky driver"] },
+  { name: "Library", roles: ["Librarian", "Student", "Author on a visit", "Kid at story time", "Researcher", "Loud reader"] },
+  { name: "Mountain cabin", roles: ["Skier", "Cabin owner", "Lost hiker", "Wood chopper", "Grandparent", "Mountain guide"] },
+  { name: "Museum", roles: ["Guard", "Curator", "Tour guide", "School class", "Art thief", "Tourist"] },
+  { name: "Night club", roles: ["DJ", "Bouncer", "Bartender", "Dancer", "Birthday guest", "Coat check"] },
+  { name: "Office party", roles: ["Boss", "Intern", "Waiter", "Speech giver", "Accountant", "Plus-one"] },
+  { name: "Pirate ship", roles: ["Captain", "Lookout", "Cook", "Prisoner", "Parrot keeper", "Cabin boy"] },
+  { name: "Police station", roles: ["Detective", "Officer", "Suspect", "Lawyer", "Witness", "Desk clerk"] },
+  { name: "Polar station", roles: ["Scientist", "Radio operator", "Doctor", "Cook", "Photographer", "Mechanic"] },
+  { name: "Restaurant", roles: ["Chef", "Waiter", "Food critic", "Dishwasher", "Guest", "Sommelier"] },
+  { name: "School", roles: ["Teacher", "Pupil", "Headteacher", "Janitor", "School nurse", "Parent"] },
+  { name: "Space station", roles: ["Commander", "Engineer", "Space tourist", "Scientist", "Doctor", "Alien"] },
+  { name: "Submarine", roles: ["Captain", "Sonar operator", "Cook", "Sailor", "Navigator", "Engineer"] },
+  { name: "Supermarket", roles: ["Cashier", "Shelf stacker", "Shopper", "Store manager", "Shoplifter", "Butcher"] },
+  { name: "Swimming pool", roles: ["Lifeguard", "Swimmer", "Diver", "Swim teacher", "Kid in armbands", "Sauna regular"] },
+  { name: "Theatre", roles: ["Actor", "Director", "Prompter", "Stagehand", "Audience member", "Costume maker"] },
+  { name: "Train", roles: ["Conductor", "Driver", "Commuter", "Backpacker", "Snack trolley", "Sleeping passenger"] },
+  { name: "University", roles: ["Professor", "Student", "Exam guard", "Researcher", "Dean", "Exchange student"] },
+  { name: "Wedding", roles: ["Bride", "Groom", "Priest", "Best man", "Photographer", "Uninvited guest"] },
+  { name: "Zoo", roles: ["Zookeeper", "Vet", "Visitor", "Ticket seller", "Photographer", "Escaped monkey"] },
+  { name: "Car wash", roles: ["Washer", "Driver", "Cashier", "Car fan", "Dog in the back seat", "Manager"] },
+  { name: "Camping site", roles: ["Camper", "Site owner", "Scout", "Fisher", "Caravan family", "Mosquito victim"] },
+  { name: "Ferry", roles: ["Captain", "Deckhand", "Truck driver", "Cafeteria worker", "Tourist", "Ticket checker"] },
+  { name: "Hair salon", roles: ["Hairdresser", "Customer", "Apprentice", "Owner", "Bride-to-be", "Gossip"] },
+  { name: "Haunted house", roles: ["Ghost", "Ghost hunter", "Brave teenager", "Caretaker", "Medium", "Scared tourist"] },
+];
