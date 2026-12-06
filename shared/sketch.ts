@@ -294,7 +294,7 @@ export function guess(game: SketchGame, playerId: string, text: string, now: num
   return "correct";
 }
 
-/** As skribbl: once someone has it, the rest get 40% of the draw time, at most 90 s (80 s → 32 s, 240 s → 90 s). */
+/** Once someone has it, the rest get 40% of the draw time, at most 90 s (80 s → 32 s, 240 s → 90 s). */
 export function cutAfterFirstGuess(drawTime: number): number {
   return Math.min(90, Math.round(drawTime * 0.4)) * 1000;
 }
