@@ -8,7 +8,7 @@ layout. This file is what you need to change it safely.
 - `pnpm dev`: Vite on http://localhost:5173 with the rooms inside it (`/ws`). Vite restarts itself when files under
   `server/` or `shared/` change; if a page acts on old code, restart it.
 - `pnpm test`, `pnpm typecheck`, `pnpm build`. Run all three before you finish a change.
-- `pnpm dev:cf`: the Cloudflare Worker locally. `pnpm deploy`: build and deploy (only when asked).
+- `pnpm dev:cf`: the Cloudflare Worker locally. `pnpm run deploy`: build and deploy (only when asked; plain `pnpm deploy` is a pnpm command).
 - pnpm only, never npm.
 
 ## How a room works

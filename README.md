@@ -43,12 +43,12 @@ pnpm typecheck    # app, server and Worker
 pnpm build        # type-check, then build the app to dist/
 pnpm start        # serve dist/ and the rooms from one Node process (PORT, default 8080)
 pnpm dev:cf       # build, then run the Cloudflare Worker locally (wrangler dev)
-pnpm deploy       # build and deploy to Cloudflare
+pnpm run deploy   # build and deploy to Cloudflare
 ```
 
 ## Hosting
 
-It is deployed on Cloudflare’s free plan: a Worker serves the built app, and every room is a
+It runs at [gotcha.jngl.dk](https://gotcha.jngl.dk) on Cloudflare’s free plan: a Worker serves the built app, and every room is a
 [Durable Object](https://developers.cloudflare.com/durable-objects/) that holds the room in memory and keeps
 everyone’s WebSocket open. `wrangler.jsonc` has the config. The first deploy needs `wrangler login`.
 
