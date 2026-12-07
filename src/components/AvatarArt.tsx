@@ -66,7 +66,7 @@ const tops: ReactNode[] = [
   <path d="M14 20L12 4l11 9zM50 20l2-16-11 9z" fill={ink} />,
   <path d="M19 15l2-12 5.5 6L32 1l5.5 8L43 3l2 12z" fill="#FFD23F" stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />,
   <><path d="M42 13l-9-7v14zM42 13l9-7v14z" fill="#FF4FA3" stroke={ink} strokeWidth="2" strokeLinejoin="round" /><circle cx="42" cy="13" r="3" fill={ink} /></>,
-  <><path d="M9 27a23 19 0 0 1 46 0z" fill={ink} /><path d="M37 25h22a3 3 0 0 1 0 6H37z" fill={ink} /></>,
+  <><path d="M8 21a24 16 0 0 1 48 0z" fill={ink} /><path d="M40 17h19a2.5 2.5 0 0 1 0 5H40z" fill={ink} /></>,
   <path d="M21 15l3-12 4 8 4-10 4 10 4-8 3 12z" fill={ink} />,
 ];
 const cap = 6;

@@ -39,10 +39,10 @@ function NameForm({ code, onName }: { code: string; onName: (name: string, look:
         <LogoMark size={34} />
       </span>
       <form className="name-form" onSubmit={submit}>
+        <AvatarMaker look={me.look} fromName={me.fromName} onChange={me.change} />
         <label htmlFor="name" className="name-label">
           What should we call you?
         </label>
-        <AvatarMaker look={me.look} fromName={me.fromName} onChange={me.change} />
         <input id="name" className="name-input" value={name} maxLength={maxNameLength} autoComplete="nickname" placeholder="e.g. Zoe" onChange={(e) => setName(e.target.value)} />
         <button type="submit" className="btn btn-lime btn-lg" disabled={!clean}>
           Join room {code}

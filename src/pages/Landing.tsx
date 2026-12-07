@@ -40,10 +40,10 @@ export function Landing() {
 
       {naming ? (
         <form className="landing-actions" onSubmit={makeRoom}>
+          <AvatarMaker look={me.look} fromName={me.fromName} onChange={me.change} />
           <label htmlFor="host-name" className="name-label">
             What should we call you?
           </label>
-          <AvatarMaker look={me.look} fromName={me.fromName} onChange={me.change} />
           <input
             id="host-name"
             className="name-input"

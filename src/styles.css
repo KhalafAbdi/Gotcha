@@ -568,8 +568,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .editor { max-width: 460px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100dvh - 24px); }
 .editor-me { display: flex; justify-content: center; }
 .editor-svg { width: 120px; height: 120px; overflow: visible; }
-.editor-tabs { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
-.editor-tab { flex: none; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--raised); color: var(--text-soft); font-weight: 700; font-size: 15px; cursor: pointer; }
+.editor-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; flex: none; }
+.editor-tab { min-width: 0; height: 40px; padding: 0 4px; border: 0; border-radius: 12px; background: var(--raised); color: var(--text-soft); font-weight: 700; font-size: 14px; cursor: pointer; }
 .editor-tab-on { background: var(--text); color: var(--ink); }
 .editor-opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; overflow-y: auto; min-height: 0; padding: 3px; }
 .editor-opt { aspect-ratio: 1; padding: 12%; border-radius: 18px; border: 3px solid transparent; background: var(--raised); cursor: pointer; display: grid; place-items: center; }
@@ -580,5 +580,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .editor-foot { display: flex; gap: 10px; }
 .editor-dice { width: 56px; padding: 0; flex: none; }
 .editor-done { flex: 1; }
-@media (max-width: 560px) { .editor-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .editor-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .editor-tabs { gap: 4px; } .editor-tab { font-size: 13px; } }
+@media (max-width: 360px) { .editor-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .maker-svg { animation: none; } }
