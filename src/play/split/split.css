@@ -1,0 +1,108 @@
+/* Split: a statement, a secret vote and a guess, then the room’s split as a bar */
+.split-stage { gap: 16px; overflow-y: auto; scrollbar-width: none; }
+.split-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 58px; }
+.split-top .timer { flex-shrink: 0; }
+.split-text {
+  margin: 0; font: 800 clamp(30px, 3.6vw, 52px) / 1.1 var(--display); letter-spacing: -0.03em; text-wrap: balance;
+  overflow-wrap: anywhere; animation: split-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.split-text-big { font-size: clamp(40px, 5vw, 76px); }
+.split-text-small { font-size: clamp(22px, 2.2vw, 30px); color: var(--text-soft); animation: none; }
+@keyframes split-pop { from { transform: scale(0.94); opacity: 0; } }
+.split-hint { font-size: 15px; font-weight: 700; color: var(--muted); }
+.split-center { margin: 0; text-align: center; }
+.split-host { align-self: center; }
+
+/* Voting */
+.split-vote { width: min(620px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.split-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.split-side {
+  height: 76px; border-radius: 20px; border: 3px solid var(--line-strong); background: var(--surface); color: var(--text);
+  font: 800 24px var(--display); cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.split-side:active { transform: translateY(2px); }
+.split-side-agree:hover { border-color: var(--lime); }
+.split-side-disagree:hover { border-color: var(--pink); }
+.split-side-agree.split-side-on { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.split-side-disagree.split-side-on { background: var(--pink); border-color: var(--pink); color: var(--ink); }
+
+.split-guess { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; border-radius: 20px; background: var(--surface); }
+.split-guess-label { font-size: 17px; font-weight: 800; text-align: center; }
+.split-stepper { display: flex; align-items: center; gap: 18px; }
+.split-step {
+  width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--raised); color: var(--text);
+  font: 800 34px/1 var(--display); cursor: pointer;
+}
+.split-step:not(:disabled):hover { background: var(--line-strong); }
+.split-step:disabled { color: var(--faint); cursor: default; }
+.split-count { min-width: 96px; display: flex; flex-direction: column; align-items: center; font: 800 56px/1 var(--display); font-variant-numeric: tabular-nums; }
+.split-of { font: 700 14px var(--body); color: var(--muted); margin-top: 4px; }
+.split-range { width: 100%; max-width: 420px; height: 32px; accent-color: var(--lime); cursor: pointer; }
+.split-lock { height: 64px; font-size: 20px; }
+
+.split-wait { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin: auto 0; }
+.split-wait-big { font: 800 clamp(24px, 2.8vw, 36px) / 1.15 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.split-wait-screen { color: var(--orange); }
+.split-locked-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; }
+.split-locked { opacity: 0.3; transition: opacity 0.2s; }
+.split-locked-on { opacity: 1; }
+
+/* The reveal */
+.split-result { display: flex; flex-direction: column; gap: 8px; }
+.split-bar-labels { display: flex; justify-content: space-between; font: 800 22px var(--display); font-variant-numeric: tabular-nums; }
+.split-bar-agree { color: var(--lime); }
+.split-bar-disagree { color: var(--pink); }
+.split-bar { display: flex; height: 44px; border-radius: 14px; overflow: hidden; background: var(--raised); }
+.split-bar-fill { height: 100%; animation: split-grow 0.6s cubic-bezier(0.2, 1, 0.4, 1); }
+.split-bar-fill-agree { background: var(--lime); }
+.split-bar-fill-disagree { background: var(--pink); }
+@keyframes split-grow { from { width: 50%; } }
+.split-who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.split-who-side { display: flex; flex-wrap: wrap; gap: 6px 10px; align-content: flex-start; }
+.split-who-right { justify-content: flex-end; }
+.split-who-one { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 58px; }
+.split-who-name { max-width: 100%; font-size: 12px; font-weight: 700; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.split-who-me .split-who-name { color: var(--text); }
+
+.split-line-wrap { display: flex; flex-direction: column; gap: 6px; }
+.split-line { display: grid; gap: 4px; align-items: end; }
+.split-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.split-cell-stack { min-height: 30px; display: flex; flex-direction: column-reverse; align-items: center; }
+.split-cell-stack > span + span { margin-bottom: -12px; }
+.split-cell-stack > span { display: flex; }
+.split-cell-me .avatar { box-shadow: 0 0 0 2px var(--text); border-radius: 50%; }
+.split-cell-n {
+  width: 100%; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--surface);
+  font: 800 17px var(--display); font-variant-numeric: tabular-nums; color: var(--muted);
+}
+.split-cell-close .split-cell-n { background: var(--raised); color: var(--text); }
+.split-cell-exact .split-cell-n { background: var(--lime); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .split-text, .split-bar-fill { animation: none; }
+}
+
+/* Laptop keys, hidden on touch screens */
+.split-keys { margin: -6px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--faint); }
+.split-keys kbd {
+  display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text-soft); font: 700 12px var(--body);
+}
+@media (pointer: coarse) { .split-keys { display: none; } }
+
+@media (max-width: 760px) {
+  .split-keys { display: none; }
+  .split-stage { gap: 12px; overflow: visible; }
+  .split-text { font-size: 26px; }
+  .split-text-small { font-size: 19px; }
+  .split-vote { gap: 12px; }
+  .split-side { height: 64px; font-size: 21px; }
+  .split-guess { padding: 12px; gap: 6px; }
+  .split-guess-label { font-size: 16px; }
+  .split-count { font-size: 46px; }
+  .split-lock { height: 58px; font-size: 18px; }
+  .split-bar-labels { font-size: 19px; }
+  .split-bar { height: 36px; }
+  .split-who-one { width: 50px; }
+  .split-cell-n { height: 30px; font-size: 15px; }
+}

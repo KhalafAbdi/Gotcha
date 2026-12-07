@@ -1,0 +1,121 @@
+/* Ballpark: a question, a number pad, then everyone’s guesses on a line with the answer */
+.ballpark-stage { gap: 14px; overflow-y: auto; scrollbar-width: none; }
+.ballpark-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 58px; }
+.ballpark-top .timer { margin-left: auto; flex-shrink: 0; }
+.ballpark-q {
+  margin: 0; font: 800 clamp(26px, 3vw, 42px) / 1.15 var(--display); letter-spacing: -0.03em; text-wrap: balance;
+  overflow-wrap: anywhere; animation: ballpark-in 0.35s ease-out;
+}
+.ballpark-q-big { font-size: clamp(32px, 4vw, 60px); }
+.ballpark-hint { font-size: 15px; font-weight: 700; color: var(--muted); }
+.ballpark-center { margin: 0; text-align: center; }
+.ballpark-host { align-self: center; flex-shrink: 0; }
+.ballpark-mine { color: var(--yellow); font-variant-numeric: tabular-nums; }
+
+/* The pad */
+.ballpark-pad-wrap { width: min(420px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.ballpark-display {
+  display: flex; align-items: center; justify-content: center; height: 70px; padding: 0 16px; border-radius: 18px;
+  border: 2px solid var(--yellow); background: var(--surface); font: 800 clamp(28px, 3.4vw, 40px) var(--display);
+  font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden;
+}
+.ballpark-display-empty { border-color: var(--line-strong); color: var(--faint); font-size: 22px; }
+.ballpark-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ballpark-key {
+  height: 58px; border: 0; border-radius: 14px; background: var(--raised); color: var(--text);
+  font: 800 24px var(--display); cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.ballpark-key:not(:disabled):hover { background: var(--line-strong); }
+.ballpark-key:not(:disabled):active { transform: translateY(2px); }
+.ballpark-key:disabled { color: var(--faint); cursor: default; }
+.ballpark-lock { width: 100%; }
+
+.ballpark-wait { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin: auto 0; }
+.ballpark-wait-big { font: 800 clamp(26px, 3vw, 40px) / 1.15 var(--display); letter-spacing: -0.02em; }
+.ballpark-done-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; }
+.ballpark-done { opacity: 0.3; transition: opacity 0.2s; }
+.ballpark-done-on { opacity: 1; }
+
+/* The line */
+.ballpark-line { position: relative; flex-shrink: 0; margin: 0 4px; }
+.ballpark-axis { position: absolute; left: 0; right: 0; bottom: 24px; height: 4px; border-radius: 99px; background: var(--line-strong); }
+.ballpark-end { position: absolute; bottom: 0; font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.ballpark-end-lo { left: 0; }
+.ballpark-end-hi { right: 0; }
+.ballpark-mark {
+  position: absolute; transform: translateX(-50%); display: flex; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink);
+  transition: left 0.7s cubic-bezier(0.3, 1, 0.4, 1), bottom 0.3s;
+}
+.ballpark-mark-me { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--yellow); z-index: 1; }
+.ballpark-mark-out { opacity: 0.55; }
+.ballpark-truth {
+  position: absolute; top: 0; bottom: 18px; width: 3px; margin-left: -1.5px; display: flex; flex-direction: column; align-items: center;
+  z-index: 2; pointer-events: none; animation: ballpark-drop 0.6s 0.2s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+.ballpark-truth-tag {
+  align-self: flex-start; padding: 2px 10px; border-radius: 9px; background: var(--lime); color: var(--ink); font: 800 16px var(--display);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.ballpark-truth-stem { flex: 1; width: 3px; background: var(--lime); }
+@keyframes ballpark-drop { from { transform: translateY(-40px); opacity: 0; } }
+@keyframes ballpark-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* The answer and the rows */
+.ballpark-answer {
+  margin: 0; text-align: center; font: 800 clamp(56px, 7vw, 110px) / 1 var(--display); letter-spacing: -0.04em;
+  color: var(--lime); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; animation: ballpark-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes ballpark-pop { from { transform: scale(0.85); opacity: 0; } }
+.ballpark-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; }
+.ballpark-row {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 12px 5px 6px; border-radius: 14px;
+  background: var(--surface); border: 2px solid transparent;
+}
+.ballpark-row-me { border-color: var(--yellow); }
+.ballpark-row-top { background: #1f2a14; }
+.ballpark-row-place { width: 30px; flex: none; font-size: 12px; font-weight: 700; color: var(--faint); text-align: right; }
+.ballpark-row-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ballpark-row-name strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ballpark-row-bets { display: flex; }
+.ballpark-row-bets .avatar + .avatar { margin-left: -5px; }
+.ballpark-row-num { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ballpark-row-num strong { font-size: 16px; }
+.ballpark-row-num span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.ballpark-row-points { width: 30px; flex: none; text-align: right; font: 800 18px var(--display); color: var(--lime); }
+
+/* Bets */
+.ballpark-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.ballpark-pick {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 12px 6px 8px; border-radius: 16px;
+  border: 2px solid var(--line-strong); background: var(--surface); text-align: left; cursor: pointer;
+}
+.ballpark-pick:hover { border-color: var(--yellow); }
+.ballpark-pick-name { flex: 1; min-width: 0; font-weight: 800; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ballpark-pick-num { font: 800 17px var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Keyboard hints, for laptops */
+.ballpark-kbd {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px;
+  background: var(--raised); color: var(--muted); font: 700 12px var(--body);
+}
+.ballpark-keys-hint { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--faint); }
+@media (hover: none), (max-width: 760px) {
+  .ballpark-kbd, .ballpark-keys-hint, .ballpark-kbd-line { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ballpark-q, .ballpark-truth, .ballpark-answer { animation: none; }
+  .ballpark-mark { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .ballpark-q { font-size: 23px; }
+  .ballpark-top { min-height: 0; }
+  .ballpark-display { height: 60px; }
+  .ballpark-key { height: 52px; }
+  .ballpark-answer { font-size: 56px; }
+  .ballpark-rows { grid-template-columns: 1fr; }
+  .ballpark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ballpark-pick { flex-wrap: wrap; gap: 2px 8px; min-height: 52px; }
+  .ballpark-pick-num { width: 100%; font-size: 16px; }
+}

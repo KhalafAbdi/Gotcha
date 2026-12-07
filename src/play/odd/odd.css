@@ -1,0 +1,77 @@
+/* Odd one: one question to answer, then everyone’s answers to vote on */
+.odd-stage { gap: 14px; overflow-y: auto; scrollbar-width: none; }
+.odd-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 58px; }
+.odd-top .timer { margin-left: auto; flex-shrink: 0; }
+.odd-hint { font-size: 15px; font-weight: 700; color: var(--muted); }
+.odd-top > .odd-hint { padding-top: 6px; }
+.odd-center { margin: 0; text-align: center; }
+.odd-error { font-size: 15px; font-weight: 700; color: var(--pink); }
+.odd-host { align-self: center; flex-shrink: 0; }
+
+/* Answering */
+.odd-card { width: min(640px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.odd-q { font: 800 clamp(28px, 3.2vw, 44px) / 1.15 var(--display); letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: anywhere; }
+.odd-field {
+  width: 100%; height: 66px; padding: 0 20px; border-radius: 18px; border: 2px solid var(--line-strong);
+  background: var(--surface); font-size: 22px; font-weight: 700;
+}
+.odd-field::placeholder { color: #5c5770; }
+.odd-field:focus { outline: none; border-color: var(--yellow); }
+.odd-field[aria-invalid="true"] { border-color: var(--pink); }
+.odd-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.odd-card-foot .btn-lime { min-width: 120px; margin-left: auto; }
+.odd-sent { display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: 18px; background: var(--surface); }
+.odd-sent-answer { font: 800 28px / 1.15 var(--display); color: var(--yellow); overflow-wrap: anywhere; }
+
+.odd-wait { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin: auto 0; }
+.odd-wait-big { font: 800 clamp(28px, 3.2vw, 42px) / 1.15 var(--display); letter-spacing: -0.02em; }
+.odd-done-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; }
+.odd-done { opacity: 0.3; transition: opacity 0.2s; }
+.odd-done-on { opacity: 1; }
+
+/* The answers */
+.odd-question { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.odd-question strong { font: 800 clamp(22px, 2.4vw, 34px) / 1.15 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.odd-cousin { font-size: 17px; font-weight: 700; color: var(--text-soft); }
+.odd-cousin em { font-style: normal; color: var(--yellow); }
+
+.odd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.odd-answer {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 10px 14px;
+  border-radius: 18px; border: 2px solid var(--line-strong); background: var(--surface); text-align: left; color: var(--text);
+}
+.odd-answer:disabled { cursor: default; }
+.odd-answer-pick { cursor: pointer; }
+.odd-answer-pick:hover { border-color: var(--text-soft); }
+.odd-answer .avatar { flex-shrink: 0; }
+.odd-answer-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.odd-answer-name { font-size: 13px; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.odd-answer-text strong { font: 800 21px / 1.15 var(--display); overflow-wrap: anywhere; }
+.odd-none { color: var(--faint); font-style: italic; }
+.odd-answer-mine { border-color: var(--lime); }
+.odd-answer-odd { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+.odd-answer-odd .odd-answer-name { color: var(--ink); opacity: 0.7; }
+.odd-answer-odd.odd-answer-mine { box-shadow: 0 0 0 3px var(--lime); }
+.odd-answer-dim, .odd-answer-self { opacity: 0.6; }
+.odd-answer-dim.odd-answer-mine { opacity: 1; }
+.odd-pickers { position: absolute; right: 8px; bottom: -9px; display: flex; }
+.odd-pickers .avatar + .avatar { margin-left: -6px; }
+.odd-key {
+  position: absolute; top: 6px; right: 8px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px;
+  background: var(--raised); color: var(--text-soft); font-size: 13px; font-weight: 800; line-height: 22px; text-align: center;
+}
+@media (hover: none) { .odd-key { display: none; } }
+.odd-more { margin-left: 4px; font-size: 12px; font-weight: 800; color: var(--text); }
+
+@media (max-width: 760px) {
+  .odd-q { font-size: 26px; }
+  .odd-field { height: 58px; font-size: 20px; }
+  .odd-question strong { font-size: 20px; }
+  .odd-cousin { font-size: 15px; }
+  .odd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .odd-answer { min-height: 56px; padding: 6px 8px; gap: 8px; border-radius: 14px; }
+  .odd-answer .avatar { width: 30px !important; height: 30px !important; }
+  .odd-answer-name { font-size: 12px; }
+  .odd-answer-text strong { font-size: 16px; }
+  .odd-pickers { top: -9px; bottom: auto; right: 6px; }
+}

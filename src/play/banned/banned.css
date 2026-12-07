@@ -1,0 +1,111 @@
+/* Banned: the card in the middle, teams down the side */
+.banned-body { flex: 1; min-height: 0; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 250px; }
+.banned-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.banned-teams { min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 14px; }
+
+.banned-top { display: flex; align-items: center; gap: 14px; min-height: 56px; }
+.banned-scores { margin-left: auto; display: none; gap: 8px; }
+.banned-score {
+  display: inline-flex; align-items: baseline; gap: 10px; padding: 8px 14px; border-radius: 14px; background: var(--surface);
+  border: 2px solid transparent;
+}
+.banned-score-on { border-color: var(--team); }
+.banned-score-name { font: 800 16px var(--display); color: var(--team); }
+.banned-score strong { font: 800 26px var(--display); font-variant-numeric: tabular-nums; }
+.banned-notice { margin: 0; text-align: center; font-weight: 700; color: var(--yellow); }
+.banned-hint { font-size: 15px; font-weight: 700; color: var(--muted); }
+.banned-center-text { text-align: center; }
+
+.banned-center { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.banned-big { font: 800 clamp(30px, 4vw, 52px) / 1.05 var(--display); letter-spacing: -0.03em; }
+.banned-wide { width: min(360px, 100%); }
+.banned-got-count { display: flex; flex-direction: column; align-items: center; font: 800 clamp(64px, 9vw, 120px) / 1 var(--display); color: var(--lime); font-variant-numeric: tabular-nums; }
+.banned-got-count span { font: 700 15px var(--body); color: var(--muted); }
+
+/* The card */
+.banned-stage { flex: 1; min-height: 0; width: min(560px, 100%); margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.banned-card {
+  display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: var(--text); color: var(--ink);
+  box-shadow: 0 8px 0 rgb(0 0 0 / 0.5); animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.banned-word {
+  padding: 22px 20px; text-align: center; font: 800 clamp(34px, 4.4vw, 56px) / 1.05 var(--display); letter-spacing: -0.03em;
+  background: var(--pink); overflow-wrap: anywhere;
+}
+.banned-list { list-style: none; margin: 0; padding: 14px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.banned-list li { font: 800 clamp(22px, 2.4vw, 30px) / 1.15 var(--display); letter-spacing: -0.01em; }
+
+.banned-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
+.banned-buzz { width: 100%; height: 96px; font-size: 34px; background: var(--pink); color: var(--ink); border-radius: 24px; }
+.banned-skip:disabled { opacity: 0.45; }
+.banned-kbd {
+  padding: 2px 7px; border-radius: 7px; border: 1.5px solid currentColor; opacity: 0.55;
+  font: 800 12px / 1.2 var(--body); letter-spacing: 0.02em; text-transform: uppercase;
+}
+/* Key hints only where there is a keyboard. */
+@media (hover: none), (max-width: 760px) { .banned-kbd { display: none; } }
+
+.banned-tally { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.banned-tally-got { color: var(--lime); }
+.banned-tally-buzz { color: var(--pink); }
+.banned-last { padding: 4px 10px; border-radius: 99px; background: var(--raised); color: var(--text); animation: pop 0.3s ease-out; }
+.banned-last.banned-is-got { background: var(--lime); color: var(--ink); }
+.banned-last.banned-is-buzz { background: var(--pink); color: var(--ink); }
+
+/* After a turn */
+.banned-after { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.banned-done { list-style: none; margin: 0; padding: 0; width: min(560px, 100%); min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 6px; }
+.banned-done-row {
+  display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 14px; background: var(--surface);
+  border-left: 5px solid var(--faint); animation: rise 0.3s ease-out both;
+}
+.banned-done-row.banned-is-got { border-color: var(--lime); }
+.banned-done-row.banned-is-buzz { border-color: var(--pink); }
+.banned-done-word { flex: 1; min-width: 0; font: 800 20px var(--display); overflow-wrap: anywhere; }
+.banned-done-note { font-size: 14px; font-weight: 700; color: var(--muted); text-align: right; }
+.banned-done-points { width: 32px; text-align: right; font: 800 20px var(--display); color: var(--faint); }
+.banned-is-got .banned-done-points { color: var(--lime); }
+.banned-is-buzz .banned-done-points { color: var(--pink); }
+.banned-next { flex-shrink: 0; }
+
+/* Teams down the side */
+.banned-team { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 18px; border: 2px solid transparent; }
+.banned-team-on { background: var(--surface); border-color: var(--team); }
+.banned-team-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 4px; }
+.banned-team-name { font: 800 20px var(--display); color: var(--team); }
+.banned-team-score { font: 800 30px var(--display); font-variant-numeric: tabular-nums; }
+.banned-members { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.banned-member { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 12px; }
+.banned-member-me { background: var(--raised); }
+.banned-member-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.banned-member-name strong { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banned-member-name span { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+/* Picking teams */
+.banned-picker { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; overflow-y: auto; }
+.banned-picker-teams { width: min(900px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.banned-pick { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: var(--surface); border-top: 6px solid var(--team); }
+.banned-pick-name { margin: 0; display: flex; align-items: baseline; justify-content: space-between; font: 800 30px var(--display); color: var(--team); }
+.banned-pick-name span { font: 700 14px var(--body); color: var(--muted); }
+.banned-pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.banned-pick-row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.banned-pick-who { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banned-picker-actions { display: flex; gap: 12px; }
+
+@media (max-width: 760px) {
+  .banned-body { display: flex; flex-direction: column; gap: 12px; }
+  .banned-teams { display: none; }
+  .banned-main { flex: 1; }
+  .banned-scores { display: flex; }
+  .banned-top { min-height: 48px; }
+  .banned-score { padding: 6px 10px; gap: 8px; }
+  .banned-score strong { font-size: 22px; }
+  .banned-stage { justify-content: flex-start; gap: 12px; }
+  .banned-word { padding: 16px 14px; font-size: 34px; }
+  .banned-list { padding: 10px 14px 14px; gap: 4px; }
+  .banned-list li { font-size: 22px; }
+  .banned-buzz { height: 84px; font-size: 30px; }
+  .banned-picker-teams { grid-template-columns: 1fr; gap: 12px; }
+  .banned-pick-name { font-size: 24px; }
+  .banned-done-word { font-size: 18px; }
+}

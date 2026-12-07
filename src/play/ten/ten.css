@@ -1,0 +1,75 @@
+/* Ten: the target, then a clock that goes dark over one big Stop button; the round’s stops as bars from the target */
+.ten-card {
+  border-radius: 28px; background: var(--ink-deep); border: 2px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; text-align: center;
+}
+.ten-ready { flex: 1; min-height: 0; animation: fade 0.2s; }
+.ten-twist { padding: 6px 16px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 20px var(--display); }
+.ten-label { font-size: 16px; font-weight: 700; color: var(--muted); }
+.ten-big { font: 800 clamp(88px, 13vw, 200px) / 1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ten-hint { font-size: 18px; font-weight: 700; color: var(--text-soft); }
+.ten-count { margin-top: 10px; font-size: 16px; font-weight: 700; color: var(--yellow); font-variant-numeric: tabular-nums; }
+
+.ten-run { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.ten-clock-card { flex: none; }
+.ten-clock { color: var(--yellow); min-height: 1em; }
+.ten-clock[data-dark="1"] { color: var(--faint); letter-spacing: 0.02em; }
+.ten-run-screen .ten-clock-card { flex: 1; }
+.ten-run-screen .ten-big { font-size: clamp(120px, 18vw, 280px); }
+.ten-watch { margin: 0; text-align: center; font-size: 18px; font-weight: 700; color: var(--muted); }
+
+.ten-stop {
+  flex: 1; min-height: 0; width: 100%; border: 0; border-radius: 28px; padding: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: var(--pink); color: var(--ink); cursor: pointer;
+  box-shadow: 0 8px 0 #a3226a; transition: transform 0.08s, box-shadow 0.08s;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ten-stop:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 2px 0 #a3226a; }
+.ten-stop:disabled { cursor: default; }
+.ten-stop-word { font: 800 clamp(64px, 10vw, 140px) / 1 var(--display); letter-spacing: -0.04em; }
+.ten-stop-hint { font-size: 17px; font-weight: 700; opacity: 0.75; }
+.ten-key { display: none; font-size: 15px; font-weight: 700; opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) { .ten-key { display: block; } }
+.ten-stop-done, .ten-stop-late { background: var(--surface); color: var(--text); box-shadow: none; transform: translateY(6px); }
+.ten-stop-done .ten-stop-word { color: var(--lime); font-size: clamp(52px, 8vw, 110px); }
+.ten-stop-late .ten-stop-word { color: var(--pink); font-size: clamp(52px, 8vw, 110px); }
+
+.ten-result { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 8px clamp(0px, 3vw, 40px); animation: fade 0.2s; }
+.ten-you { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 14px; row-gap: 4px; font: 800 64px / 1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ten-you-off { font: 700 20px var(--body); letter-spacing: 0; color: var(--muted); }
+.ten-you-pts { font-size: 32px; color: var(--lime); }
+.ten-axis, .ten-bar { display: grid; grid-template-columns: 28px minmax(60px, 110px) minmax(0, 1fr) 62px 62px 30px; align-items: center; gap: 10px; }
+.ten-axis { font-size: 12px; font-weight: 700; color: var(--faint); }
+.ten-axis span:nth-child(1) { grid-column: 3; justify-self: start; grid-row: 1; }
+.ten-axis span:nth-child(2) { grid-column: 3; justify-self: center; grid-row: 1; color: var(--yellow); }
+.ten-axis span:nth-child(3) { grid-column: 3; justify-self: end; grid-row: 1; }
+.ten-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.ten-bar { font-weight: 700; animation: rise 0.3s ease-out both; }
+.ten-bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ten-bar-you .ten-bar-name { color: var(--lime); }
+.ten-bar-track { position: relative; height: 24px; border-radius: 6px; background: var(--surface); overflow: hidden; }
+.ten-bar-track::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--yellow); }
+.ten-bar-fill { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; }
+.ten-early { background: var(--sky); }
+.ten-late { background: var(--orange); }
+.ten-bar-time { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ten-bar-off { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.ten-bar-pts { font: 800 16px var(--display); color: var(--lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ten-stop { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .ten-ready, .ten-run { flex: none; height: calc(100dvh - 104px); min-height: 440px; }
+  .ten-card { border-radius: 24px; padding: 14px; }
+  .ten-big { font-size: clamp(72px, 24vw, 120px); }
+  .ten-run-screen .ten-big { font-size: clamp(88px, 28vw, 140px); }
+  .ten-stop { border-radius: 24px; }
+  .ten-result { flex: none; min-height: calc(100dvh - 104px); justify-content: flex-start; padding: 12px 0 0; }
+  .ten-you { font-size: 48px; }
+  .ten-you-pts { font-size: 26px; }
+  .ten-axis, .ten-bar { grid-template-columns: 24px 56px minmax(0, 1fr) 44px 48px 24px; gap: 6px; font-size: 13px; }
+  .ten-bar .avatar { width: 24px !important; height: 24px !important; font-size: 9px !important; }
+}

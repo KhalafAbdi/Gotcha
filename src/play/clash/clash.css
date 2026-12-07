@@ -1,0 +1,90 @@
+/* Clash: the rule on top, the coloured word under it, four colour buttons, scores beside */
+.clash-ink-yellow { color: var(--yellow); }
+.clash-ink-blue { color: var(--sky); }
+.clash-ink-pink { color: var(--pink); }
+.clash-ink-purple { color: var(--violet); }
+.clash-fill-yellow { fill: var(--yellow); }
+.clash-fill-blue { fill: var(--sky); }
+.clash-fill-pink { fill: var(--pink); }
+.clash-fill-purple { fill: var(--violet); }
+.clash-bg-yellow { --c: var(--yellow); }
+.clash-bg-blue { --c: var(--sky); }
+.clash-bg-pink { --c: var(--pink); }
+.clash-bg-purple { --c: var(--violet); }
+
+/* The rule: each one looks different, so a glance tells you which is on */
+.clash-rule {
+  align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 100%;
+  padding: 10px 24px; border-radius: 18px; text-align: center; animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.clash-rule-text { font: 800 30px / 1.15 var(--display); letter-spacing: -0.02em; }
+.clash-rule-kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+.clash-rule-ink { background: var(--surface); border: 2px solid var(--line-strong); color: var(--text); }
+.clash-rule-word { background: var(--text); border: 2px solid var(--text); color: var(--ink); }
+.clash-rule-shape { background: transparent; border: 2px dashed var(--text-soft); color: var(--text); }
+
+.clash-prompt { flex: 1; min-height: 150px; display: flex; align-items: center; justify-content: center; }
+.clash-show { display: flex; align-items: center; justify-content: center; animation: pop 0.2s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.clash-done { opacity: 0.55; transition: opacity 0.3s; }
+.clash-word { font: 800 clamp(64px, 9vw, 150px) / 1 var(--display); letter-spacing: -0.03em; }
+.clash-shape { position: relative; display: grid; place-items: center; width: clamp(150px, 26vh, 240px); aspect-ratio: 1; }
+.clash-shape svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clash-shape-word { position: relative; font: 800 clamp(22px, 4vh, 36px) / 1 var(--display); color: var(--ink); letter-spacing: -0.01em; }
+.clash-small.clash-word { font-size: 56px; }
+.clash-small.clash-shape { width: 120px; }
+.clash-small .clash-shape-word { font-size: 18px; }
+
+.clash-example { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; }
+.clash-example-arrow { font: 800 36px var(--display); color: var(--faint); }
+.clash-example-tap { font: 700 26px var(--display); color: var(--muted); }
+.clash-example-tap strong { font-weight: 800; }
+.clash-count { flex-basis: 100%; text-align: center; font: 800 64px / 1 var(--display); color: var(--lime); font-variant-numeric: tabular-nums; animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+/* Four buttons, the same order on every device */
+.clash-pad {
+  flex: 1.1; min-height: 200px; max-height: 420px; width: 100%; max-width: 760px; align-self: center;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; transition: opacity 0.15s;
+}
+.clash-btn {
+  position: relative; min-height: 0; border: 0; border-radius: 22px; padding: 10px; background: var(--c); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 0 rgb(0 0 0 / 0.45);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s, transform 0.08s, box-shadow 0.08s;
+}
+.clash-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgb(0 0 0 / 0.45); }
+.clash-btn:disabled { cursor: default; }
+.clash-btn-name { font: 800 24px var(--display); }
+.clash-key { position: absolute; top: 8px; left: 12px; font-size: 12px; font-weight: 800; opacity: 0.5; display: none; }
+@media (hover: hover) and (pointer: fine) { .clash-key { display: block; } }
+.clash-frozen { opacity: 0.4; }
+.clash-miss { outline: 4px solid var(--text); outline-offset: 3px; }
+.clash-picked, .clash-hit { outline: 4px solid var(--lime); outline-offset: 3px; }
+.clash-dim { opacity: 0.25; }
+
+/* The host’s screen without a seat: the rule and the word, huge */
+.clash-watching .clash-rule-text { font-size: clamp(30px, 4vw, 56px); }
+.clash-watching .clash-word { font-size: min(18vw, 30vh); }
+.clash-watching .clash-shape { width: min(46vh, 36vw); }
+.clash-watching .clash-shape-word { font-size: min(7vh, 5vw); }
+.clash-watch { margin: 0; text-align: center; color: var(--faint); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .clash-rule { padding: 8px 16px; border-radius: 14px; }
+  .clash-rule-text { font-size: 22px; }
+  .clash-prompt { flex: none; min-height: 140px; }
+  .clash-word { font-size: 68px; }
+  .clash-shape { width: 140px; }
+  .clash-shape-word { font-size: 22px; }
+  .clash-small.clash-word { font-size: 40px; }
+  .clash-small.clash-shape { width: 96px; }
+  .clash-small .clash-shape-word { font-size: 15px; }
+  .clash-example { gap: 6px 12px; }
+  .clash-example-tap { font-size: 20px; }
+  .clash-count { font-size: 44px; }
+  .clash-pad { flex: none; height: 260px; min-height: 0; gap: 10px; }
+  .clash-btn { border-radius: 18px; }
+  .clash-btn-name { font-size: 20px; }
+  .clash-watching .clash-word { font-size: 18vw; }
+  .clash-watching .clash-shape { width: 60vw; }
+  .clash-watching .clash-shape-word { font-size: 8vw; }
+}

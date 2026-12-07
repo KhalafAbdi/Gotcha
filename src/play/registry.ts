@@ -17,6 +17,15 @@ const loaders: Record<PlayId, () => Promise<{ screens: PlayScreens }>> = {
   jolt: () => import("./jolt"),
   pair: () => import("./pair"),
   who: () => import("./who"),
+  clash: () => import("./clash"),
+  split: () => import("./split"),
+  sync: () => import("./sync"),
+  odd: () => import("./odd"),
+  ten: () => import("./ten"),
+  ranked: () => import("./ranked"),
+  ballpark: () => import("./ballpark"),
+  faker: () => import("./faker"),
+  banned: () => import("./banned"),
 };
 
 function screensOf(id: PlayId): PlayScreens {

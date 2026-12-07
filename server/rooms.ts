@@ -60,6 +60,11 @@ interface ChatLine extends ChatEntry {
   to: string[] | null;
 }
 
+function stopPlay(room: Room) {
+  if (room.play) room.played[room.play.id] = room.play.state;
+  room.play = null;
+}
+
 interface Room {
   code: string;
   hostKey: string;
@@ -69,6 +74,8 @@ interface Room {
   game: SketchGame | null;
   play: Playing | null;
   playSettings: Partial<Record<PlayId, unknown>>;
+  /** How each game ended last time, so the next one can carry on (who has been faker, say). */
+  played: Partial<Record<PlayId, unknown>>;
   wishes: Map<string, string>;
   chat: ChatLine[];
   chatId: number;
@@ -202,6 +209,7 @@ function hello(rooms: Map<string, Room>, ws: Socket, msg: Extract<ClientMessage,
         game: null,
         play: null,
         playSettings: {},
+        played: {},
         wishes: new Map(),
         chat: [],
         chatId: 0,
@@ -312,7 +320,7 @@ function handle(client: Client, msg: ClientMessage) {
         if (players.length < 2) return fail(client.ws, "Sketch needs at least 2 players");
         room.settings = settings;
         room.chat = [];
-        room.play = null;
+        stopPlay(room);
         room.wishes.clear();
         return step(room, () => {
           room.game = startSketch(settings, players, now);
@@ -337,12 +345,13 @@ function handle(client: Client, msg: ClientMessage) {
         room.game = null;
         room.chat = [];
         room.wishes.clear();
-        room.play = { id: msg.game, rules, state: rules.start(settings, seats, { now, present: presentIds(room, now), rand: Math.random }) };
+        stopPlay(room);
+        room.play = { id: msg.game, rules, state: rules.start(settings, seats, { now, present: presentIds(room, now), rand: Math.random, last: room.played[msg.game] }) };
         return broadcast(room);
       }
       case "end":
         room.game = null;
-        room.play = null;
+        stopPlay(room);
         return broadcast(room);
       case "clear-wishes":
         room.wishes.clear();

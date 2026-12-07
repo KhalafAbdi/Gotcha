@@ -1,7 +1,7 @@
 /** Every game but Sketch runs on the server through this contract: rules only, no I/O. */
-export type PlayId = "chain" | "fuse" | "agents" | "mole" | "nightfall" | "punchline" | "bluff" | "one-word" | "dial" | "hunt" | "jolt" | "pair" | "who";
+export type PlayId = "chain" | "fuse" | "agents" | "mole" | "nightfall" | "punchline" | "bluff" | "one-word" | "dial" | "hunt" | "jolt" | "pair" | "who" | "clash" | "split" | "sync" | "odd" | "ten" | "ranked" | "ballpark" | "faker" | "banned";
 
-export const playIds: PlayId[] = ["chain", "fuse", "agents", "mole", "nightfall", "punchline", "bluff", "one-word", "dial", "hunt", "jolt", "pair", "who"];
+export const playIds: PlayId[] = ["chain", "fuse", "agents", "mole", "nightfall", "punchline", "bluff", "one-word", "dial", "hunt", "jolt", "pair", "who", "clash", "split", "sync", "odd", "ten", "ranked", "ballpark", "faker", "banned"];
 
 export interface Seat {
   id: string;
@@ -31,7 +31,8 @@ export interface GameRules<State, Settings, View> {
   cleanSettings(raw: unknown): Settings;
   /** Why these settings can’t start with this many players, or null. */
   settingsProblem(settings: Settings, players: number): string | null;
-  start(settings: Settings, players: Seat[], ctx: Ctx): State;
+  /** ctx.last is how this game ended last time in this room, if it ran before: never trust its shape. */
+  start(settings: Settings, players: Seat[], ctx: Ctx & { last?: unknown }): State;
   /** A move from a player (playerId) or the host’s screen without a seat (null). True when the state changed; a string is an error for the sender. */
   move(state: State, playerId: string | null, move: unknown, ctx: MoveCtx): boolean | string;
   /** Runs every 250 ms: timers, people leaving. True when the state changed. */

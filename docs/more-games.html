@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten more games</title>
+<meta name="claude:search" content="Ten proposed party games for Gotcha, a room-based party game app played on phones: Odd one, Sync, Ballpark, Clash, Ten, Ranked, Faker, Banned, Split and Echo. Each card shows a phone mock-up of its main screen, how a round plays, the mode and player count, and which existing pieces it reuses. Filter by mode and shortlist the ones to build. Dark party-game look with lime, pink, sky and violet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Gotcha's own: loud, playful, short plain copy.
+   IDEA: the hub's game shelf, pulled out and opened: each game a tile with its main screen on a phone.
+   PICTURE: ten phones, each showing the one moment that makes the game.
+   COLOUR and TYPE: Gotcha's tokens (ink ground, lime/pink/sky/violet), Bricolage + DM Sans, dark in both themes.
+   LAYOUT: mode filters and shortlist on top, then a two-column shelf of game cards; one column on phones. */
+:root{color-scheme:dark;--ink:#13111c;--surface:#1e1b2b;--raised:#2a2540;--line:#2e2a40;--line2:#35304a;--text:#f5f1e8;--soft:#c9c4d6;--muted:#a8a3b8;--faint:#6f6a82;--lime:#c6f432;--pink:#ff4fa3;--sky:#4cc9f0;--orange:#ff8a3d;--violet:#9b6bff;--yellow:#ffd23f;--mint:#3ddc97;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:44px 0 10px}
+h1{font:800 clamp(36px,5vw,52px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.mix{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;color:var(--soft);font-size:15px}
+.mix b{color:var(--text)}
+.bar{position:sticky;top:0;z-index:5;background:rgb(19 17 28/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:22px}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:12px}
+.f{height:44px;padding:0 16px;border-radius:13px;background:var(--surface);border:1px solid var(--line);font-weight:700;color:var(--soft)}
+.f[aria-pressed=true]{background:var(--text);color:var(--ink);border-color:var(--text)}
+.short{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--muted)}
+.short .btn{height:44px;padding:0 16px;border-radius:13px;background:var(--lime);color:var(--ink);font-weight:800}
+.short .btn:disabled{background:var(--raised);color:var(--faint);cursor:default}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:28px 0 60px}
+.card{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;padding:22px;border-radius:26px;background:var(--surface);border:1px solid var(--line)}
+.card[hidden]{display:none}
+.card.on{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime) inset}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tile{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.tile svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+h2{font:800 30px/1 var(--display);letter-spacing:-.03em;margin:0}
+.meta{font-size:14px;color:var(--muted);font-weight:700}
+.line{font:800 19px/1.25 var(--display);margin:8px 0 10px;letter-spacing:-.01em}
+ol{margin:0 0 12px;padding-left:20px;color:var(--soft);font-size:15px}
+ol li{margin-bottom:4px}
+.why{font-size:14px;color:var(--muted);margin:0 0 12px}
+.why b{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--raised);color:var(--soft)}
+.pick{height:44px;padding:0 16px;border-radius:13px;background:var(--raised);font-weight:800}
+.on .pick{background:var(--lime);color:var(--ink)}
+/* the phone */
+.ph{width:190px;height:380px;border-radius:26px;border:2px solid var(--line2);background:var(--ink);padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;box-shadow:0 16px 36px rgb(0 0 0/.4);font-size:12px}
+.ph .t{font-weight:700;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
+.ph .t b{color:var(--lime)}
+.ph .q{font:800 15px/1.2 var(--display);letter-spacing:-.01em}
+.ph .big{font:800 44px/1 var(--display);letter-spacing:-.04em;text-align:center}
+.ph .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ph .opt{border-radius:11px;background:var(--surface);border:1.5px solid var(--line2);padding:8px;font-weight:700;display:flex;align-items:center;gap:6px}
+.ph .opt.sel{border-color:var(--lime)}
+.ph .av{width:18px;height:18px;border-radius:50%;flex:none}
+.ph .cta{margin-top:auto;height:38px;border-radius:12px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:800 14px var(--display)}
+.ph .soft{color:var(--muted);font-weight:700;text-align:center}
+.ph .field{height:36px;border-radius:11px;border:1.5px solid var(--violet);display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:14px}
+.ph .row{display:flex;align-items:center;gap:8px;font-weight:700}
+.ph .row .v{margin-left:auto;font-variant-numeric:tabular-nums}
+.ph .barr{height:8px;border-radius:99px;background:var(--raised);overflow:hidden}
+.ph .barr i{display:block;height:100%;border-radius:99px}
+@media(max-width:1180px){.shelf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.card{grid-template-columns:minmax(0,1fr);padding:18px}.ph{margin:0 auto}.short{margin-left:0;width:100%}.short .btn{margin-left:auto}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s,box-shadow .2s}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Ten more games for Gotcha</h1>
+  <p class="lede">The same mix as the fourteen we have: quick reaction duels, think-alike and guessing games, one about each other, team games and hidden roles. Each fits 3–10 people in one room, each on their own phone, and most reuse pieces we already built.</p>
+  <div class="mix" id="mix"></div>
+</header>
+<div class="bar"><div class="wrap">
+  <button class="f" aria-pressed="true" data-m="All">All</button>
+  <button class="f" aria-pressed="false" data-m="Versus">Versus</button>
+  <button class="f" aria-pressed="false" data-m="Teams">Teams</button>
+  <button class="f" aria-pressed="false" data-m="Together">Together</button>
+  <button class="f" aria-pressed="false" data-m="Hidden roles">Hidden roles</button>
+  <div class="short"><span id="count">Nothing shortlisted</span><button class="btn" id="copy" disabled>Copy shortlist</button></div>
+</div></div>
+<main class="wrap"><div class="shelf" id="shelf"></div></main>
+<script>
+{
+const icons = {
+  odd: "M4 7h4v4H4zM10 7h4v4h-4zM16 6l4 3-4 3zM4 15h16",
+  sync: "M7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 20a7 7 0 0 1 14 0",
+  ballpark: "M3 18h18M6 18V9M12 18V5M18 18v-6",
+  clash: "M4 7h9M4 12h16M4 17h6M17 4l3 3-3 3",
+  ten: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4M10 2h4",
+  ranked: "M5 6h2M5 12h2M5 18h2M10 6h9M10 12h6M10 18h3",
+  faker: "M4 20l4-1 11-11-3-3L5 16zM15 15l5 5M20 15l-5 5",
+  banned: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8",
+  split: "M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4",
+  echo: "M4 12a8 8 0 0 1 16 0M7 12a5 5 0 0 1 10 0M10 12a2 2 0 0 1 4 0",
+};
+const av = c => `<span class="av" style="background:var(--${c})"></span>`;
+const games = [
+  { id: "odd", name: "Odd one", mode: "Hidden roles", players: "4–10", color: "violet",
+    line: "Everyone answers the same question. Almost.",
+    steps: ["Everyone gets a question, like “How many hours do you sleep?”. One player secretly gets a close cousin: “How many hours do you spend on your phone?”.", "All answers land on the screen together, with the real question.", "Talk it out, then vote for whoever got the other question.", "Catch them and everyone scores. Survive, or guess the real question, and they score big."],
+    why: "Answers that should fit but don’t give people away. Funny right away, with no prep.",
+    reuse: ["Mole’s vote", "Who’s who answer cards", "Question pairs list"],
+    phone: `<div class="t">Round 2 · Odd one<b>0:42</b></div><div class="soft" style="text-align:left">How many hours do you sleep?</div><div class="grid">${["sky","pink","lime","orange","yellow","mint"].map((c,i)=>`<div class="opt">${av(c)}<span style="font-size:18px;font-family:var(--display)">${[7,8,"6",3,7,8][i]}</span></div>`).join("")}</div><div class="q" style="margin-top:4px">Who had a different question?</div><div class="cta">Vote</div>` },
+  { id: "sync", name: "Sync", mode: "Versus", players: "3–10", color: "lime",
+    line: "Think like the room, not like you",
+    steps: ["A prompt: “Name a fruit.” “Best day of the week.”", "Everyone types one answer in 20 s.", "Matching answers are grouped. You score one point for each other person who wrote what you wrote.", "Fill in the bonus round together: if everyone writes the same word, everyone scores double."],
+    why: "No right answers, only the crowd. Instant arguments about whether “mobile” and “phone” match. The host can merge them.",
+    reuse: ["One word’s match cancel", "Text answer box"],
+    phone: `<div class="t">Name a fruit<b>+4</b></div><div class="big" style="font-size:34px">Banana</div><div class="row">${av("sky")}${av("pink")}${av("lime")}${av("mint")} <span class="v">5 said it</span></div><div class="barr"><i style="width:60%;background:var(--lime)"></i></div><div class="row" style="color:var(--muted)">Apple <span class="v">3</span></div><div class="row" style="color:var(--muted)">Mango <span class="v">1</span></div><div class="row" style="color:var(--pink)">Durian <span class="v">1</span></div><div class="cta">Next prompt</div>` },
+  { id: "ballpark", name: "Ballpark", mode: "Versus", players: "2–10", color: "sky",
+    line: "Nobody knows. Be the least wrong.",
+    steps: ["A question with a number answer: “How many bones are in your hand?”", "Everyone types a guess on a number pad.", "Guesses land on a number line, then the answer drops in.", "Closest scores most. A bonus round lets you bet on someone else’s guess."],
+    why: "Wild guesses are funnier than right ones, and nobody needs to know trivia to have a go.",
+    reuse: ["Dial’s line and reveal", "Who’s who number pad"],
+    phone: `<div class="t">Question 4 of 10<b>12 pts</b></div><div class="q">How many bones are in one human hand?</div><div style="position:relative;height:70px;margin-top:10px"><div style="position:absolute;left:0;right:0;top:34px;height:3px;background:var(--line2)"></div>${[[8,"pink"],[22,"sky"],[40,"lime"],[63,"orange"],[88,"yellow"]].map(([x,c])=>`<span class="av" style="position:absolute;left:${x}%;top:26px;background:var(--${c})"></span>`).join("")}<span style="position:absolute;left:47%;top:0;font:800 14px var(--display);color:var(--lime)">27</span><span style="position:absolute;left:49%;top:18px;width:3px;height:34px;background:var(--lime)"></span></div><div class="row">${av("lime")} You guessed 24 <span class="v" style="color:var(--lime)">+3</span></div><div class="cta">Next</div>` },
+  { id: "clash", name: "Clash", mode: "Versus", players: "2–10", color: "pink",
+    line: "Tap the colour, not the word",
+    steps: ["A word flashes up: BLUE, written in pink.", "Tap the ink colour, never the word. First right tap scores.", "Later rounds flip the rule (“tap the word now”) and add a shape to match.", "A wrong tap locks you out for a second."],
+    why: "Brains really do stumble on it, and watching a room of people miss it out loud is the fun.",
+    reuse: ["Race timing", "Hunt’s freeze", "RaceScores"],
+    phone: `<div class="t">Tap the colour<b>6</b></div><div class="big" style="color:var(--pink);font-size:56px;margin:26px 0">BLUE</div><div class="grid">${[["sky","Blue"],["pink","Pink"],["lime","Lime"],["yellow","Yellow"]].map(([c,n])=>`<div class="opt" style="background:var(--${c});color:var(--ink);justify-content:center;height:48px;font:800 15px var(--display)">${n}</div>`).join("")}</div><div class="soft">A wrong tap locks you for 1 s</div>` },
+  { id: "ten", name: "Ten", mode: "Versus", players: "2–10", color: "orange",
+    line: "Stop the clock at 10.00 s without looking",
+    steps: ["Everyone presses Start together. The clock shows for 3 seconds, then goes dark.", "Tap Stop when you think it hits 10.00.", "Closest to exactly 10 wins the round, and stopping early beats stopping late on a tie.", "Later rounds: 7 s, 15 s, and one where the clock speeds up before it hides."],
+    why: "No reflexes needed, so everyone has a chance. The reveal of 9.98 versus 12.40 gets a cheer every time.",
+    reuse: ["Jolt’s client timing", "Bar chart results"],
+    phone: `<div class="t">Round 3 · Stop at 10.00<b>2nd</b></div><div class="big" style="font-size:52px;margin-top:18px;color:var(--faint)">?.??</div><div class="soft">The clock is hidden</div><div class="cta" style="height:92px;border-radius:999px;width:92px;margin:14px auto 0;background:var(--orange);font-size:20px">Stop</div><div class="row" style="margin-top:auto">${av("sky")} Sam <span class="v">9.98</span></div><div class="row">${av("pink")} Ida <span class="v">10.21</span></div>` },
+  { id: "ranked", name: "Ranked", mode: "Versus", players: "3–10", color: "yellow",
+    line: "Put five things in someone else’s order",
+    steps: ["One player is the judge and gets five things: “Best pizza toppings”, “Worst chores”.", "They secretly drag them into their own order.", "Everyone else orders them the way they think the judge did.", "A point for every item in the right spot. The judge changes each round."],
+    why: "It’s about knowing your friends, like Who’s who, but with a debate built in when the order shows.",
+    reuse: ["Who’s who rotation", "Drag list (new)"],
+    phone: `<div class="t">Rank like Noor<b>0:31</b></div><div class="q">Worst chores</div>${["Ironing","Dishes","Hoovering","Laundry","Bins"].map((x,i)=>`<div class="opt" style="padding:7px 9px"><b style="color:var(--yellow);width:14px">${i+1}</b>${x}<span style="margin-left:auto;color:var(--faint)">≡</span></div>`).join("")}<div class="cta">Lock it in</div>` },
+  { id: "faker", name: "Faker", mode: "Hidden roles", players: "4–10", color: "mint",
+    line: "Everyone draws the word. One of you doesn’t know it.",
+    steps: ["Everyone gets the secret word, except the faker, who only gets the category.", "Each person adds one line to the shared drawing, in turn, twice round.", "Vote for the faker.", "If caught, the faker can still win by guessing the word."],
+    why: "Draw too well and the faker copies you. Too vague and you look guilty. A bit like Mole, but with pictures.",
+    reuse: ["Sketch canvas", "Mole’s vote and last guess"],
+    phone: `<div class="t">Category: animals<b>Your turn</b></div><div class="soft" style="text-align:left">Word: <b style="color:var(--text)">Giraffe</b></div><svg viewBox="0 0 160 150" style="background:#f5f1e8;border-radius:12px;width:100%"><path d="M40 120 q10-50 30-56 q4-40 10-50" stroke="#ff4fa3" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 70 q30 4 50 0 l4 50" stroke="#4cc9f0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="82" cy="14" r="7" stroke="#13111c" stroke-width="5" fill="none"/></svg><div class="row">${av("pink")}${av("sky")}${av("violet")}<span class="v">2 lines left</span></div><div class="cta">Add your line</div>` },
+  { id: "banned", name: "Banned", mode: "Teams", players: "4–10", color: "pink",
+    line: "Describe the word without the banned ones",
+    steps: ["Two teams. The talker sees a word and four banned words.", "Talk out loud, and your team shouts guesses. Tap Got it or Skip.", "The other team sees the banned words too and taps Buzz if you say one.", "60 s a turn. Most words after four rounds wins."],
+    why: "Loud, fast and very much a game for one room, with the other team as referees.",
+    reuse: ["Dial’s teams", "Agents’ team picker", "Word lists"],
+    phone: `<div class="t">Team lime · talker<b>0:48</b></div><div class="big" style="font-size:36px;margin-top:10px">Volcano</div><div class="soft" style="color:var(--pink)">Not: lava · mountain · erupt · hot</div><div class="grid" style="margin-top:auto"><div class="opt" style="justify-content:center;height:46px">Skip</div><div class="opt" style="justify-content:center;height:46px;background:var(--lime);color:var(--ink);border-color:var(--lime)">Got it</div></div><div class="row">Team lime <span class="v">7</span></div><div class="row" style="color:var(--muted)">Team pink <span class="v">5</span></div>` },
+  { id: "split", name: "Split", mode: "Versus", players: "4–10", color: "sky",
+    line: "Agree or not, then guess how many will",
+    steps: ["A statement: “Pineapple belongs on pizza.” “Meetings should be 25 minutes.”", "Secretly vote agree or disagree.", "Then guess how many in the room agreed.", "Points for the closest guess. No points for your opinion, so be honest."],
+    why: "Quick opinions with a twist that rewards reading the room. Works with any group, and the work pack writes itself.",
+    reuse: ["Dial’s guess slider", "Bluff’s pick flow"],
+    phone: `<div class="t">Statement 5 of 12<b>9 pts</b></div><div class="q">Pineapple belongs on pizza.</div><div class="grid"><div class="opt sel" style="justify-content:center">Agree</div><div class="opt" style="justify-content:center">Disagree</div></div><div class="soft" style="text-align:left;margin-top:6px">How many of 9 agree?</div><div class="big" style="font-size:40px;color:var(--sky)">4</div><div class="barr"><i style="width:44%;background:var(--sky)"></i></div><div class="cta">Lock in</div>` },
+  { id: "echo", name: "Echo", mode: "Together", players: "2–10", color: "violet",
+    line: "Repeat the sequence together, one tap each",
+    steps: ["The big screen plays a growing sequence of coloured pads.", "Each phone owns one or two colours.", "Play it back together: tap your colour when its turn comes.", "One slip and the room loses a life. How long a sequence can you reach?"],
+    why: "Everyone is needed every round, so the room goes quiet, then loud. A Together game that isn’t about words.",
+    reuse: ["Big-screen view", "Lives from Fuse"],
+    phone: `<div class="t">Length 9 · lives ●●○<b>Best 11</b></div><div class="soft">Your colours</div><div class="grid" style="flex:1">${[["violet",1],["yellow",0],["mint",0],["violet",0]].map(([c,o])=>`<div class="opt" style="background:var(--${c});border-color:var(--${c});opacity:${o?1:.35};border-radius:18px"></div>`).join("")}</div><div class="soft">Tap violet when it’s your turn</div>` },
+];
+const shelf = document.getElementById("shelf");
+shelf.innerHTML = games.map((g) => `
+  <article class="card" id="${g.id}" data-mode="${g.mode}">
+    <div class="ph" aria-hidden="true">${g.phone}</div>
+    <div>
+      <div class="head"><span class="tile" style="background:var(--${g.color})"><svg viewBox="0 0 24 24"><path d="${icons[g.id]}"/></svg></span>
+        <div><h2>${g.name}</h2><div class="meta">${g.mode} · ${g.players}</div></div></div>
+      <p class="line">${g.line}</p>
+      <ol>${g.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+      <p class="why"><b>Why it works:</b> ${g.why}</p>
+      <div class="tags">${g.reuse.map((r) => `<span class="tag">${r}</span>`).join("")}</div>
+      <button class="pick" type="button" data-id="${g.id}" aria-pressed="false">Shortlist</button>
+    </div>
+  </article>`).join("");
+
+const modes = ["Versus", "Teams", "Together", "Hidden roles"];
+document.getElementById("mix").innerHTML = modes.map((m) => `<span><b>${games.filter((g) => g.mode === m).length}</b> ${m}</span>`).join("");
+
+for (const b of document.querySelectorAll(".f")) b.addEventListener("click", () => {
+  for (const x of document.querySelectorAll(".f")) x.setAttribute("aria-pressed", String(x === b));
+  for (const c of shelf.children) c.hidden = b.dataset.m !== "All" && c.dataset.mode !== b.dataset.m;
+});
+
+let picked = new Set();
+try { picked = new Set(JSON.parse(localStorage.getItem("gotcha-shortlist") || "[]")); } catch {}
+const count = document.getElementById("count"), copy = document.getElementById("copy");
+function show() {
+  for (const c of shelf.children) {
+    const on = picked.has(c.id);
+    c.classList.toggle("on", on);
+    const b = c.querySelector(".pick");
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "Shortlisted" : "Shortlist";
+  }
+  count.textContent = picked.size ? `${picked.size} shortlisted` : "Nothing shortlisted";
+  copy.disabled = !picked.size;
+  try { localStorage.setItem("gotcha-shortlist", JSON.stringify([...picked])); } catch {}
+}
+shelf.addEventListener("click", (e) => {
+  const b = e.target.closest(".pick");
+  if (!b) return;
+  picked.has(b.dataset.id) ? picked.delete(b.dataset.id) : picked.add(b.dataset.id);
+  show();
+});
+copy.addEventListener("click", async () => {
+  const text = "Build these: " + games.filter((g) => picked.has(g.id)).map((g) => g.name).join(", ");
+  try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { copy.textContent = "Couldn’t copy"; }
+  setTimeout(() => (copy.textContent = "Copy shortlist"), 1600);
+});
+show();
+}
+</script>
+</body>
+</html>

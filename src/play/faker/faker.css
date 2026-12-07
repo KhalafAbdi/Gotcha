@@ -1,0 +1,105 @@
+/* Faker: one shared drawing as big as fits, the word (or not) above it, votes under it */
+.faker-stage { gap: 12px; }
+.faker-hint { font-size: 15px; font-weight: 700; color: var(--muted); }
+.faker-center { text-align: center; }
+.faker-host { align-self: center; min-width: 200px; }
+
+/* The card */
+.faker-look { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.faker-kicker { font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+.faker-category-big { font: 800 clamp(26px, 3vw, 40px) / 1.1 var(--display); letter-spacing: -0.02em; color: var(--sky); }
+.faker-big {
+  font: 800 clamp(44px, 6vw, 88px) / 1.02 var(--display); letter-spacing: -0.04em; color: var(--lime);
+  overflow-wrap: anywhere; text-wrap: balance; animation: faker-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.faker-big-fake { color: var(--pink); margin-top: 8px; }
+.faker-look .faker-hint { max-width: 44ch; }
+.faker-look .faker-host { margin-top: 12px; }
+@keyframes faker-pop { from { transform: scale(0.85); opacity: 0; } }
+
+/* Over the drawing: category, your word, whose line, the clock */
+.faker-top { display: flex; align-items: center; gap: 12px; min-height: 52px; flex-wrap: wrap; }
+.faker-top .timer { margin-left: auto; flex-shrink: 0; }
+.faker-what { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.faker-category { font: 800 18px var(--display); color: var(--sky); }
+.faker-chip { padding: 6px 14px; border-radius: 12px; font: 800 18px var(--display); white-space: nowrap; }
+.faker-chip-word { background: var(--lime); color: var(--ink); }
+.faker-chip-fake { background: var(--pink); color: var(--ink); }
+.faker-turn { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 800; font-size: 16px; color: var(--text-soft); }
+.faker-turn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.faker-turn-mine { color: var(--lime); }
+
+/* The drawing */
+.faker-pad { flex: 1; min-height: 140px; display: flex; justify-content: center; align-items: flex-start; container-type: size; }
+.faker-paper {
+  position: relative; width: min(100cqw, calc(100cqh * 4 / 3)); aspect-ratio: 4 / 3;
+  border-radius: 18px; overflow: hidden; border: 3px solid var(--line-strong); background: #1e1b2b;
+}
+.faker-paper-turn { border-color: var(--lime); box-shadow: 0 0 0 4px rgb(198 244 50 / 0.18); }
+.faker-canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.faker-canvas-open { cursor: crosshair; }
+
+/* Voting and the reveal */
+.faker-vote { display: flex; flex-direction: column; gap: 8px; }
+.faker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.faker-pick {
+  position: relative; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 10px;
+  border-radius: 14px; border: 2px solid var(--line-strong); background: var(--surface); text-align: left; cursor: pointer;
+}
+.faker-pick:disabled { cursor: default; }
+button.faker-pick:not(:disabled):hover { border-color: var(--text-soft); }
+.faker-pick:disabled:not(.faker-pick-mine) { opacity: 0.6; }
+.faker-pick-name { flex: 1; min-width: 0; font-weight: 800; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.faker-pick-mine { border-color: var(--lime); }
+.faker-pick-faker { border-color: var(--pink); background: var(--pink); color: var(--ink); }
+.faker-pick-dim { cursor: default; }
+.faker-pickers { position: absolute; right: 8px; bottom: -8px; display: flex; }
+.faker-pickers .avatar + .avatar { margin-left: -6px; }
+.faker-more { margin-left: 4px; font-size: 12px; font-weight: 800; }
+div.faker-pick { cursor: default; }
+/* The reveal’s vote list stays short, so the drawing above it keeps its size */
+.faker-grid-result { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
+.faker-grid-result .faker-pick { min-height: 44px; padding: 4px 8px; }
+
+.faker-reveal { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.faker-reveal-title { font: 800 clamp(24px, 2.8vw, 36px) / 1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.faker-word-inline { color: var(--lime); }
+
+.faker-guess { display: flex; flex-direction: column; gap: 8px; width: min(640px, 100%); margin: 0 auto; }
+.faker-guess-label { font: 800 20px / 1.2 var(--display); text-align: center; }
+.faker-guess-row { display: flex; gap: 10px; }
+.faker-field {
+  flex: 1; min-width: 0; height: 56px; padding: 0 16px; border-radius: 16px; border: 2px solid var(--line-strong);
+  background: var(--surface); font-size: 20px; font-weight: 700;
+}
+.faker-field::placeholder { color: #5c5770; }
+.faker-field:focus { outline: none; border-color: var(--violet); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faker-big { animation: none; }
+}
+
+/* Small laptops: a slimmer score list, so the drawing keeps most of the width */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .faker .race-body { grid-template-columns: minmax(0, 1fr) 190px; gap: 14px; }
+  .faker .race-score { gap: 8px; padding: 4px 10px 4px 4px; }
+  .faker .race-place { display: none; }
+  .faker-reveal-title { font-size: 24px; }
+}
+
+/* Phones: the drawing full width, scores under it */
+@media (max-width: 760px) {
+  .faker-stage { gap: 10px; }
+  .faker-pad { flex: none; min-height: 0; container-type: normal; display: block; }
+  .faker-paper { width: 100%; border-radius: 14px; }
+  .faker-top { min-height: 0; gap: 8px; }
+  .faker-category { font-size: 16px; }
+  .faker-chip { font-size: 16px; padding: 5px 12px; }
+  .faker-turn { order: 3; flex-basis: 100%; font-size: 15px; }
+  .faker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faker-pick { min-height: 48px; }
+  .faker-look { margin: 24px 0; }
+  .faker-big { font-size: 48px; }
+  .faker-reveal-title { font-size: 22px; }
+  .faker-field { font-size: 18px; height: 52px; }
+}

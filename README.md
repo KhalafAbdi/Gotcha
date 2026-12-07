@@ -5,7 +5,7 @@
 Party games for a team in the same room, with no ads and no accounts. One person makes a room, everyone else joins
 from their own phone or laptop with a four-letter code, and the host picks what to play.
 
-2–10 players. Fourteen games:
+2–10 players. Twenty-three games:
 
 | Game | Mode | Players | In one line |
 |---|---|---|---|
@@ -23,6 +23,15 @@ from their own phone or laptop with a four-letter code, and the host picks what 
 | Jolt | Versus | 2–10 | Wait for it, then tap |
 | Pair | Versus | 2–10 | One symbol matches, find it first |
 | Who’s who | Versus | 3–10 | Answer about you, guess who said it |
+| Clash | Versus | 2–10 | Tap the colour, not the word |
+| Split | Versus | 4–10 | Agree or not, then guess how many will |
+| Sync | Versus | 3–10 | Think like the room, not like you |
+| Odd one | Hidden roles | 4–10 | Everyone answers the same question. Almost. |
+| Ten | Versus | 2–10 | Stop the clock at 10.00 s without looking |
+| Ranked | Versus | 3–10 | Put five things in someone else’s order |
+| Ballpark | Versus | 2–10 | Nobody knows. Be the least wrong. |
+| Faker | Hidden roles | 4–10 | Everyone draws the word. One of you doesn’t know it. |
+| Banned | Teams | 4–10 | Describe the word without the banned ones |
 
 ## How it works
 

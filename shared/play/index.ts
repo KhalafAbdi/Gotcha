@@ -11,6 +11,15 @@ import { oneWordRules } from "./one-word.ts";
 import { pairRules } from "./pair.ts";
 import { punchlineRules } from "./punchline.ts";
 import { whoRules } from "./who.ts";
+import { clashRules } from "./clash.ts";
+import { splitRules } from "./split.ts";
+import { syncRules } from "./sync.ts";
+import { oddRules } from "./odd.ts";
+import { tenRules } from "./ten.ts";
+import { rankedRules } from "./ranked.ts";
+import { ballparkRules } from "./ballpark.ts";
+import { fakerRules } from "./faker.ts";
+import { bannedRules } from "./banned.ts";
 import type { GameRules, PlayId } from "./types.ts";
 
 // oxlint-disable-next-line no-explicit-any -- each game has its own state, settings and view
@@ -28,6 +37,15 @@ export const playRules: Record<PlayId, GameRules<any, any, any>> = {
   jolt: joltRules,
   pair: pairRules,
   who: whoRules,
+  clash: clashRules,
+  split: splitRules,
+  sync: syncRules,
+  odd: oddRules,
+  ten: tenRules,
+  ranked: rankedRules,
+  ballpark: ballparkRules,
+  faker: fakerRules,
+  banned: bannedRules,
 };
 
 export function isPlayId(id: unknown): id is PlayId {
