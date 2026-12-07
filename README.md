@@ -5,7 +5,7 @@
 Party games for a team in the same room, with no ads and no accounts. One person makes a room, everyone else joins
 from their own phone or laptop with a four-letter code, and the host picks what to play.
 
-2–10 players. Ten games:
+2–10 players. Thirteen games:
 
 | Game | Mode | Players | In one line |
 |---|---|---|---|
@@ -19,6 +19,9 @@ from their own phone or laptop with a four-letter code, and the host picks what 
 | Bluff | Versus | 3–10 | Fake an answer, spot the real one |
 | One word | Together | 3–10 | One clue each, matches cancel |
 | Dial | Teams | 2–10 | Argue out loud, turn the dial |
+| Hunt | Versus | 2–10 | A number is called, tap it first |
+| Jolt | Versus | 2–10 | Wait for it, then tap |
+| Pair | Versus | 2–10 | One symbol matches, find it first |
 
 ## How it works
 

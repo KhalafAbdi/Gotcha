@@ -1,7 +1,7 @@
 /** Every game but Sketch runs on the server through this contract: rules only, no I/O. */
-export type PlayId = "chain" | "fuse" | "agents" | "mole" | "nightfall" | "punchline" | "bluff" | "one-word" | "dial";
+export type PlayId = "chain" | "fuse" | "agents" | "mole" | "nightfall" | "punchline" | "bluff" | "one-word" | "dial" | "hunt" | "jolt" | "pair";
 
-export const playIds: PlayId[] = ["chain", "fuse", "agents", "mole", "nightfall", "punchline", "bluff", "one-word", "dial"];
+export const playIds: PlayId[] = ["chain", "fuse", "agents", "mole", "nightfall", "punchline", "bluff", "one-word", "dial", "hunt", "jolt", "pair"];
 
 export interface Seat {
   id: string;

@@ -1,0 +1,38 @@
+/* Shared by the reaction games (Hunt, Jolt, Pair): the stage beside a score list */
+.race-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 320px); gap: 20px; }
+.race-stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.race-side { min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.race-side-head { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+.race-scores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; min-height: 0; }
+.race-score { display: flex; align-items: center; gap: 10px; padding: 5px 12px 5px 6px; border-radius: 14px; background: var(--surface); border: 2px solid transparent; transition: background 0.3s; }
+.race-score-you { border-color: var(--line-strong); }
+.race-score-hot { background: #1f2a14; }
+.race-place { width: 30px; flex: none; font-size: 12px; font-weight: 700; color: var(--faint); text-align: right; }
+.race-name { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.race-name strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-name span { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.race-score-hot .race-name span { color: var(--lime); }
+.race-points { font: 800 19px var(--display); font-variant-numeric: tabular-nums; }
+
+/* A short line over the stage: who got it, or what went wrong */
+.race-chip {
+  align-self: center; padding: 8px 18px; border-radius: 14px; font: 800 20px var(--display); white-space: nowrap;
+  box-shadow: 0 5px 0 rgb(0 0 0 / 0.5); animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.race-chip-good { background: var(--lime); color: var(--ink); }
+.race-chip-plain { background: var(--text); color: var(--ink); }
+.race-chip-bad { background: var(--pink); color: var(--ink); }
+.race-chip-quiet { background: var(--raised); color: var(--text-soft); box-shadow: none; }
+.race-note { min-height: 40px; display: flex; justify-content: center; align-items: center; }
+.race-shake { animation: race-shake 0.4s; }
+@keyframes race-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .race-chip, .race-shake { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .race-body { display: flex; flex-direction: column; gap: 14px; }
+  .race-scores { overflow: visible; }
+}

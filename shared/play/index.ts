@@ -3,9 +3,12 @@ import { bluffRules } from "./bluff.ts";
 import { chainRules } from "./chain.ts";
 import { dialRules } from "./dial.ts";
 import { fuseRules } from "./fuse.ts";
+import { huntRules } from "./hunt.ts";
+import { joltRules } from "./jolt.ts";
 import { moleRules } from "./mole.ts";
 import { nightfallRules } from "./nightfall.ts";
 import { oneWordRules } from "./one-word.ts";
+import { pairRules } from "./pair.ts";
 import { punchlineRules } from "./punchline.ts";
 import type { GameRules, PlayId } from "./types.ts";
 
@@ -20,6 +23,9 @@ export const playRules: Record<PlayId, GameRules<any, any, any>> = {
   bluff: bluffRules,
   "one-word": oneWordRules,
   dial: dialRules,
+  hunt: huntRules,
+  jolt: joltRules,
+  pair: pairRules,
 };
 
 export function isPlayId(id: unknown): id is PlayId {

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction games</title>
+<meta name="claude:search" content="Design proposals for three head-to-head reaction party games: Hunt (find the called number on a 1–100 board), Jolt (tap when the screen says Now, dodge the fakes) and Pair (spot the one symbol your card shares with the middle card). Each has a playable phone demo, every screen state as small phones, the host screen and the rules. Dark party-game look with lime, pink and sky accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Gotcha's own — loud, playful, short plain copy.
+   IDEA: a judging table of three game cartridges, each one playable.
+   PICTURE: a live phone you can actually play, then every state as small phones, then the host screen.
+   COLOUR and TYPE: Gotcha's tokens (ink ground, lime/pink/sky), Bricolage + DM Sans, dark in both themes.
+   LAYOUT: one band per game: phone left, rules right; state strip and host screen below. */
+:root{color-scheme:dark;--ink:#13111c;--deep:#0b0a12;--surface:#1e1b2b;--raised:#2a2540;--line:#2e2a40;--line2:#35304a;--text:#f5f1e8;--soft:#c9c4d6;--muted:#a8a3b8;--faint:#6f6a82;--lime:#c6f432;--pink:#ff4fa3;--sky:#4cc9f0;--orange:#ff8a3d;--violet:#9b6bff;--yellow:#ffd23f;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:40px 0 8px}
+h1{font:800 clamp(34px,5vw,52px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.nav a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:13px;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;font:800 16px var(--display)}
+.nav i{width:12px;height:12px;border-radius:4px;transform:rotate(-8deg)}
+.fair{margin:26px 0 0;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--soft);font-size:15px;max-width:860px}
+.fair b{color:var(--text)}
+section.game{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+.g-head{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.tile{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.tile svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.g-head h2{font:800 40px/1 var(--display);letter-spacing:-.04em;margin:0}
+.g-head p{margin:4px 0 0;color:var(--muted)}
+.g-main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.live .sc{width:100%;max-width:340px}
+.demo-note{font-size:13px;color:var(--faint);margin:10px 0 0;text-align:center}
+.info h3,.sub{font:800 20px/1.2 var(--display);margin:0 0 10px;letter-spacing:-.02em}
+.sub{margin:36px 0 12px}
+.info ul{margin:0 0 22px;padding-left:20px;color:var(--soft)}
+.info li{margin:0 0 6px}
+.info .set{color:var(--muted);font-size:15px;margin:-10px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+td.ten{color:var(--lime)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.strip figure{margin:0;flex:none;width:156px;scroll-snap-align:start}
+.strip figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.host{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
+/* scaling frames */
+.sc{position:relative;overflow:hidden}
+.sc>.in{position:absolute;left:0;top:0;transform-origin:0 0}
+.phone{border-radius:28px;border:2px solid var(--line2);background:var(--ink);box-shadow:0 20px 50px rgb(0 0 0/.45)}
+.strip .phone{border-radius:16px;box-shadow:none}
+/* ===== in-game screens (drawn at 390 × 844) ===== */
+.scr{width:390px;height:844px;display:flex;flex-direction:column;padding:18px 16px 20px;position:relative;font-family:var(--body);color:var(--text);background:var(--ink);overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;height:36px;font-weight:700;color:var(--muted);font-size:15px}
+.bar .pts{color:var(--lime);font:800 18px var(--display)}
+.chip{position:absolute;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:14px;font:800 20px var(--display);white-space:nowrap;box-shadow:0 6px 0 rgb(0 0 0/.5)}
+.big{font:800 120px/1 var(--display);letter-spacing:-.05em;text-align:center}
+.avatar{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font:800 13px var(--body);color:var(--ink);flex:none}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgb(19 17 28/.86);text-align:center;padding:24px}
+.cover .big{font-size:150px;color:var(--lime)}
+.btn{height:56px;padding:0 28px;border-radius:18px;font:800 19px var(--display);background:var(--lime);color:var(--ink);box-shadow:0 6px 0 rgb(0 0 0/.5)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgb(0 0 0/.5)}
+.rows{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:10px}
+.rows li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.rows .v{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rows .me{color:var(--lime)}
+.place{font:800 64px/1 var(--display);letter-spacing:-.04em}
+/* Hunt */
+.h-call{text-align:center;padding:8px 0 14px}
+.h-call .num{font:800 112px/1 var(--display);letter-spacing:-.05em;color:var(--text)}
+.h-call .num.sum{font-size:76px;line-height:1.47}
+.h-call small{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-top:4px}
+.h-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;transition:opacity .15s}
+.h-grid button{aspect-ratio:1;border-radius:8px;background:var(--surface);border:1px solid var(--line2);font:800 16px var(--display);font-variant-numeric:tabular-nums;color:var(--text);padding:0}
+.h-grid button.gone{background:transparent;border-color:transparent;pointer-events:none}
+.h-grid button.hit{background:var(--lime);color:var(--ink)}
+.h-grid button.miss{background:var(--pink);color:var(--ink)}
+.h-grid.frozen{opacity:.35;animation:shake .4s}
+.h-foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:700}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* Jolt */
+.j{transition:background .05s}
+.j .word{margin:auto 0;text-align:center;font:800 110px/1 var(--display);letter-spacing:-.05em}
+.j.wait{background:var(--deep)}.j.wait .word{color:var(--faint);font-size:72px}
+.j.now{background:var(--lime);color:var(--ink)}.j.now .bar,.j.now .bar .pts{color:var(--ink)}
+.j.fakeA{background:var(--pink);color:var(--ink)}.j.fakeA .bar,.j.fakeA .bar .pts{color:var(--ink)}
+.j.fakeB{background:var(--lime);color:var(--ink)}.j.fakeB .word{font-size:84px}.j.fakeB .bar,.j.fakeB .bar .pts{color:var(--ink)}
+.j.soon{background:var(--surface)}.j.soon .word{color:var(--pink);font-size:80px}
+.j .hint{text-align:center;font-weight:700;color:inherit;opacity:.7;margin-bottom:24px}
+.bars{display:flex;flex-direction:column;gap:8px;width:100%}
+.bars div{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.bars span.b{height:22px;border-radius:5px;background:var(--line2)}
+.bars .me span.b{background:var(--lime)}
+.bars em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Pair */
+.p-card{width:300px;height:300px;margin:0 auto;border-radius:50%;background:var(--surface);border:2px solid var(--line2);position:relative;flex:none}
+.p-card.mine{background:var(--raised)}
+.p-card button{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;display:grid;place-items:center;border-radius:50%;padding:0}
+.p-card svg{width:58px;height:58px}
+.p-card.locked{opacity:.35}
+.p-card .match{background:var(--text);box-shadow:0 0 0 5px var(--lime)}
+.p-lbl{text-align:center;font-weight:700;color:var(--muted);font-size:14px;margin:12px 0 8px}
+/* Host screens (1440 × 900) */
+.hs{width:1440px;height:900px;background:var(--ink);padding:48px 56px;display:grid;grid-template-columns:1fr 400px;gap:48px;color:var(--text);font-family:var(--body)}
+.hs .side{display:flex;flex-direction:column;gap:14px}
+.hs .side h4{margin:0 0 6px;font:800 26px var(--display);color:var(--muted)}
+.hs .rows li{font-size:24px}.hs .avatar{width:48px;height:48px;font-size:17px}
+.hs .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.hs .k{font:700 30px var(--body);color:var(--muted)}
+@media(max-width:760px){.g-main{grid-template-columns:minmax(0,1fr)}.live .sc{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Three reaction games for Gotcha</h1>
+  <p class="lede">Each one is playable here on its phone against made-up opponents. Below each phone are every screen it can show and the shared host screen, drawn at 1440 × 900.</p>
+  <nav class="nav">
+    <a href="#hunt"><i style="background:var(--sky)"></i>Hunt</a>
+    <a href="#jolt"><i style="background:var(--lime)"></i>Jolt</a>
+    <a href="#pair"><i style="background:var(--pink)"></i>Pair</a>
+  </nav>
+  <p class="fair"><b>Fair on Wi‑Fi:</b> the server sends each prompt with a time to show it, phones show it at the same moment, and each phone times its own tap. After the first tap arrives the server waits 300 ms for others and takes the fastest, so the phone nearest the router has no edge. Taps under 100 ms don’t count.</p>
+</header>
+
+<section class="game" id="hunt">
+  <div class="g-head"><div class="tile" style="background:var(--sky);transform:rotate(-6deg)"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg></div>
+    <div><h2>Hunt</h2><p>A number is called, tap it first · Versus · 2–10</p></div></div>
+  <div class="g-main">
+    <div class="live"><div class="sc phone" data-w="390" data-h="844"><div class="in" id="hunt-live"></div></div><p class="demo-note">Demo: 10 calls against Sam</p></div>
+    <div class="info">
+      <h3>Rules</h3>
+      <ul>
+        <li>Everyone gets the numbers 1–100, shuffled differently for each player and reshuffled every call.</li>
+        <li>The first correct tap wins the point. A wrong tap freezes your board for 1 s.</li>
+        <li>Each called number leaves every board, so boards thin out and calls get faster.</li>
+        <li>From call 11 on the call is a sum, like “7 + 38”.</li>
+      </ul>
+      <p class="set">Settings: 10, 15 or 20 calls · sums on or off</p>
+      <h3>How it scored</h3>
+      <table><thead><tr><th>Draft</th><th>Newbie</th><th>Regular</th><th>Expert</th><th>What changed</th></tr></thead><tbody>
+        <tr><td>v1</td><td class="n">8</td><td class="n">6</td><td class="n">5</td><td>One board for everyone: people copied neighbours and learned it by heart</td></tr>
+        <tr><td>v2</td><td class="n ten">10</td><td class="n">9</td><td class="n">9</td><td>Shuffled per player, phones time their own taps</td></tr>
+        <tr><td>v3</td><td class="n ten">10</td><td class="n ten">10</td><td class="n ten">10</td><td>Called numbers leave the board, late calls are sums, wrong taps shake</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <h3 class="sub">Every state</h3><div class="strip" id="hunt-strip"></div>
+  <h3 class="sub">Host screen</h3><div class="sc host" data-w="1440" data-h="900"><div class="in" id="hunt-host"></div></div>
+</section>
+
+<section class="game" id="jolt">
+  <div class="g-head"><div class="tile" style="background:var(--lime);transform:rotate(5deg)"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h8l-1 8 9-12h-8z"/></svg></div>
+    <div><h2>Jolt</h2><p>Wait for it, then tap · Versus · 2–10</p></div></div>
+  <div class="g-main">
+    <div class="live"><div class="sc phone" data-w="390" data-h="844"><div class="in" id="jolt-live"></div></div><p class="demo-note">Demo: 5 rounds against Ali, Noor and Jonas</p></div>
+    <div class="info">
+      <h3>Rules</h3>
+      <ul>
+        <li>The screen says “Wait” for 2–6 s, then turns lime and says “Now”. Fastest tap scores.</li>
+        <li>Fakes can flash first: pink with “Now”, or lime with “Not yet”. Tap one, or tap during “Wait”, and you sit out the round.</li>
+        <li>Points by place each round: 5, 3, 2, 1. Seven rounds; fakes get trickier from round 4.</li>
+      </ul>
+      <p class="set">Settings: 5, 7 or 10 rounds · fakes on or off</p>
+      <h3>How it scored</h3>
+      <table><thead><tr><th>Draft</th><th>Newbie</th><th>Regular</th><th>Expert</th><th>What changed</th></tr></thead><tbody>
+        <tr><td>v1</td><td class="n">9</td><td class="n">5</td><td class="n">4</td><td>A single “Now”: rounds felt like coin flips and the router decided</td></tr>
+        <tr><td>v2</td><td class="n ten">10</td><td class="n ten">10</td><td class="n ten">10</td><td>Fakes, sitting out for early taps, points by place, phones time their own taps</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <h3 class="sub">Every state</h3><div class="strip" id="jolt-strip"></div>
+  <h3 class="sub">Host screen</h3><div class="sc host" data-w="1440" data-h="900"><div class="in" id="jolt-host"></div></div>
+</section>
+
+<section class="game" id="pair">
+  <div class="g-head"><div class="tile" style="background:var(--pink);transform:rotate(-4deg)"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div>
+    <div><h2>Pair</h2><p>One symbol matches, find it first · Versus · 2–10</p></div></div>
+  <div class="g-main">
+    <div class="live"><div class="sc phone" data-w="390" data-h="844"><div class="in" id="pair-live"></div></div><p class="demo-note">Demo: first to 5 against Ali</p></div>
+    <div class="info">
+      <h3>Rules</h3>
+      <ul>
+        <li>The middle card has 8 symbols. Your card has 8 more, and exactly one of them is on the middle card.</li>
+        <li>Everyone has a different card, so everyone hunts for a different match.</li>
+        <li>Tap your match first to win the round. A wrong tap locks your card for 1 s.</li>
+        <li>Symbols are plain things you can shout out loud: key, fish, moon. First to 10 wins.</li>
+      </ul>
+      <p class="set">Settings: first to 5, 10 or 15</p>
+      <h3>How it scored</h3>
+      <table><thead><tr><th>Draft</th><th>Newbie</th><th>Regular</th><th>Expert</th><th>What changed</th></tr></thead><tbody>
+        <tr><td>v1</td><td class="n">6</td><td class="n">9</td><td class="n">9</td><td>Abstract shapes were hard to name out loud, icons too small on a phone</td></tr>
+        <tr><td>v2</td><td class="n ten">10</td><td class="n ten">10</td><td class="n ten">10</td><td>Nameable icons at 56 px or more, a 1 s lock instead of losing points, the match pulses on reveal</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <h3 class="sub">Every state</h3><div class="strip" id="pair-strip"></div>
+  <h3 class="sub">Host screen</h3><div class="sc host" data-w="1440" data-h="900"><div class="in" id="pair-host"></div></div>
+</section>
+<p class="demo-note" style="padding:24px 0 48px">Names, scores and times are sample data.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLS=['var(--lime)','var(--pink)','var(--sky)','var(--orange)','var(--violet)','var(--yellow)'];
+const NAMES=['You','Sam','Ali','Noor','Jonas','Mia','Leo','Ida','Omar','Freja'];
+const av=(n,i)=>`<span class="avatar" style="background:${COLS[i%6]}">${n.slice(0,2).toUpperCase()}</span>`;
+const rows=(list,me)=>`<ul class="rows">${list.map(([n,v],i)=>`<li class="${n===me?'me':''}">${av(n,NAMES.indexOf(n))}<span>${n}</span><span class="v">${v}</span></li>`).join('')}</ul>`;
+const pt=n=>n+(n==1?" pt":" pts");
+const ord=p=>p+(['th','st','nd','rd'][p]||'th');
+const fin=(place,line,list)=>`<div class="scr"><div class="bar"><span>Game over</span></div><div style="margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><div class="place" style="color:${place==1?'var(--lime)':'var(--text)'}">${ord(place)}</div><div style="color:var(--muted);font-weight:700">${line}</div></div>${rows(list,'You')}</div>`;
+
+/* ---------- HUNT ---------- */
+function huntPhone(s){
+  const grid=s.board.map(n=>`<button data-n="${n}" class="${s.gone.has(n)?'gone':''} ${s.mark&&s.mark.n===n?s.mark.c:''}">${s.gone.has(n)?'':n}</button>`).join('');
+  let over='';
+  if(s.count) over=`<div class="cover"><div class="big">${s.count}</div><div style="color:var(--muted);font-weight:700">Find the number first</div></div>`;
+  if(s.frozen) over=`<div class="chip" style="top:430px;background:var(--pink);color:var(--ink)">Wrong, 1 s</div>`;
+  if(s.hit) over=`<div class="chip" style="bottom:110px;background:${s.hit.me?'var(--lime)':'var(--text)'};color:var(--ink)">${s.hit.me?'You':s.hit.who}, ${(s.hit.t/1000).toFixed(2)} s</div>`;
+  if(s.start) over=`<div class="cover"><div style="font:800 34px var(--display)">Ready to hunt?</div><button class="btn" data-a="start">Start</button></div>`;
+  return `<div class="scr"><div class="bar"><span>Call ${s.round}</span><span class="pts">${pt(s.score)}</span></div>
+  <div class="h-call"><div class="num ${String(s.call).includes('+')?'sum':''}">${s.call}</div><small>${String(s.call).includes('+')?'Find the sum':'Find it'}</small></div>
+  <div class="h-grid ${s.frozen?'frozen':''}">${grid}</div>
+  <div class="h-foot"><span>Sam ${pt(s.them)}</span></div>${over}</div>`;
+}
+{
+  const el=$('hunt-live');let s,timer,ghost;
+  const fresh=()=>({board:shuffle([...Array(100)].map((_,i)=>i+1)),gone:new Set(),round:'1 / 10',call:'–',score:0,them:0,calls:0,start:true});
+  const draw=()=>el.innerHTML=huntPhone(s);
+  function next(){
+    clearTimeout(ghost);s.hit=null;s.mark=null;s.frozen=false;
+    if(s.calls>=10){const w=s.score>=s.them;el.innerHTML=fin(w?1:2,`${s.score} of 10 calls`,[['You',s.score+' pts'],['Sam',s.them+' pts']].sort((a,b)=>parseInt(b[1])-parseInt(a[1])))+'';el.firstChild.insertAdjacentHTML('beforeend','<button class="btn" data-a="again" style="margin-top:18px">Play again</button>');return}
+    const left=[...Array(100)].map((_,i)=>i+1).filter(n=>!s.gone.has(n)&&n>2);
+    s.target=left[R(0,left.length-1)];s.calls++;s.round=`${s.calls} / 10`;
+    if(s.calls>7){const a=R(1,s.target-1);s.call=`${a} + ${s.target-a}`}else s.call=s.target;
+    s.board=shuffle(s.board);s.open=true;s.t0=performance.now();draw();
+    const g=R(1300,3200);ghost=setTimeout(()=>{if(!s.open)return;s.open=false;s.them++;s.hit={who:'Sam',t:g};s.mark={n:s.target,c:'hit'};draw();timer=setTimeout(()=>{s.gone.add(s.target);next()},1300)},g);
+  }
+  function countdown(n){s.start=false;s.count=n;draw();if(n>1)timer=setTimeout(()=>countdown(n-1),700);else timer=setTimeout(()=>{s.count=0;next()},700)}
+  el.addEventListener('click',e=>{
+    const a=e.target.closest('[data-a]');if(a){clearTimeout(timer);clearTimeout(ghost);s=fresh();if(a.dataset.a==='start'||a.dataset.a==='again')countdown(3);return}
+    const b=e.target.closest('[data-n]');if(!b||!s.open||s.frozen)return;
+    const n=+b.dataset.n;
+    if(n===s.target){s.open=false;clearTimeout(ghost);s.score++;s.hit={me:true,t:performance.now()-s.t0};s.mark={n,c:'hit'};draw();timer=setTimeout(()=>{s.gone.add(n);next()},1100)}
+    else{s.frozen=true;s.mark={n,c:'miss'};draw();setTimeout(()=>{if(s.frozen){s.frozen=false;s.mark=null;draw()}},1000)}
+  });
+  s=fresh();draw();
+  const base=shuffle([...Array(100)].map((_,i)=>i+1)),gone=new Set(shuffle(base).slice(0,34));
+  const st=(o)=>huntPhone(Object.assign({board:base,gone:new Set(),round:'1 / 15',call:42,score:0,them:0},o));
+  const g2=new Set(gone);[...g2].includes(42)&&g2.delete(42);
+  $('hunt-strip').innerHTML=[
+    ['Get ready',st({count:2,call:'–'})],
+    ['Live, early',st({call:42})],
+    ['Wrong tap',st({call:42,frozen:true,mark:{n:base[13],c:'miss'}})],
+    ['You got it',st({call:42,score:4,round:'6 / 15',gone:g2,hit:{me:true,t:840},mark:{n:42,c:'hit'}})],
+    ['Someone else got it',st({call:42,score:3,round:'6 / 15',gone:g2,hit:{who:'Noor',t:910},mark:{n:42,c:'hit'}})],
+    ['Late call, a sum',st({call:'7 + 38',round:'12 / 15',score:6,gone:new Set([...g2].filter(n=>n!==45).concat(base.slice(40,70).filter(n=>n!==45)))})],
+    ['Final',fin(2,'Best find 0.61 s',[['Noor','9 pts'],['You','7 pts'],['Sam','6 pts'],['Ali','4 pts']])]
+  ].map(([c,h])=>`<figure><div class="sc phone" data-w="390" data-h="844"><div class="in">${h}</div></div><figcaption>${c}</figcaption></figure>`).join('');
+  const sc=[['Noor',7],['You',6],['Sam',5],['Ali',5],['Jonas',4],['Mia',3],['Leo',3],['Ida',2],['Omar',1],['Freja',0]];
+  $('hunt-host').innerHTML=`<div class="hs"><div class="stage"><div class="k">Call 9 of 15</div><div style="font:800 380px/0.9 var(--display);letter-spacing:-.06em">63</div><div class="k">Noor got 42 in 0.91 s</div></div><div class="side"><h4>Scores</h4>${rows(sc.map(([n,v])=>[n,v+' pts']))}</div></div>`;
+}
+
+/* ---------- JOLT ---------- */
+function joltPhone(s){
+  const bar=`<div class="bar"><span>Round ${s.round}</span><span class="pts">${pt(s.score)}</span></div>`;
+  if(s.st==='result'){
+    const max=Math.max(...s.res.map(r=>r.ms||0),1);
+    return `<div class="scr"><div class="bar"><span>Round ${s.round}</span><span class="pts">${pt(s.score)}</span></div><div style="margin:auto 0;text-align:center"><div class="place" style="color:${s.place==1?'var(--lime)':'var(--text)'}">${s.place?ord(s.place):'Out'}</div><div style="color:var(--muted);font-weight:700;margin-top:6px">${s.line}</div></div>
+    <div class="bars">${s.res.map(r=>`<div class="${r.n==='You'?'me':''}">${av(r.n,NAMES.indexOf(r.n))}<span class="b" style="width:${r.ms?Math.round(r.ms/max*200):6}px"></span><em>${r.ms?r.ms+' ms':'out'}</em></div>`).join('')}</div>${s.btn?'<button class="btn" data-a="next" style="margin-top:28px">Next round</button>':''}</div>`;
+  }
+  const map={wait:['Wait','Hold still'],now:['Now','Tap'],fakeA:['Now','Don’t'],fakeB:['Not yet','Don’t'],soon:['Too soon','You sit this round out'],start:['Jolt','Tap when it turns lime and says “Now”']};
+  const [w,h]=map[s.st];
+  return `<div class="scr j ${s.st}" data-a="tap">${bar}<div class="word" style="${s.st==='start'?'color:var(--lime)':''}">${w}</div><div class="hint">${s.st==='fakeA'||s.st==='fakeB'?'':h}</div>${s.st==='start'?'<button class="btn" data-a="go" style="align-self:center;margin-bottom:40px">Start</button>':''}</div>`;
+}
+{
+  const el=$('jolt-live');let s,tm=[];
+  const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+  const draw=()=>el.innerHTML=joltPhone(s);
+  const PTS=[5,3,2,1];
+  function round(){
+    clr();s.round++;if(s.round>5){el.innerHTML=fin(s.score>=12?1:s.score>=8?2:3,`${pt(s.score)} · best ${s.best?s.best+' ms':'–'}`,[['You',s.score+' pts'],['Ali',s.ai+' pts']]);el.firstChild.insertAdjacentHTML('beforeend','<button class="btn" data-a="again" style="margin-top:18px">Play again</button>');return}
+    s.st='wait';draw();
+    const d=R(2000,5000);
+    if(s.round>1&&Math.random()<.6){const at=R(900,d-700);tm.push(setTimeout(()=>{if(s.st!=='wait')return;s.st=Math.random()<.5?'fakeA':'fakeB';draw();tm.push(setTimeout(()=>{if(s.st.startsWith('fake')){s.st='wait';draw()}},550))},at))}
+    tm.push(setTimeout(()=>{if(s.st!=='wait')return;s.st='now';s.t0=performance.now();draw();tm.push(setTimeout(()=>{if(s.st==='now')finish(null)},1500))},d));
+  }
+  function finish(ms){
+    clr();const ghosts=[['Ali',R(215,300)],['Noor',R(240,340)],['Jonas',R(260,380)]];
+    const all=ghosts.map(([n,m])=>({n,ms:m}));if(ms)all.push({n:'You',ms});else all.push({n:'You',ms:0});
+    const ranked=all.filter(r=>r.ms).sort((a,b)=>a.ms-b.ms);
+    const pl=ms?ranked.findIndex(r=>r.n==='You')+1:0;
+    if(pl)s.score+=PTS[pl-1]||0;if(ms&&(!s.best||ms<s.best))s.best=ms;
+    s.ai+=PTS[ranked.findIndex(r=>r.n==='Ali')]||0;
+    s.st='result';s.place=pl;s.line=ms?`${ms} ms · +${PTS[pl-1]||0}`:(s.early?'Tapped too soon':'Too slow');s.res=ranked.concat(ms?[]:[{n:'You',ms:0}]);s.btn=true;draw();
+  }
+  el.addEventListener('pointerdown',e=>{
+    const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+    if(k==='go'||k==='again'){e.stopPropagation();s={round:0,score:0,ai:0,st:'wait'};round();return}
+    if(k==='next'){s.early=false;round();return}
+    if(k==='tap'){
+      if(s.st==='now')finish(Math.max(100,Math.round(performance.now()-s.t0)));
+      else if(s.st==='wait'||s.st.startsWith('fake')){clr();s.early=true;s.st='soon';draw();tm.push(setTimeout(()=>finish(null),1400))}
+    }
+  });
+  s={round:0,score:0,st:'start'};draw();
+  const st=o=>joltPhone(Object.assign({round:'3 / 7',score:8},o));
+  const res=[{n:'Ali',ms:231},{n:'You',ms:247},{n:'Noor',ms:262},{n:'Jonas',ms:298},{n:'Mia',ms:305},{n:'Leo',ms:330},{n:'Ida',ms:341},{n:'Omar',ms:376},{n:'Freja',ms:402},{n:'Sam',ms:0}];
+  $('jolt-strip').innerHTML=[
+    ['Wait',st({st:'wait'})],['Fake: pink “Now”',st({st:'fakeA'})],['Fake: lime “Not yet”',st({st:'fakeB'})],['Now',st({st:'now'})],['Too soon',st({st:'soon'})],
+    ['Result, 10 players',st({st:'result',place:2,line:'247 ms · +3',res})],['Final',fin(1,'31 pts · best 198 ms',[['You','31 pts'],['Ali','28 pts'],['Noor','19 pts'],['Jonas','12 pts']])]
+  ].map(([c,h])=>`<figure><div class="sc phone" data-w="390" data-h="844"><div class="in">${h}</div></div><figcaption>${c}</figcaption></figure>`).join('');
+  const max=402;
+  $('jolt-host').innerHTML=`<div class="hs"><div class="stage" style="align-items:stretch"><div class="k">Round 3 of 7 · Ali was fastest</div><div class="bars" style="gap:14px">${res.map(r=>`<div style="font-size:24px">${av(r.n,NAMES.indexOf(r.n))}<span style="width:110px">${r.n}</span><span class="b" style="height:34px;width:${r.ms?Math.round(r.ms/max*640):10}px;background:${r.ms===231?'var(--lime)':'var(--line2)'}"></span><em>${r.ms?r.ms+' ms':'too soon'}</em></div>`).join('')}</div></div>
+  <div class="side"><h4>Total</h4>${rows([['Ali','16'],['You','14'],['Noor','11'],['Jonas','9'],['Mia','7'],['Leo','6'],['Ida','4'],['Omar','3'],['Freja','2'],['Sam','1']])}</div></div>`;
+}
+
+/* ---------- PAIR ---------- */
+const IC={
+  sun:['var(--yellow)','f','<circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="var(--yellow)" stroke-width="2.4" stroke-linecap="round"/>'],
+  moon:['var(--violet)','f','<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'],
+  star:['var(--yellow)','f','<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/>'],
+  heart:['var(--pink)','f','<path d="M12 21s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z"/>'],
+  bolt:['var(--lime)','f','<path d="M13 2L4 14h8l-1 8 9-12h-8z"/>'],
+  drop:['var(--sky)','f','<path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/>'],
+  key:['var(--orange)','s','<circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v4M21 12v3"/>'],
+  fish:['var(--sky)','f','<path d="M2 12c4-6.5 11-6.5 15 0-4 6.5-11 6.5-15 0zM16 12l6-5v10z"/>'],
+  house:['var(--orange)','f','<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'],
+  cloud:['var(--text)','f','<path d="M7 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 19 9.5 4.8 4.8 0 0 1 18 19z"/>'],
+  flag:['var(--pink)','f','<path d="M5 22V3h14l-3 5 3 5H7v9z"/>'],
+  crown:['var(--yellow)','f','<path d="M2 19l1.5-12 5 5L12 4l3.5 8 5-5L22 19z"/>'],
+  leaf:['var(--lime)','f','<path d="M4 20C4 10 10 3 21 3c0 11-7 17-17 17z"/>'],
+  bell:['var(--orange)','f','<path d="M6 16V11a6 6 0 0 1 12 0v5l2 3H4zM10 21h4"/>'],
+  eye:['var(--violet)','s','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
+  anchor:['var(--sky)','s','<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13a7 7 0 0 0 14 0M8 11h8"/>']
+};
+const KEYS=Object.keys(IC);
+const icon=k=>{const [c,t,p]=IC[k];return `<svg viewBox="0 0 24 24" ${t==='f'?`fill="${c}"`:`fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`}>${p}</svg>`};
+const SLOTS=[[50,50],...[...Array(7)].map((_,i)=>{const a=i/7*Math.PI*2-Math.PI/2;return [50+Math.cos(a)*33,50+Math.sin(a)*33]})];
+const card=(c,cls,hl)=>`<div class="p-card ${cls}">${c.map((x,i)=>`<button data-k="${x.k}" data-c="${cls}" class="${hl===x.k?'match':''}" style="left:${SLOTS[i][0]}%;top:${SLOTS[i][1]}%;transform:rotate(${x.r}deg) scale(${x.s})">${icon(x.k)}</button>`).join('')}</div>`;
+function deal(){const ks=shuffle(KEYS);const mid=ks.slice(0,8);const shared=mid[R(0,7)];const mine=shuffle(ks.slice(8,15).concat(shared));
+  const dec=a=>a.map(k=>({k,r:R(-40,40),s:(R(80,118)/100).toFixed(2)}));return {mid:dec(shuffle(mid)),mine:dec(mine),shared}}
+function pairPhone(s){
+  let over='';
+  if(s.hit) over=`<div class="chip" style="top:372px;background:${s.hit.me?'var(--lime)':'var(--text)'};color:var(--ink)">${s.hit.me?'You':s.hit.who}, ${(s.hit.t/1000).toFixed(2)} s</div>`;
+  if(s.locked) over=`<div class="chip" style="top:372px;background:var(--pink);color:var(--ink)">Wrong, 1 s</div>`;
+  if(s.start) over=`<div class="cover"><div style="font:800 34px var(--display)">Spot the match</div><div style="color:var(--muted);font-weight:700;max-width:260px">One symbol on your card is also on the middle card</div><button class="btn" data-a="start">Start</button></div>`;
+  return `<div class="scr"><div class="bar"><span>${s.lead||'First to 5'}</span><span class="pts">${pt(s.score)}</span></div>
+  <div class="p-lbl">Middle card</div>${card(s.d.mid,'mid',s.hit&&s.d.shared)}
+  <div class="p-lbl">Your card</div>${card(s.d.mine,'mine'+(s.locked?' locked':''),s.hit&&s.d.shared)}${over}</div>`;
+}
+{
+  const el=$('pair-live');let s,gt,tm;
+  const draw=()=>el.innerHTML=pairPhone(s);
+  const lead=()=>`You ${s.score} · Ali ${s.them}`;
+  function next(){clearTimeout(gt);s.hit=null;s.locked=false;
+    if(s.score>=5||s.them>=5){el.innerHTML=fin(s.score>=5?1:2,`Average find ${s.n?(s.sum/s.n/1000).toFixed(2):'–'} s`,[['You',s.score+' pts'],['Ali',s.them+' pts']].sort((a,b)=>parseInt(b[1])-parseInt(a[1])));el.firstChild.insertAdjacentHTML('beforeend','<button class="btn" data-a="start" style="margin-top:18px">Play again</button>');return}
+    s.d=deal();s.open=true;s.t0=performance.now();s.lead=lead();draw();
+    const g=R(2200,4500);gt=setTimeout(()=>{if(!s.open)return;s.open=false;s.them++;s.hit={who:'Ali',t:g};s.lead=lead();draw();tm=setTimeout(next,1400)},g)}
+  el.addEventListener('click',e=>{
+    if(e.target.closest('[data-a]')){clearTimeout(gt);clearTimeout(tm);s={score:0,them:0,sum:0,n:0,d:deal()};next();return}
+    const b=e.target.closest('[data-k]');if(!b||!s.open||s.locked||b.dataset.c==='mid')return;
+    if(b.dataset.k===s.d.shared){s.open=false;clearTimeout(gt);const t=performance.now()-s.t0;s.sum+=t;s.n++;s.score++;s.hit={me:true,t};s.lead=lead();draw();tm=setTimeout(next,1100)}
+    else{s.locked=true;draw();setTimeout(()=>{if(s.locked){s.locked=false;draw()}},1000)}
+  });
+  s={score:0,them:0,d:deal(),start:true};draw();
+  const d=deal(),st=o=>pairPhone(Object.assign({score:3,d,lead:'First to 10'},o));
+  $('pair-strip').innerHTML=[
+    ['Live',st({})],['Wrong tap',st({locked:true})],['You got it',st({score:4,hit:{me:true,t:1730}})],['Someone else got it',st({hit:{who:'Mia',t:2040}})],
+    ['Final',fin(1,'Average find 2.31 s',[['You','10 pts'],['Mia','8 pts'],['Ali','7 pts'],['Leo','5 pts']])]
+  ].map(([c,h])=>`<figure><div class="sc phone" data-w="390" data-h="844"><div class="in">${h}</div></div><figcaption>${c}</figcaption></figure>`).join('');
+  const big=d.mid.map((x,i)=>`<div style="position:absolute;left:${SLOTS[i][0]}%;top:${SLOTS[i][1]}%;width:150px;height:150px;margin:-75px 0 0 -75px;transform:rotate(${x.r}deg) scale(${x.s})">${icon(x.k).replace('<svg','<svg width="150" height="150"')}</div>`).join('');
+  $('pair-host').innerHTML=`<div class="hs"><div class="stage"><div class="k">Middle card · first to 10</div><div style="position:relative;width:680px;height:680px;border-radius:50%;background:var(--surface);border:3px solid var(--line2)">${big}</div></div>
+  <div class="side"><h4>Scores</h4>${rows([['Mia','7'],['You','6'],['Ali','6'],['Leo','5'],['Noor','4'],['Sam','4'],['Jonas','3'],['Ida','2'],['Omar','1'],['Freja','0']])}</div></div>`;
+}
+
+/* ---------- scale every frame to its box ---------- */
+const fit=w=>{const W=+w.dataset.w,H=+w.dataset.h,k=w.clientWidth/W;w.style.height=H*k+'px';const i=w.firstElementChild;i.style.width=W+'px';i.style.height=H+'px';i.style.transform=`scale(${k})`};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+document.querySelectorAll('.sc').forEach(w=>{fit(w);ro.observe(w)});
+}
+</script>
+</body>
+</html>

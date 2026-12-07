@@ -1,0 +1,31 @@
+/* Pair: the middle card and your card side by side (stacked on a phone), scores beside */
+.pair-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 24px; container-type: size; }
+.pair-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pair-label { font-size: 14px; font-weight: 700; color: var(--muted); }
+.pair-card {
+  position: relative; width: min(100%, calc(100cqh - 32px)); aspect-ratio: 1; flex: none;
+  border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); container-type: inline-size;
+  transition: opacity 0.15s;
+}
+.pair-card-mine { background: var(--raised); }
+.pair-locked { opacity: 0.35; }
+.pair-sym {
+  position: absolute; width: 23cqw; height: 23cqw; padding: 0; border: 0; border-radius: 50%; background: none;
+  display: grid; place-items: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+button.pair-sym { cursor: pointer; }
+.pair-svg { width: 78%; height: 78%; overflow: visible; }
+.pair-won { background: var(--ink-deep); box-shadow: 0 0 0 1.6cqw var(--lime); }
+.pair-yours { background: var(--ink); box-shadow: 0 0 0 1cqw var(--sky); }
+.pair-count { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.pair-count span { font: 800 140px / 1 var(--display); color: var(--lime); animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.pair-count p { margin: 0; color: var(--muted); font-weight: 700; }
+
+.pair-watching .pair-card { width: min(100%, calc(100cqh - 32px)); }
+
+@media (max-width: 760px) {
+  .pair-cards { flex: none; display: flex; flex-direction: column; gap: 10px; container-type: normal; }
+  .pair-card { width: min(100%, calc((100dvh - 210px) / 2)); min-width: 260px; }
+  .pair-watching .pair-card { width: 100%; }
+  .pair-count { min-height: 60dvh; }
+}

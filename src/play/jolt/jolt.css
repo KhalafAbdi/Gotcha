@@ -1,0 +1,43 @@
+/* Jolt: one big pad to tap, scores beside; the round’s times as bars between rounds */
+.jolt-pad {
+  flex: 1; min-height: 0; width: 100%; border: 0; border-radius: 28px; padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: var(--ink-deep); color: var(--text); cursor: pointer;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.jolt-pad:disabled { cursor: default; }
+.jolt-word { font: 800 clamp(72px, 16vw, 220px) / 1 var(--display); letter-spacing: -0.05em; text-align: center; }
+.jolt-small .jolt-word { font-size: clamp(56px, 11vw, 150px); }
+.jolt-hint { font-size: 18px; font-weight: 700; opacity: 0.75; }
+.jolt-wait { background: var(--ink-deep); border: 2px solid var(--line); }
+.jolt-wait .jolt-word { color: var(--faint); }
+.jolt-pad.jolt-wait:not(.jolt-small) .jolt-word { color: var(--lime); }
+.jolt-now { background: var(--lime); color: var(--ink); }
+.jolt-pink { background: var(--pink); color: var(--ink); }
+.jolt-soon { background: var(--surface); }
+.jolt-soon .jolt-word { color: var(--pink); font-size: clamp(56px, 11vw, 150px); }
+.jolt-done { background: var(--surface); }
+.jolt-done .jolt-word { color: var(--lime); font-size: clamp(56px, 11vw, 150px); font-variant-numeric: tabular-nums; }
+
+.jolt-result { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 8px clamp(0px, 3vw, 40px); animation: fade 0.2s; }
+.jolt-you { margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 14px; font: 800 64px / 1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.jolt-you span { font-size: 32px; color: var(--lime); }
+.jolt-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.jolt-bar { display: grid; grid-template-columns: 30px minmax(60px, 120px) minmax(0, 1fr) 76px 34px; align-items: center; gap: 10px; font-weight: 700; animation: rise 0.3s ease-out both; }
+.jolt-bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jolt-bar-you .jolt-bar-name { color: var(--lime); }
+.jolt-bar-track { height: 24px; border-radius: 6px; background: var(--surface); overflow: hidden; }
+.jolt-bar-fill { display: block; height: 100%; background: var(--line-strong); border-radius: 6px; transition: width 0.5s ease-out; }
+.jolt-bar-first .jolt-bar-fill { background: var(--lime); }
+.jolt-bar-you .jolt-bar-fill { background: var(--sky); }
+.jolt-bar-first.jolt-bar-you .jolt-bar-fill { background: var(--lime); }
+.jolt-bar-ms { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.jolt-bar-pts { font: 800 16px var(--display); color: var(--lime); }
+
+@media (max-width: 760px) {
+  .jolt-pad { flex: none; height: calc(100dvh - 120px); min-height: 420px; border-radius: 24px; }
+  .jolt-result { flex: none; min-height: calc(100dvh - 120px); justify-content: flex-start; padding-top: 16px; }
+  .jolt-you { font-size: 52px; }
+  .jolt-bar { grid-template-columns: 26px 68px minmax(0, 1fr) 64px 26px; gap: 8px; font-size: 14px; }
+  .jolt-bar .avatar { width: 26px !important; height: 26px !important; font-size: 10px !important; }
+}

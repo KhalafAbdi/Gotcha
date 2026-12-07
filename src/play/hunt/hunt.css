@@ -1,0 +1,43 @@
+/* Hunt: the call on top, your 10 × 10 board under it, scores beside */
+.hunt-call { display: flex; flex-direction: column; align-items: center; min-height: 128px; justify-content: flex-end; }
+.hunt-find { font-size: 14px; font-weight: 700; color: var(--muted); }
+.hunt-text { font: 800 96px / 1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.hunt-sum { font-size: 72px; line-height: 1.33; }
+.hunt-count { color: var(--lime); }
+
+.hunt-frame { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; container-type: size; }
+.hunt-board {
+  --side: min(100cqw, 100cqh);
+  width: var(--side); height: var(--side);
+  display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); gap: 4px;
+  transition: opacity 0.15s;
+}
+.hunt-cell {
+  min-width: 0; min-height: 0; padding: 0; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface);
+  font: 800 calc(var(--side) * 0.036) / 1 var(--display); font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.hunt-cell:disabled { cursor: default; }
+@media (hover: hover) { .hunt-cell:not(:disabled):hover { border-color: var(--sky); } }
+.hunt-gone { background: transparent; border-color: transparent; }
+.hunt-hit, .hunt-picked { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.hunt-miss { background: var(--pink); border-color: var(--pink); color: var(--ink); }
+.hunt-frozen { opacity: 0.4; }
+.hunt-hidden .hunt-cell { background: var(--surface); }
+
+/* The host’s screen without a seat: the call, huge */
+.hunt-watching .hunt-call { flex: 1; justify-content: center; }
+.hunt-watching .hunt-text { font-size: min(30vw, 34vh); }
+.hunt-watching .hunt-sum { font-size: min(14vw, 20vh); }
+.hunt-watch { margin: 0; text-align: center; color: var(--faint); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .hunt-call { min-height: 104px; }
+  .hunt-text { font-size: 76px; }
+  .hunt-sum { font-size: 56px; line-height: 1.36; }
+  .hunt-frame { flex: none; display: block; container-type: normal; }
+  .hunt-board { --side: calc(100vw - 20px); width: 100%; height: auto; aspect-ratio: 1; gap: 3px; }
+  .hunt-cell { border-radius: 7px; font-size: 15px; }
+  .hunt-watching .hunt-text { font-size: 40vw; }
+  .hunt-watching .hunt-sum { font-size: 18vw; }
+}

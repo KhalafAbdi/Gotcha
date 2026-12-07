@@ -13,6 +13,9 @@ const loaders: Record<PlayId, () => Promise<{ screens: PlayScreens }>> = {
   bluff: () => import("./bluff"),
   "one-word": () => import("./one-word"),
   dial: () => import("./dial"),
+  hunt: () => import("./hunt"),
+  jolt: () => import("./jolt"),
+  pair: () => import("./pair"),
 };
 
 function screensOf(id: PlayId): PlayScreens {
