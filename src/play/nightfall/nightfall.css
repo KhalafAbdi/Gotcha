@@ -126,6 +126,6 @@
   .nf-pick-note { display: none; }
   .nf-pick-on .nf-pick-note, .nf-pick:has(.nf-pick-note:not(:empty)) .nf-pick-note { display: block; font-size: 11px; }
   .nf-village { overflow: visible; }
-  .nf-setting-value { width: 150px; }
+  .nf-setting-value { width: 160px; }
   .nf-over-fate { display: none; }
 }

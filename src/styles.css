@@ -201,7 +201,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .check input { width: 20px; height: 20px; accent-color: var(--lime); }
 .textarea {
   width: 100%; resize: vertical; min-height: 110px; padding: 14px; border-radius: 16px;
-  border: 2px solid var(--line-strong); background: var(--ink); font-size: 15px; line-height: 1.45;
+  border: 2px solid var(--line-strong); background: var(--ink); font-size: 16px; line-height: 1.45;
 }
 .textarea::placeholder { color: #5c5770; }
 .textarea:focus { outline: none; border-color: var(--lime); }
@@ -209,8 +209,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sheet-note { flex: 1; font-size: 14px; font-weight: 700; color: var(--muted); }
 .sheet-note-bad { color: var(--pink); }
 @media (max-width: 560px) {
-  .select { width: 150px; }
+  .scrim { padding: 12px; }
+  .sheet { max-height: calc(100dvh - 24px); padding: 20px; }
+  .setting-icon { display: none; }
+  .select { width: auto; min-width: 160px; max-width: 60%; padding: 0 34px 0 12px; background-position: right 10px center; }
   .custom-head, .sheet-foot { flex-wrap: wrap; }
+  .sheet-note { flex-basis: 100%; }
+  .sheet-foot .btn-lime { flex: 1; }
 }
 
 /* Big screen */
@@ -527,7 +532,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .info-steps li::before { content: counter(step); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--raised); color: var(--text); font: 800 14px var(--display); transform: translateY(-2px); }
 .info-foot { display: flex; flex-direction: column; gap: 12px; }
 .info-foot .btn { width: 100%; }
-.info-pickers { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+.info-pickers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; font-weight: 700; }
 .info-avatars { display: flex; }
 .info-avatars .avatar { border: 2px solid var(--surface); margin-left: -8px; }
 .info-avatars .avatar:first-child { margin-left: 0; }

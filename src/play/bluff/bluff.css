@@ -72,7 +72,7 @@
 .bluff-choice:disabled { cursor: default; }
 .bluff-answers:has(.bluff-chosen) .bluff-choice:not(.bluff-chosen) { opacity: 0.45; }
 .bluff-chosen { background: var(--sky); color: var(--ink); }
-.bluff-n { width: 22px; flex-shrink: 0; font: 800 20px var(--display); opacity: 0.5; font-variant-numeric: tabular-nums; }
+.bluff-n { width: 26px; flex-shrink: 0; font: 800 20px var(--display); opacity: 0.5; font-variant-numeric: tabular-nums; }
 .bluff-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .bluff-tag, .bluff-mypick {
   flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
@@ -145,7 +145,7 @@
   .bluff-field { font-size: 18px; padding: 12px 14px; }
   .bluff-write-foot .btn-lime { min-width: 110px; height: 50px; }
   .bluff-answer { min-height: 50px; gap: 10px; padding: 10px 14px; font-size: 16px; border-radius: 15px; }
-  .bluff-n { width: 16px; font-size: 16px; }
+  .bluff-n { width: 20px; font-size: 16px; }
   .bluff-open { flex-wrap: wrap; }
   .bluff-open .bluff-owner { width: 100%; justify-content: flex-end; font-size: 13px; }
   .bluff-tally-row { padding: 6px 12px 6px 6px; }
