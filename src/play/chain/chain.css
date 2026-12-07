@@ -102,4 +102,5 @@
   .chain-text { padding: 16px 20px; font-size: 26px; }
   .chain-reveal-foot { position: sticky; bottom: 0; padding: 12px 0 14px; background: linear-gradient(transparent, var(--ink) 30%); }
   .chain-next { flex: 1; min-width: 0; }
+  .chain-like { height: 40px; }
 }
