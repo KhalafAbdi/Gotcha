@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { PlayerInfo } from "../../../shared/protocol.ts";
-import { defaultHuntSettings, huntChoices, huntFreezeMs, huntRules, type HuntSettings, type HuntView } from "../../../shared/play/hunt.ts";
+import { defaultHuntSettings, huntAnswer, huntChoices, huntFreezeMs, huntOps, huntRules, huntSymbols, type HuntOp, type HuntSettings, type HuntView } from "../../../shared/play/hunt.ts";
 import { confirmEnd, GameBar } from "../../components/GameBar";
 import { GameOver } from "../../components/GameOver";
 import { NumberSelect, SettingRow, SetupSheet } from "../../components/SetupSheet";
@@ -10,12 +10,18 @@ import type { PlayProps, PlayScreens, SetupProps } from "../types";
 import "./hunt.css";
 
 const icons = {
+  size: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   calls: "M4 6h16M4 12h16M4 18h10",
-  sums: "M12 5v14M5 12h14",
+  maths: "M12 5v14M5 12h14",
 };
+
+const opNames: Record<HuntOp, string> = { add: "Addition", sub: "Subtraction", mul: "Multiplication", div: "Division" };
+const examples: Record<HuntOp, string> = { add: "7 + 38", sub: "50 − 8", mul: "6 × 7", div: "84 ÷ 2" };
 
 function HuntSetup({ game, initial, players, onClose, onStart }: SetupProps<HuntSettings>) {
   const [s, setS] = useState<HuntSettings>(() => huntRules.cleanSettings(initial ?? defaultHuntSettings));
+  const on = huntOps.filter((op) => s[op]);
+  const mathsHint = on.length ? `The last third of the calls are maths, like ${examples[on[on.length - 1]]}` : "All off: plain numbers only";
   return (
     <SetupSheet
       game={game}
@@ -28,25 +34,26 @@ function HuntSetup({ game, initial, players, onClose, onStart }: SetupProps<Hunt
       onStart={() => onStart(s)}
       onClose={onClose}
     >
+      <SettingRow id="hunt-size" icon={icons.size} label="Board" hint="Fewer numbers, faster finds">
+        <NumberSelect id="hunt-size" value={s.size} options={huntChoices.size} format={(n) => `1–${n}`} onChange={(size) => setS({ ...s, size })} />
+      </SettingRow>
       <SettingRow id="hunt-calls" icon={icons.calls} label="Calls" hint="A point for each number you find first">
         <NumberSelect id="hunt-calls" value={s.calls} options={huntChoices.calls} format={(n) => `${n} calls`} onChange={(calls) => setS({ ...s, calls })} />
       </SettingRow>
-      <SettingRow id="hunt-sums" icon={icons.sums} label="Sums" hint="The last third of the calls are sums, like 7 + 38">
-        <select id="hunt-sums" className="select" value={s.sums ? "on" : "off"} onChange={(e) => setS({ ...s, sums: e.target.value === "on" })}>
-          <option value="on">On</option>
-          <option value="off">Off</option>
-        </select>
+      <SettingRow id="hunt-maths" icon={icons.maths} label="Maths" hint={mathsHint}>
+        <div id="hunt-maths" className="hunt-ops" role="group" aria-label="Kinds of maths call">
+          {huntOps.map((op) => (
+            <button key={op} type="button" className="hunt-op" aria-label={opNames[op]} aria-pressed={s[op]} onClick={() => setS({ ...s, [op]: !s[op] })}>
+              {huntSymbols[op]}
+            </button>
+          ))}
+        </div>
       </SettingRow>
     </SetupSheet>
   );
 }
 
 const away = { name: "?", color: "#6f6a82" };
-
-/** The number a call asks for: the number itself, or the sum worked out. */
-function answerOf(text: string): number {
-  return text.split("+").reduce((sum, part) => sum + Number(part.trim()), 0);
-}
 
 function HuntGame({ game, room, view, play, me, host }: PlayProps<HuntView>) {
   const left = useSecondsLeft(play.phaseEndsAt, room.serverNow);
@@ -60,7 +67,7 @@ function HuntGame({ game, room, view, play, me, host }: PlayProps<HuntView>) {
   const byId = new Map<string, PlayerInfo>(view.players.map((p) => [p.id, p]));
   const info = (id: string) => byId.get(id) ?? { id, connected: false, ...away };
   const s = play.settings;
-  const answer = live ? answerOf(play.text) : (play.result?.n ?? 0);
+  const answer = live ? huntAnswer(play.text) : (play.result?.n ?? 0);
   const frozen = miss?.key === play.callKey;
   const claimed = play.claimed || picked === play.callKey;
 
@@ -91,7 +98,7 @@ function HuntGame({ game, room, view, play, me, host }: PlayProps<HuntView>) {
           : null;
 
   const title = play.phase === "over" ? "Game over" : play.phase === "ready" ? "Get ready" : `Call ${play.call} of ${s.calls}`;
-  const line = `${s.calls} calls${play.sumsFrom ? ` · sums from call ${play.sumsFrom}` : ""}`;
+  const line = `${s.calls} calls${play.mathsFrom ? ` · maths from call ${play.mathsFrom}` : ""}`;
   const rows = play.players.map((p) => ({ id: p.id, score: p.score, left: p.left, note: p.best !== null ? `best ${seconds(p.best)}` : undefined, hot: play.phase === "found" && r?.by === p.id }));
   const ranked = play.players.map((p) => ({ ...info(p.id), score: p.score })).sort((a, b) => b.score - a.score);
   const fastest = play.players.filter((p) => p.best !== null).sort((a, b) => (a.best ?? 0) - (b.best ?? 0))[0];
@@ -112,8 +119,8 @@ function HuntGame({ game, room, view, play, me, host }: PlayProps<HuntView>) {
               </>
             ) : play.text ? (
               <>
-                <span className="hunt-find">{play.sum ? "Find the sum" : "Find"}</span>
-                <span className={`hunt-text${play.sum ? " hunt-sum" : ""}`} key={play.callKey}>
+                <span className="hunt-find">{play.maths ? "Work it out" : "Find"}</span>
+                <span className={`hunt-text${play.maths ? " hunt-sum" : ""}`} key={play.callKey}>
                   {play.text}
                 </span>
               </>
@@ -122,7 +129,7 @@ function HuntGame({ game, room, view, play, me, host }: PlayProps<HuntView>) {
           <div className="race-note">{chip ? <span key={chip.text} className={`race-chip ${chip.cls}`}>{chip.text}</span> : null}</div>
           {play.board ? (
             <div className="hunt-frame">
-              <div className={`hunt-board${frozen ? " hunt-frozen race-shake" : ""}${play.phase === "ready" ? " hunt-hidden" : ""}`} role="grid" aria-label="Your numbers">
+              <div className={`hunt-board${frozen ? " hunt-frozen race-shake" : ""}${play.phase === "ready" ? " hunt-hidden" : ""}`} role="grid" aria-label="Your numbers" style={{ "--cols": Math.round(Math.sqrt(s.size)) } as CSSProperties}>
                 {play.board.map((n, i) =>
                   n === 0 ? (
                     <span key={`gone-${i}`} className="hunt-cell hunt-gone" />

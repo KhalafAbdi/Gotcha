@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanHuntSettings, defaultHuntSettings, firstSum, huntCallMs, huntCountdownMs, huntFreezeMs, huntRules, huntShowMs, type HuntSettings, type HuntState } from "./hunt.ts";
+import { cleanHuntSettings, defaultHuntSettings, firstMaths, huntAnswer, huntCallMs, huntChoices, huntCountdownMs, huntFreezeMs, huntRules, huntShowMs, huntOps, pickMaths, type HuntOp, type HuntSettings, type HuntState } from "./hunt.ts";
 import { raceWindowMs, seeded } from "./race.ts";
 
 const seats = ["a", "b", "c"].map((id) => ({ id, name: id.toUpperCase() }));
@@ -20,7 +20,71 @@ const tick = (state: HuntState, now: number, present = ids) => huntRules.tick(st
 describe("hunt", () => {
   it("cleans settings from a browser", () => {
     expect(cleanHuntSettings({ calls: 99, sums: "yes" })).toEqual(defaultHuntSettings);
-    expect(cleanHuntSettings({ calls: 20, sums: false })).toEqual({ calls: 20, sums: false });
+    expect(cleanHuntSettings(null)).toEqual(defaultHuntSettings);
+    expect(cleanHuntSettings({ size: 64, calls: 20, add: false, sub: "no", mul: true, div: true })).toEqual({ size: 64, calls: 20, add: false, sub: defaultHuntSettings.sub, mul: true, div: true });
+    expect(cleanHuntSettings({ size: 99 }).size).toBe(defaultHuntSettings.size);
+  });
+
+  it("reads settings saved with the old sums switch", () => {
+    expect(cleanHuntSettings({ calls: 20, sums: true })).toEqual({ size: 100, calls: 20, add: true, sub: false, mul: false, div: false });
+    expect(cleanHuntSettings({ calls: 10, sums: false })).toEqual({ size: 100, calls: 10, add: false, sub: false, mul: false, div: false });
+    expect(firstMaths(cleanHuntSettings({ calls: 15, sums: false }))).toBeNull();
+  });
+
+  it("offers boards that hold more numbers than the most calls", () => {
+    for (const size of huntChoices.size) expect(size).toBeGreaterThan(Math.max(...huntChoices.calls));
+  });
+
+  it("deals boards of the chosen size", () => {
+    for (const size of huntChoices.size) {
+      const { state } = begin({ size });
+      for (const id of ids) expect([...state.boards[id]].sort((x, y) => x - y)).toEqual(Array.from({ length: size }, (_, i) => i + 1));
+      expect(state.target).toBeLessThanOrEqual(size);
+    }
+  });
+
+  it("works out every kind of call from its text", () => {
+    expect(huntAnswer("42")).toBe(42);
+    expect(huntAnswer("7 + 38")).toBe(45);
+    expect(huntAnswer("50 − 8")).toBe(42);
+    expect(huntAnswer("6 × 7")).toBe(42);
+    expect(huntAnswer("84 ÷ 2")).toBe(42);
+  });
+
+  const symbols: Record<HuntOp, string> = { add: "+", sub: "−", mul: "×", div: "÷" };
+  for (const op of huntOps) {
+    it(`makes ${op} calls whose answers are whole, on the board and still there`, () => {
+      const rand = seeded(11);
+      for (const size of huntChoices.size) {
+        const s = { ...cleanHuntSettings({ size }), add: false, sub: false, mul: false, div: false, [op]: true };
+        const all = Array.from({ length: size }, (_, i) => i + 1);
+        for (let k = 0; k < 400; k++) {
+          const left = all.filter(() => rand() < 0.6);
+          const call = pickMaths(s, left, rand);
+          if (!call) continue;
+          const m = /^(\d+) (.) (\d+)$/.exec(call.text);
+          expect(m, call.text).not.toBeNull();
+          const [a, sym, b] = [Number(m![1]), m![2], Number(m![3])];
+          expect(sym).toBe(symbols[op]);
+          for (const x of [a, b]) {
+            expect(x).toBeGreaterThanOrEqual(1);
+            expect(x).toBeLessThanOrEqual(size);
+          }
+          if (op === "mul") expect(Math.max(a, b)).toBeLessThanOrEqual(10);
+          if (op === "div") {
+            expect(b).toBeLessThanOrEqual(10);
+            expect(a % b).toBe(0);
+          }
+          expect(huntAnswer(call.text)).toBe(call.target);
+          expect(left).toContain(call.target);
+        }
+      }
+    });
+  }
+
+  it("gives a plain number when no kind of maths can make one from what is left", () => {
+    const s = { ...defaultHuntSettings, add: false, sub: false, mul: true, div: false };
+    expect(pickMaths(s, [1, 7, 97], seeded(1))).toBeNull();
   });
 
   it("counts down, then calls a number and gives everyone their own shuffled board", () => {
@@ -90,15 +154,31 @@ describe("hunt", () => {
     expect(state.players.every((p) => p.score === 0)).toBe(true);
   });
 
-  it("makes the last third of the calls sums, and ends after the last call", () => {
+  it("makes the last third of the calls maths, and ends after the last call", () => {
     const { state } = begin({ calls: 15 });
-    expect(firstSum(state.settings)).toBe(10);
+    expect(firstMaths(state.settings)).toBe(10);
     let now = huntCountdownMs;
     for (let i = 0; i < 15; i++) {
-      if (i >= 10) {
-        const [x, y] = state.text.split(" + ").map(Number);
-        expect(x + y).toBe(state.target);
-      } else expect(state.text).toBe(String(state.target));
+      if (i >= 10) expect(state.text).toMatch(/^\d+ [+−] \d+$/);
+      else expect(state.text).toBe(String(state.target));
+      expect(huntAnswer(state.text)).toBe(state.target);
+      now += huntCallMs;
+      tick(state, now);
+      now += huntShowMs;
+      tick(state, now);
+    }
+    expect(state.phase).toBe("over");
+  });
+
+  it("never calls a number that has gone, even with all four kinds on a small board", () => {
+    const { state } = begin({ size: 36, calls: 20, add: true, sub: true, mul: true, div: true });
+    let now = huntCountdownMs;
+    const seen: number[] = [];
+    for (let i = 0; i < 20; i++) {
+      expect(seen).not.toContain(state.target);
+      expect(huntAnswer(state.text)).toBe(state.target);
+      expect(huntRules.view(state, "a", { now: 0 }).board).toContain(state.target);
+      seen.push(state.target);
       now += huntCallMs;
       tick(state, now);
       now += huntShowMs;

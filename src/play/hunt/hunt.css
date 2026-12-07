@@ -1,4 +1,4 @@
-/* Hunt: the call on top, your 10 × 10 board under it, scores beside */
+/* Hunt: the call on top, your board under it (6 × 6, 8 × 8 or 10 × 10, from --cols), scores beside */
 .hunt-call { display: flex; flex-direction: column; align-items: center; min-height: 128px; justify-content: flex-end; }
 .hunt-find { font-size: 14px; font-weight: 700; color: var(--muted); }
 .hunt-text { font: 800 96px / 1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
@@ -8,13 +8,14 @@
 .hunt-frame { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; container-type: size; }
 .hunt-board {
   --side: min(100cqw, 100cqh);
+  --cols: 10;
   width: var(--side); height: var(--side);
-  display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); gap: 4px;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--cols), minmax(0, 1fr)); gap: 4px;
   transition: opacity 0.15s;
 }
 .hunt-cell {
   min-width: 0; min-height: 0; padding: 0; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface);
-  font: 800 calc(var(--side) * 0.036) / 1 var(--display); font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer;
+  font: 800 calc(var(--side) * 0.36 / var(--cols)) / 1 var(--display); font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .hunt-cell:disabled { cursor: default; }
@@ -29,6 +30,16 @@
 .hunt-watching .hunt-call { flex: 1; justify-content: center; }
 .hunt-watching .hunt-text { font-size: min(30vw, 34vh); }
 .hunt-watching .hunt-sum { font-size: min(14vw, 20vh); }
+/* Setup: the four kinds of maths call */
+.hunt-ops { display: flex; gap: 6px; }
+.hunt-op {
+  width: 46px; height: 46px; border-radius: 13px; border: 2px solid var(--line-strong); background: var(--ink); color: var(--muted);
+  font: 800 22px / 1 var(--display); cursor: pointer;
+}
+.hunt-op[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.hunt-op:focus-visible { outline: none; border-color: var(--sky); }
+@media (hover: hover) { .hunt-op:not([aria-pressed="true"]):hover { color: var(--text); } }
+
 .hunt-watch { margin: 0; text-align: center; color: var(--faint); font-weight: 700; }
 
 @media (max-width: 760px) {
@@ -37,7 +48,9 @@
   .hunt-sum { font-size: 56px; line-height: 1.36; }
   .hunt-frame { flex: none; display: block; container-type: normal; }
   .hunt-board { --side: calc(100vw - 20px); width: 100%; height: auto; aspect-ratio: 1; gap: 3px; }
-  .hunt-cell { border-radius: 7px; font-size: 15px; }
+  .hunt-cell { border-radius: 7px; font-size: calc(var(--side) * 0.4 / var(--cols)); }
+  .hunt-ops { gap: 4px; }
+  .hunt-op { width: 44px; height: 44px; }
   .hunt-watching .hunt-text { font-size: 40vw; }
   .hunt-watching .hunt-sum { font-size: 18vw; }
 }
