@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { maxNameLength } from "../../shared/protocol.ts";
 import { Connecting, Missing, Toast, useToast } from "../components/bits";
+import type { Look } from "../../shared/avatar.ts";
+import { AvatarMaker, useLook } from "../components/AvatarPicker";
 import { LogoMark } from "../components/Logo";
 import { useRoom } from "../net";
 import { forgetIdentity, lastName, savedIdentity, saveIdentity, type Identity } from "../room";
@@ -10,7 +12,7 @@ import { SketchGame } from "../sketch/SketchGame";
 
 export function Phone({ code }: { code: string }) {
   const [identity, setIdentity] = useState<Identity | null>(() => savedIdentity(code));
-  if (!identity) return <NameForm code={code} onName={(name) => setIdentity({ playerId: null, name })} />;
+  if (!identity) return <NameForm code={code} onName={(name, look) => setIdentity({ playerId: null, name, avatar: look.avatar, color: look.color })} />;
   return (
     <PhoneRoom
       code={code}
@@ -23,12 +25,13 @@ export function Phone({ code }: { code: string }) {
   );
 }
 
-function NameForm({ code, onName }: { code: string; onName: (name: string) => void }) {
+function NameForm({ code, onName }: { code: string; onName: (name: string, look: Look) => void }) {
   const [name, setName] = useState(lastName);
+  const me = useLook(name);
   const clean = name.trim();
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (clean) onName(clean);
+    if (clean) onName(clean, me.look);
   }
   return (
     <main className="phone phone-center">
@@ -39,6 +42,7 @@ function NameForm({ code, onName }: { code: string; onName: (name: string) => vo
         <label htmlFor="name" className="name-label">
           What should we call you?
         </label>
+        <AvatarMaker look={me.look} fromName={me.fromName} onChange={me.change} />
         <input id="name" className="name-input" value={name} maxLength={maxNameLength} autoComplete="nickname" placeholder="e.g. Zoe" onChange={(e) => setName(e.target.value)} />
         <button type="submit" className="btn btn-lime btn-lg" disabled={!clean}>
           Join room {code}
@@ -49,7 +53,7 @@ function NameForm({ code, onName }: { code: string; onName: (name: string) => vo
 }
 
 function PhoneRoom({ code, identity, onLeave }: { code: string; identity: Identity; onLeave: () => void }) {
-  const hello = useMemo(() => ({ role: "player" as const, playerId: identity.playerId, name: identity.name }), [identity]);
+  const hello = useMemo(() => ({ role: "player" as const, playerId: identity.playerId, name: identity.name, avatar: identity.avatar, color: identity.color }), [identity]);
   const room = useRoom(code, hello, { onJoined: (playerId, name) => saveIdentity(code, { playerId, name }) });
   const [toast, say] = useToast();
 

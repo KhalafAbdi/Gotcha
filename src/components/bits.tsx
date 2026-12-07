@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { lookFromName } from "../../shared/avatar.ts";
 import type { PlayerInfo } from "../../shared/protocol.ts";
+import { AvatarArt } from "./AvatarArt";
 
-export function initials(name: string): string {
-  const words = name.trim().split(/\s+/);
-  const letters = words.length > 1 ? words[0][0] + words[1][0] : name.trim().slice(0, 2);
-  return letters.toUpperCase();
-}
-
-export function Avatar({ player, size = 38, style }: { player: Pick<PlayerInfo, "name" | "color">; size?: number; style?: CSSProperties }) {
+/** A player’s creature. Stand-ins for someone who left have no avatar: one is drawn from their name. */
+export function Avatar({ player, size = 38, style }: { player: Pick<PlayerInfo, "name" | "color" | "avatar">; size?: number; style?: CSSProperties }) {
   return (
-    <span className="avatar" style={{ background: player.color, width: size, height: size, fontSize: size * 0.36, ...style }} aria-hidden="true">
-      {initials(player.name)}
+    <span className="avatar" style={{ width: size, height: size, ...style }} aria-hidden="true">
+      <AvatarArt avatar={player.avatar ?? lookFromName(player.name).avatar} color={player.color} className="avatar-art" />
     </span>
   );
 }

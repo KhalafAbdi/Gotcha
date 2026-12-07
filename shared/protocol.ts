@@ -1,3 +1,4 @@
+import type { AvatarParts } from "./avatar.ts";
 import type { PlayId } from "./play/types.ts";
 import type { DrawOp, SketchSettings, SketchView, Stroke } from "./sketch.ts";
 
@@ -11,6 +12,8 @@ export interface PlayerInfo {
   id: string;
   name: string;
   color: string;
+  /** Missing only on stand-ins for someone who left: draw one from the name. */
+  avatar?: AvatarParts;
   connected: boolean;
 }
 
@@ -42,19 +45,25 @@ export interface RoomView {
   wishes: Record<string, string>;
 }
 
+/** How a player wants to look: sent with their name, checked by the server. The colour is only a wish: one per player. */
+export interface LookWish {
+  avatar?: AvatarParts;
+  color?: string;
+}
+
 export type Hello =
-  | { role: "screen"; hostKey: string; player: { playerId: string | null; name: string } | null }
-  | { role: "player"; playerId: string | null; name: string };
+  | { role: "screen"; hostKey: string; player: ({ playerId: string | null; name: string } & LookWish) | null }
+  | ({ role: "player"; playerId: string | null; name: string } & LookWish);
 
 export type ClientMessage =
   | ({ t: "hello"; code: string } & Hello)
-  | { t: "play"; name: string }
+  | ({ t: "play"; name: string } & LookWish)
   | { t: "start"; settings: SketchSettings }
   | { t: "begin"; game: PlayId; settings: unknown }
   | { t: "move"; move: unknown }
   | { t: "wish"; game: string | null }
   | { t: "clear-wishes" }
-  | { t: "rename"; name: string }
+  | ({ t: "rename"; name: string } & LookWish)
   | { t: "next" }
   | { t: "end" }
   | { t: "choose"; index: number }

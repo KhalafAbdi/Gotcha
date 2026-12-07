@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gotcha avatars</title>
+<meta name="claude:search" content="A design for Gotcha's avatar maker: a playful creature avatar is made from your name as you type it, and you can shuffle it or change its colour, shape, eyes, mouth, top and extra. Includes a working phone you can try, the avatar at every size the games use, a gallery of random avatars and the build plan. Dark party-game look with bright player colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Gotcha's own — playful, short plain copy.
+   IDEA: a sticker sheet of little creatures, one per player.
+   PICTURE: a working phone (name → avatar → edit → room) beside the avatar at every size it's used.
+   COLOUR and TYPE: Gotcha tokens, the ten player colours, Bricolage + DM Sans; dark in both themes.
+   LAYOUT: phone left, sizes and room right; gallery band; then parts, data and the plan. */
+:root{color-scheme:dark;--ink:#13111c;--deep:#0b0a12;--surface:#1e1b2b;--raised:#2a2540;--line:#2e2a40;--line2:#35304a;--text:#f5f1e8;--soft:#c9c4d6;--muted:#a8a3b8;--faint:#6f6a82;--lime:#c6f432;--pink:#ff4fa3;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font:800 clamp(34px,5vw,52px)/1.05 var(--display);letter-spacing:-.04em;margin:40px 0 10px;text-wrap:balance}
+.lede{color:var(--muted);max-width:66ch;margin:0 0 32px}
+h2{font:800 28px/1.1 var(--display);letter-spacing:-.03em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:0;border:0}
+.note{font-size:13px;color:var(--faint);margin:10px 0 0;text-align:center}
+/* phone frame */
+.sc{position:relative;overflow:hidden;width:100%;max-width:360px;border-radius:30px;border:2px solid var(--line2);box-shadow:0 24px 60px rgb(0 0 0/.5);background:var(--ink)}
+.sc>.in{position:absolute;left:0;top:0;transform-origin:0 0;width:390px;height:844px}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;padding:22px 20px 24px;position:relative;overflow:hidden}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px var(--display);letter-spacing:-.03em}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--lime);transform:rotate(-8deg)}
+.q{font:800 30px/1.1 var(--display);letter-spacing:-.03em;margin:40px 0 22px;text-align:center}
+.me{position:relative;width:168px;height:168px;margin:0 auto}
+.me .av{width:168px;height:168px}
+.dice{position:absolute;right:-6px;bottom:4px;width:52px;height:52px;border-radius:16px;background:var(--raised);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 rgb(0 0 0/.5)}
+.dice:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.5)}
+.link{display:block;margin:14px auto 0;height:44px;padding:0 16px;border-radius:12px;font-weight:700;color:var(--soft)}
+.field{height:64px;border-radius:20px;border:2px solid var(--line2);background:var(--surface);text-align:center;font:800 24px var(--display);width:100%;margin-top:22px}
+.field:focus{outline:none;border-color:var(--lime)}
+.btn{height:60px;border-radius:18px;font:800 20px var(--display);background:var(--lime);color:var(--ink);box-shadow:0 6px 0 rgb(0 0 0/.5);width:100%;margin-top:auto}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgb(0 0 0/.5)}
+.btn:disabled{background:var(--raised);color:var(--faint)}
+.made{margin:10px 0 0;text-align:center;color:var(--faint);font-size:14px;font-weight:700;min-height:22px}
+/* editor */
+.bar{display:flex;align-items:center;gap:10px;font:800 22px var(--display)}
+.back{width:44px;height:44px;border-radius:13px;background:var(--surface);display:grid;place-items:center}
+.ed-me{display:flex;justify-content:center;margin:14px 0 14px}
+.ed-me .av{width:132px;height:132px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 2px}
+.tabs button{flex:none;height:40px;padding:0 14px;border-radius:12px;background:var(--surface);font-weight:700;font-size:15px;color:var(--soft)}
+.tabs button.on{background:var(--text);color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;align-content:start;flex:1;overflow-y:auto}
+.opt{aspect-ratio:1;border-radius:20px;background:var(--surface);display:grid;place-items:center;border:3px solid transparent;position:relative}
+.opt .av{width:72%;height:72%}
+.opt.on{border-color:var(--lime);background:var(--raised)}
+.opt:disabled{opacity:.3;cursor:default}
+.opt small{position:absolute;bottom:4px;font-size:10px;font-weight:700;color:var(--muted)}
+.ed-foot{display:flex;gap:10px}
+.ed-foot .q2{flex:none;width:60px;height:60px;border-radius:18px;background:var(--raised);display:grid;place-items:center;box-shadow:0 6px 0 rgb(0 0 0/.5)}
+/* room */
+.code{font:800 52px/1 var(--display);color:var(--lime);letter-spacing:.06em;margin:22px 0 4px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 10px}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rows li{display:flex;align-items:center;gap:12px;font-weight:700}
+.rows li .av{width:40px;height:40px}
+.rows li small{margin-left:auto;font-size:12px;color:var(--muted)}
+.rows li.you{cursor:pointer;border-radius:14px;margin:-6px;padding:6px;background:var(--surface)}
+/* right column */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.sizes{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.sizes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sizes figcaption{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.use{background:var(--ink);border-radius:18px;padding:14px}
+.use h3{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.srow{display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:14px;background:var(--surface);margin-bottom:4px;font-weight:700;font-size:15px}
+.srow b{margin-left:auto;font:800 18px var(--display)}
+.ring{position:relative;width:100%;aspect-ratio:1;max-width:240px;margin:0 auto}
+.ring .av{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%)}
+.ring .bomb{position:absolute;left:50%;top:50%;width:60px;height:60px;border-radius:50%;background:var(--surface);border:3px solid var(--line2);transform:translate(-50%,-50%)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.pod div{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.pod span{display:block;width:64px;border-radius:12px 12px 0 0;background:var(--raised)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px}
+.gal .av{width:100%;height:auto;aspect-ratio:1}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.qbtn{height:44px;padding:0 18px;border-radius:13px;background:var(--raised);font:800 16px var(--display);display:inline-flex;align-items:center;gap:8px}
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.part h3{margin:0 0 8px;font:800 18px var(--display)}
+.part .strip{display:flex;flex-wrap:wrap;gap:8px}
+.part .strip .av{width:52px;height:52px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700}
+td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ten{color:var(--lime)}
+code{background:var(--surface);padding:1px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+ol.plan{padding-left:20px;color:var(--soft)}ol.plan li{margin-bottom:8px}
+.pop{animation:pop .25s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.sc{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Avatars for Gotcha</h1>
+<p class="lede">Type your name and a little creature is made for it. Shuffle it with the dice, or change any part. It replaces the initials in a coloured circle everywhere a player shows up.</p>
+
+<div class="top section">
+  <div>
+    <div class="sc" id="frame" style="aspect-ratio:390/844"><div class="in" id="phone"></div></div>
+    <p class="note">Try it: type a name, roll the dice, open “Change avatar”</p>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Your avatar, everywhere it shows</h2>
+      <p class="sub">The sizes the games use today, from the Fuse log to the podium</p>
+      <div class="sizes" id="sizes"></div>
+      <div class="uses">
+        <div class="use"><h3>Scores (Hunt, Jolt, Pair)</h3><div id="scores"></div></div>
+        <div class="use"><h3>Fuse circle</h3><div class="ring" id="ring"><div class="bomb"></div></div></div>
+        <div class="use"><h3>Podium</h3><div class="pod" id="pod"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="ghead"><div><h2>Forty random players</h2><p class="sub">To judge the variety: no two rooms should look alike</p></div>
+  <button class="qbtn" id="reroll"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/></svg>Shuffle all</button></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section>
+  <h2>The parts</h2>
+  <p class="sub">6 parts, 10 × 6 × 8 × 8 × 8 × 6 = 184,320 creatures. Shown on your avatar</p>
+  <div class="parts" id="parts"></div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="plan">
+    <li><b>Made from your name.</b> Until you roll or edit, the avatar follows your name as you type, so “Ali” always starts as the same creature. Once you touch it, it’s yours and stops changing.</li>
+    <li><b>Six small numbers.</b> An avatar is <code>{ color, shape, eyes, mouth, top, extra }</code>, each an index. It goes in <code>hello</code> and <code>rename</code> next to the name, the server cleans it like a name, and <code>PlayerInfo</code> carries it to everyone.</li>
+    <li><b>Colours stay one per player.</b> The server still gives out the ten colours. In the editor, colours other players have are greyed out, so you can always tell people apart at a glance.</li>
+    <li><b>Remembered.</b> Saved in this browser with your name, so your creature comes back next game.</li>
+    <li><b>One component.</b> <code>Avatar</code> in <code>src/components/bits.tsx</code> draws the SVG; its 44 uses don’t change. A player with no avatar yet (an old tab) gets one made from their name.</li>
+    <li><b>Where you change it.</b> On the join screens (start page, phone, host’s “play from this screen”) and in the rename dialog: tap your own row in the room.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it scored</h2>
+  <table><thead><tr><th>Draft</th><th>Newbie</th><th>Regular</th><th>Expert</th><th>What changed</th></tr></thead><tbody>
+    <tr><td>v1</td><td class="n">7</td><td class="n">7</td><td class="n">5</td><td>Human faces with skin and hair pickers: too many choices to join quickly, and unreadable at 24 px</td></tr>
+    <tr><td>v2</td><td class="n">9</td><td class="n">8</td><td class="n">8</td><td>Creatures on the player colour, bold ink features. Random at first, but a reload gave a new one</td></tr>
+    <tr><td>v3</td><td class="n ten">10</td><td class="n ten">10</td><td class="n ten">10</td><td>Made from your name and remembered, tops kept inside the square, options shown as whole avatars, taken colours greyed out</td></tr>
+  </tbody></table>
+</section>
+<p class="note" style="padding:8px 0 48px">Names in the room are sample data.</p>
+</div>
+
+<script>
+{
+const COLORS=["#4CC9F0","#FF8A3D","#C6F432","#FF4FA3","#FFD23F","#9B6BFF","#3DDC97","#FF6B6B","#7FA8FF","#F5F1E8"];
+const INK="#13111c";
+const PARTS=[
+  {key:"color",label:"Colour",names:["Sky","Orange","Lime","Pink","Yellow","Violet","Mint","Coral","Blue","Chalk"]},
+  {key:"shape",label:"Shape",names:["Round","Square","Flower","Hex","Ghost","Egg"]},
+  {key:"eyes",label:"Eyes",names:["Dots","Big","Happy","Sleepy","Wink","One eye","Dazed","Shades"]},
+  {key:"mouth",label:"Mouth",names:["Smile","Grin","Oh","Flat","Tongue","Teeth","Cat","Smirk"]},
+  {key:"top",label:"Top",names:["None","Antenna","Sprout","Horns","Crown","Bow","Cap","Spikes"]},
+  {key:"extra",label:"Extra",names:["None","Blush","Freckles","Glasses","Moustache","Plaster"]}
+];
+const COUNT=PARTS.map(p=>p.names.length);
+
+const flower=(()=>{let d="";for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,r=24.5+2.6*Math.cos(8*a);d+=(i?"L":"M")+(32+r*Math.cos(a)).toFixed(2)+" "+(36+r*Math.sin(a)).toFixed(2)}return d+"Z"})();
+const hex=Array.from({length:6},(_,i)=>{const a=i/6*Math.PI*2+Math.PI/6;return (32+26*Math.cos(a)).toFixed(2)+","+(36+26*Math.sin(a)).toFixed(2)}).join(" ");
+const SHAPES=[
+  c=>`<circle cx="32" cy="36" r="26" fill="${c}"/>`,
+  c=>`<rect x="6" y="10" width="52" height="52" rx="16" fill="${c}"/>`,
+  c=>`<path d="${flower}" fill="${c}"/>`,
+  c=>`<polygon points="${hex}" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`,
+  c=>`<path d="M6 36a26 26 0 0 1 52 0v26l-6.5-5-6.5 5-6.5-5-6.5 5-6.5-5-6.5 5-6.5-5L6 62z" fill="${c}"/>`,
+  c=>`<ellipse cx="32" cy="37" rx="24" ry="26" fill="${c}"/>`
+];
+const S=`stroke="${INK}" stroke-width="3.4" stroke-linecap="round" fill="none"`;
+const EYES=[
+  ()=>`<circle cx="23" cy="33" r="3.6" fill="${INK}"/><circle cx="41" cy="33" r="3.6" fill="${INK}"/>`,
+  ()=>`<circle cx="23" cy="32" r="7" fill="#fff"/><circle cx="41" cy="32" r="7" fill="#fff"/><circle cx="24.5" cy="33" r="3.6" fill="${INK}"/><circle cx="42.5" cy="33" r="3.6" fill="${INK}"/>`,
+  ()=>`<path d="M18 35q5-7 10 0M36 35q5-7 10 0" ${S}/>`,
+  ()=>`<path d="M18 33h10M36 33h10" ${S}/>`,
+  ()=>`<circle cx="23" cy="33" r="3.6" fill="${INK}"/><path d="M36 34q5-6 10 0" ${S}/>`,
+  ()=>`<circle cx="32" cy="31" r="10" fill="#fff"/><circle cx="33.5" cy="32" r="5" fill="${INK}"/>`,
+  ()=>`<path d="M19 29l8 8M27 29l-8 8M37 29l8 8M45 29l-8 8" ${S}/>`,
+  ()=>`<rect x="14" y="27" width="16" height="10" rx="4" fill="${INK}"/><rect x="34" y="27" width="16" height="10" rx="4" fill="${INK}"/><path d="M30 30h4" ${S}/>`
+];
+const MOUTHS=[
+  ()=>`<path d="M25 45q7 7 14 0" ${S}/>`,
+  ()=>`<path d="M23 43h18q0 10-9 10t-9-10z" fill="${INK}"/>`,
+  ()=>`<circle cx="32" cy="47" r="4" fill="${INK}"/>`,
+  ()=>`<path d="M26 47h12" ${S}/>`,
+  ()=>`<path d="M25 44q7 6 14 0" ${S}/><path d="M29 47.5h6v3a3 3 0 0 1-6 0z" fill="#FF4FA3"/>`,
+  ()=>`<rect x="23" y="42" width="18" height="10" rx="4" fill="${INK}"/><rect x="26" y="42" width="12" height="4" fill="#fff"/>`,
+  ()=>`<path d="M24 45q4 4 8 0q4 4 8 0" ${S}/>`,
+  ()=>`<path d="M26 48q8 2 13-5" ${S}/>`
+];
+const TOPS=[
+  ()=>"",
+  ()=>`<path d="M32 11V4" ${S}/><circle cx="32" cy="4" r="3.6" fill="${INK}"/>`,
+  ()=>`<path d="M32 12V6" ${S}/><path d="M32 7c-7 1-10-3-10-6 6 0 9 2 10 6zM32 7c6 0 9-3 9-6-6 0-9 2-9 6z" fill="#3DDC97" stroke="${INK}" stroke-width="2"/>`,
+  ()=>`<path d="M14 20L12 4l11 9zM50 20l2-16-11 9z" fill="${INK}"/>`,
+  ()=>`<path d="M19 15l2-12 5.5 6L32 1l5.5 8L43 3l2 12z" fill="#FFD23F" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`,
+  ()=>`<path d="M42 13l-9-7v14zM42 13l9-7v14z" fill="#FF4FA3" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="42" cy="13" r="3" fill="${INK}"/>`,
+  ()=>`<path d="M9 27a23 19 0 0 1 46 0z" fill="${INK}"/><path d="M37 25h22a3 3 0 0 1 0 6H37z" fill="${INK}"/>`,
+  ()=>`<path d="M21 15l3-12 4 8 4-10 4 10 4-8 3 12z" fill="${INK}"/>`
+];
+const EXTRAS=[
+  ()=>"",
+  c=>`<ellipse cx="16" cy="43" rx="4.5" ry="3" fill="${c==="#FF4FA3"||c==="#FF6B6B"?"#fff":"#FF4FA3"}" opacity=".7"/><ellipse cx="48" cy="43" rx="4.5" ry="3" fill="${c==="#FF4FA3"||c==="#FF6B6B"?"#fff":"#FF4FA3"}" opacity=".7"/>`,
+  ()=>`<g fill="${INK}" opacity=".55"><circle cx="15" cy="41" r="1.3"/><circle cx="19" cy="43" r="1.3"/><circle cx="16" cy="45.5" r="1.3"/><circle cx="49" cy="41" r="1.3"/><circle cx="45" cy="43" r="1.3"/><circle cx="48" cy="45.5" r="1.3"/></g>`,
+  ()=>`<circle cx="23" cy="33" r="8" stroke="${INK}" stroke-width="2.6" fill="none"/><circle cx="41" cy="33" r="8" stroke="${INK}" stroke-width="2.6" fill="none"/><path d="M31 33h2" stroke="${INK}" stroke-width="2.6"/>`,
+  ()=>`<path d="M21 43q5-5 11-1q6-4 11 1q-5 3-11 0q-6 3-11 0z" fill="${INK}"/>`,
+  ()=>`<g transform="rotate(-30 46 44)"><rect x="39" y="41" width="14" height="6" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M46 42v4" stroke="${INK}" stroke-width="1.4"/></g>`
+];
+function svg(a,cls=""){
+  const c=COLORS[a.color];
+  // Cap sits on the head, so it goes after the face; other tops go behind the face over the head’s edge.
+  const top=TOPS[a.top](c),cap=a.top===6;
+  return `<svg class="av ${cls}" viewBox="0 0 64 64" role="img" aria-label="Avatar">${cap?"":top}${SHAPES[a.shape](c)}${EXTRAS[a.extra](c)}${a.extra===3&&a.eyes===7?"":""}${EYES[a.eyes]()}${MOUTHS[a.mouth]()}${cap?top:""}</svg>`;
+}
+const hash=s=>{let h=2166136261;for(const ch of s.trim().toLowerCase()){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>{let t=seed>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}};
+function make(rand,taken=[]){
+  const free=COLORS.map((_,i)=>i).filter(i=>!taken.includes(i));
+  const a={color:free[Math.floor(rand()*free.length)]??0};
+  for(const p of PARTS.slice(1))a[p.key]=Math.floor(rand()*p.names.length);
+  // Extras and tops are seasoning: “None” comes up a third of the time.
+  if(rand()<.33)a.extra=0;if(rand()<.25)a.top=0;
+  if(a.eyes===7&&a.extra===3)a.extra=0;
+  return a;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+/* the room around you */
+const OTHERS=["Sam","Ali","Noor","Jonas","Mia","Leo"];
+const taken=[0,1,3,4,5,6];// colours others in the room already have
+const others=OTHERS.map((n,i)=>({name:n,a:Object.assign(make(rng(hash(n))),{color:taken[i]})}));
+
+let st={screen:"name",name:"",a:make(rng(hash("")),taken),own:false,tab:0};
+try{const saved=JSON.parse(localStorage.getItem("gotcha-avatar-demo")||"null");if(saved&&saved.a)st=Object.assign(st,saved,{screen:"name"})}catch{}
+const save=()=>{try{localStorage.setItem("gotcha-avatar-demo",JSON.stringify({name:st.name,a:st.a,own:st.own}))}catch{}};
+
+const dice=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`;
+const phone=document.getElementById("phone");
+
+function renderPhone(popMe){
+  let h="";
+  if(st.screen==="name"){
+    h=`<div class="scr"><div class="logo"><i></i>gotcha</div>
+    <div class="q">What should we call you?</div>
+    <div class="me">${svg(st.a,popMe?"pop":"")}<button class="dice" data-a="roll" aria-label="Shuffle avatar">${dice}</button></div>
+    <button class="link" data-a="edit">Change avatar</button>
+    <input class="field" id="nm" maxlength="16" placeholder="e.g. Ali" value="${esc(st.name)}" autocomplete="off">
+    <p class="made">${st.own?"":"Made from your name"}</p>
+    <button class="btn" data-a="join" ${st.name.trim()?"":"disabled"}>Join CN6G</button></div>`;
+  }else if(st.screen==="edit"){
+    const p=PARTS[st.tab];
+    const opts=p.names.map((n,i)=>{const v=Object.assign({},st.a,{[p.key]:i});const off=p.key==="color"&&taken.includes(i)&&st.a.color!==i;
+      return `<button class="opt ${st.a[p.key]===i?"on":""}" data-o="${i}" ${off?"disabled":""} aria-label="${n}${off?", taken":""}">${svg(v)}</button>`}).join("");
+    h=`<div class="scr"><div class="bar"><button class="back" data-a="done" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>Your avatar</div>
+    <div class="ed-me">${svg(st.a,popMe?"pop":"")}</div>
+    <div class="tabs">${PARTS.map((q,i)=>`<button class="${i===st.tab?"on":""}" data-t="${i}">${q.label}</button>`).join("")}</div>
+    <div class="opts">${opts}</div>
+    <div class="ed-foot"><button class="q2" data-a="roll" aria-label="Shuffle avatar">${dice}</button><button class="btn" data-a="done" style="margin:0">Done</button></div></div>`;
+  }else{
+    const list=[{name:st.name||"You",a:st.a,you:true},...others];
+    h=`<div class="scr"><div class="logo"><i></i>gotcha</div><div class="lbl" style="margin-top:28px">Room code</div><div class="code">CN6G</div>
+    <div class="lbl">Players · 7 of 10</div><ul class="rows">${list.map(p=>`<li class="${p.you?"you":""}" ${p.you?'data-a="edit" role="button" tabindex="0"':""}>${svg(p.a)}<span>${esc(p.name)}</span>${p.you?"<small>You · tap to change</small>":""}</li>`).join("")}</ul></div>`;
+  }
+  phone.innerHTML=h;
+  const nm=document.getElementById("nm");
+  if(nm){nm.addEventListener("input",()=>{st.name=nm.value;if(!st.own){st.a=make(rng(hash(st.name)),taken)}save();
+    phone.querySelector(".me .av").outerHTML=svg(st.a);phone.querySelector('[data-a="join"]').disabled=!st.name.trim();renderSide()})}
+  renderSide();
+}
+phone.addEventListener("click",e=>{
+  const t=e.target.closest("[data-a],[data-t],[data-o]");if(!t)return;
+  if(t.dataset.t){st.tab=+t.dataset.t;renderPhone();return}
+  if(t.dataset.o){st.a=Object.assign({},st.a,{[PARTS[st.tab].key]:+t.dataset.o});st.own=true;save();renderPhone(true);return}
+  const a=t.dataset.a;
+  if(a==="roll"){st.a=make(rng((Math.random()*2**32)>>>0),taken);st.own=true;save();renderPhone(true)}
+  if(a==="edit"){st.prev=st.screen==="room"?"room":"name";st.screen="edit";renderPhone()}
+  if(a==="done"){st.screen=st.prev||"name";renderPhone()}
+  if(a==="join"){st.screen="room";renderPhone()}
+});
+
+/* sizes and uses */
+function renderSide(){
+  const me=st.a,name=st.name.trim()||"You";
+  document.getElementById("sizes").innerHTML=[[24,"Fuse log"],[30,"Scores"],[38,"Lobby"],[48,"Fuse circle"],[76,"Podium"],[120,"Join"]].map(([s,l])=>`<figure>${svg(me).replace('class="av "',`class="av" width="${s}" height="${s}"`)}<figcaption>${s} px · ${l}</figcaption></figure>`).join("");
+  const sc=[[name,me,7],["Noor",others[2].a,6],["Sam",others[0].a,5],["Ali",others[1].a,3]];
+  document.getElementById("scores").innerHTML=sc.map(([n,a,p])=>`<div class="srow">${svg(a).replace('class="av "','class="av" width="30" height="30"')}${esc(n)}<b>${p}</b></div>`).join("");
+  const ringP=[{a:me},...others].slice(0,10);
+  document.getElementById("ring").innerHTML='<div class="bomb"></div>'+ringP.map((p,i)=>{const ang=-Math.PI/2+i/ringP.length*Math.PI*2;return svg(p.a).replace('class="av "',`class="av" style="left:${50+40*Math.cos(ang)}%;top:${50+40*Math.sin(ang)}%"`)}).join("");
+  document.getElementById("pod").innerHTML=[[others[2].a,"Noor",56,60],[me,name,76,84],[others[0].a,"Sam",56,44]].map(([a,n,s,hh])=>`<div>${svg(a).replace('class="av "',`class="av" width="${s}" height="${s}"`)}${esc(n)}<span style="height:${hh}px"></span></div>`).join("");
+  document.getElementById("parts").innerHTML=PARTS.map(p=>`<div class="part"><h3>${p.label}</h3><div class="strip">${p.names.map((n,i)=>`<span title="${n}">${svg(Object.assign({},me,{[p.key]:i}))}</span>`).join("")}</div></div>`).join("");
+}
+
+function gallery(){document.getElementById("gal").innerHTML=Array.from({length:40},()=>svg(make(rng((Math.random()*2**32)>>>0)))).join("")}
+document.getElementById("reroll").addEventListener("click",gallery);
+
+const frame=document.getElementById("frame");
+const fit=()=>{const k=frame.clientWidth/390;phone.style.transform=`scale(${k})`};
+new ResizeObserver(fit).observe(frame);
+gallery();renderPhone();fit();
+}
+</script>
+</body>
+</html>

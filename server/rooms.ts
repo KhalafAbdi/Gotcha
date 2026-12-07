@@ -1,5 +1,6 @@
 import { isRoomCode } from "../shared/code.ts";
-import { cleanName, maxChatLength, maxPlayers, playerColors, type ChatEntry, type ClientMessage, type Role, type RoomView, type ServerMessage } from "../shared/protocol.ts";
+import { cleanAvatar, cleanColor, lookFromName, type AvatarParts } from "../shared/avatar.ts";
+import { cleanName, maxChatLength, maxPlayers, playerColors, type ChatEntry, type ClientMessage, type LookWish, type Role, type RoomView, type ServerMessage } from "../shared/protocol.ts";
 import {
   applyDraw,
   chooseWord,
@@ -32,6 +33,7 @@ interface Member {
   id: string;
   name: string;
   color: string;
+  avatar: AvatarParts;
   leftAt?: number;
 }
 
@@ -95,7 +97,7 @@ function viewFor(room: Room, client: Client): RoomView {
   return {
     code: room.code,
     you: { role: client.role, playerId: client.playerId },
-    players: room.members.map(({ id, name, color }) => ({ id, name, color, connected: here.has(id) })),
+    players: room.members.map(({ id, name, color, avatar }) => ({ id, name, color, avatar, connected: here.has(id) })),
     settings: room.settings,
     game: room.game ? sketchView(room.game, client.playerId) : null,
     play: room.play ? { id: room.play.id, view: room.play.rules.view(room.play.state, client.playerId, { now: Date.now() }) } : null,
@@ -213,7 +215,7 @@ function hello(rooms: Map<string, Room>, ws: Socket, msg: Extract<ClientMessage,
     const client: Client = { ws, room, role: "screen", playerId: null, lastChat: 0 };
     room.clients.add(client);
     if (msg.player) {
-      const member = claimMember(room, msg.player.playerId, cleanName(msg.player.name));
+      const member = claimMember(room, msg.player.playerId, cleanName(msg.player.name), msg.player);
       if (typeof member === "string") fail(ws, member);
       else link(client, member);
     }
@@ -226,7 +228,7 @@ function hello(rooms: Map<string, Room>, ws: Socket, msg: Extract<ClientMessage,
     fail(ws, `No room called ${code}`, true);
     return null;
   }
-  const member = claimMember(room, msg.playerId, cleanName(msg.name));
+  const member = claimMember(room, msg.playerId, cleanName(msg.name), msg);
   if (typeof member === "string") {
     fail(ws, member, true);
     return null;
@@ -239,8 +241,16 @@ function hello(rooms: Map<string, Room>, ws: Socket, msg: Extract<ClientMessage,
   return client;
 }
 
+/** The colour this player asked for if nobody else has it, else the one they have, else a free one. */
+function pickColor(room: Room, want: string | null, member?: Member): string {
+  const taken = new Set(room.members.filter((m) => m !== member).map((m) => m.color));
+  if (want && !taken.has(want)) return want;
+  if (member && !taken.has(member.color)) return member.color;
+  return playerColors.find((c) => !taken.has(c)) ?? playerColors[room.members.length % playerColors.length];
+}
+
 /** The member with this id, or with this name if they've been away, or a new one. A string is why not. */
-function claimMember(room: Room, playerId: unknown, name: string): Member | string {
+function claimMember(room: Room, playerId: unknown, name: string, wish: LookWish = {}): Member | string {
   const known = room.members.find((m) => m.id === playerId);
   if (known) return known;
   if (!name) return "Pick a name first";
@@ -249,9 +259,8 @@ function claimMember(room: Room, playerId: unknown, name: string): Member | stri
   if (same && here.has(same.id)) return `Someone here is already called ${same.name}`;
   if (same) return same;
   if (room.members.length >= maxPlayers) return `This room is full. It takes ${maxPlayers} players`;
-  const taken = new Set(room.members.map((m) => m.color));
-  const color = playerColors.find((c) => !taken.has(c)) ?? playerColors[room.members.length % playerColors.length];
-  const member = { id: crypto.randomUUID(), name, color };
+  const avatar = cleanAvatar(wish.avatar) ?? lookFromName(name).avatar;
+  const member = { id: crypto.randomUUID(), name, color: pickColor(room, cleanColor(wish.color)), avatar };
   room.members.push(member);
   return member;
 }
@@ -275,7 +284,7 @@ function handle(client: Client, msg: ClientMessage) {
     switch (msg.t) {
       case "play": {
         if (client.playerId) return;
-        const member = claimMember(room, null, cleanName(msg.name));
+        const member = claimMember(room, null, cleanName(msg.name), msg);
         if (typeof member === "string") return fail(client.ws, member);
         link(client, member);
         return broadcast(room);
@@ -335,6 +344,8 @@ function handle(client: Client, msg: ClientMessage) {
     const taken = room.members.find((m) => m !== member && m.name.toLowerCase() === name.toLowerCase());
     if (taken) return fail(client.ws, `Someone here is already called ${taken.name}`);
     member.name = name;
+    member.avatar = cleanAvatar(msg.avatar) ?? member.avatar;
+    member.color = pickColor(room, cleanColor(msg.color), member);
     for (const other of room.clients) if (other.playerId === member.id) send(other.ws, { t: "joined", playerId: member.id, name });
     return broadcast(room);
   }

@@ -1,3 +1,4 @@
+import { cleanAvatar, cleanColor, type AvatarParts, type Look } from "../shared/avatar.ts";
 import { randomCode } from "../shared/code.ts";
 
 export { cleanCode, codeLength, isRoomCode } from "../shared/code.ts";
@@ -24,6 +25,9 @@ export function hostKeyFor(code: string): string | null {
 export interface Identity {
   playerId: string | null;
   name: string;
+  /** How they asked to look when they joined. */
+  avatar?: AvatarParts;
+  color?: string;
 }
 
 export function savedIdentity(code: string): Identity | null {
@@ -46,4 +50,27 @@ export function forgetIdentity(code: string): void {
 
 export function lastName(): string {
   return localStorage.getItem(nameKey) ?? "";
+}
+
+const lookKey = "gotcha-look";
+
+/** The avatar you made last time, or null when yours still follows your name. */
+export function lastLook(): Look | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(lookKey) ?? "null") as { avatar?: unknown; color?: unknown } | null;
+    const avatar = cleanAvatar(raw?.avatar);
+    const color = cleanColor(raw?.color);
+    return avatar && color ? { avatar, color } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLook(look: Look | null): void {
+  try {
+    if (look) localStorage.setItem(lookKey, JSON.stringify(look));
+    else localStorage.removeItem(lookKey);
+  } catch {
+    // Private mode: it just won’t be remembered.
+  }
 }

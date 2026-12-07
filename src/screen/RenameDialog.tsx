@@ -1,24 +1,27 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { lookFromName, sameAvatar, type Look } from "../../shared/avatar.ts";
 import { maxNameLength, type PlayerInfo } from "../../shared/protocol.ts";
+import { AvatarMaker } from "../components/AvatarPicker";
 import { GameIcon } from "../components/GameIcon";
 
 interface Props {
-  current: string;
+  current: PlayerInfo;
   /** Everyone else in the room, to catch a name that’s taken before sending it. */
   others: PlayerInfo[];
-  onSave: (name: string) => void;
+  onSave: (name: string, look: Look) => void;
   onClose: () => void;
 }
 
-/** Change the name you already have in this room. */
+/** Change the name and avatar you already have in this room. */
 export function RenameDialog({ current, others, onSave, onClose }: Props) {
-  const [name, setName] = useState(current);
+  const [name, setName] = useState(current.name);
+  const [look, setLook] = useState<Look>({ avatar: current.avatar ?? lookFromName(current.name).avatar, color: current.color });
   const [tried, setTried] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const clean = name.trim().replace(/\s+/g, " ");
   const taken = others.find((p) => p.name.toLowerCase() === clean.toLowerCase());
   const problem = !clean ? "Pick a name" : taken ? `Someone here is already called ${taken.name}` : null;
-  const changed = clean !== current;
+  const changed = clean !== current.name || look.color !== current.color || !sameAvatar(look.avatar, current.avatar);
 
   useEffect(() => {
     input.current?.focus();
@@ -32,7 +35,7 @@ export function RenameDialog({ current, others, onSave, onClose }: Props) {
     e.preventDefault();
     setTried(true);
     if (problem || !changed) return;
-    onSave(clean);
+    onSave(clean, look);
   }
 
   return (
@@ -40,12 +43,13 @@ export function RenameDialog({ current, others, onSave, onClose }: Props) {
       <form className="sheet rename-sheet" role="dialog" aria-modal="true" aria-labelledby="rename-title" onSubmit={submit}>
         <header className="sheet-head">
           <div className="sheet-titles">
-            <h2 id="rename-title">Your name</h2>
+            <h2 id="rename-title">You</h2>
           </div>
-          <button type="button" className="icon-btn" aria-label="Close Your name" onClick={onClose}>
+          <button type="button" className="icon-btn" aria-label="Close You" onClick={onClose}>
             <GameIcon path="M6 6l12 12M18 6L6 18" size={22} />
           </button>
         </header>
+        <AvatarMaker look={look} fromName={false} taken={others.map((p) => p.color)} size={112} onChange={setLook} />
         <div className="rename-field">
           <label htmlFor="rename" className="label">
             What should we call you?

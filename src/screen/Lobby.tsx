@@ -1,12 +1,13 @@
 import { Suspense, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { maxNameLength, maxPlayers, type RoomView } from "../../shared/protocol.ts";
+import { AvatarMaker, useLook } from "../components/AvatarPicker";
 import { Avatar } from "../components/bits";
 import { GameIcon } from "../components/GameIcon";
 import { Logo } from "../components/Logo";
 import { gameModes, games, type Game, type GameMode } from "../games";
 import type { useRoom } from "../net";
-import { lastName, roomUrl } from "../room";
+import { lastName, roomUrl, saveLook } from "../room";
 import { SketchSetup } from "../sketch/SketchSetup";
 import { GameInfo } from "./GameInfo";
 import { RenameDialog } from "./RenameDialog";
@@ -33,11 +34,12 @@ export function Lobby({ room, view, say }: Props) {
   const players = view.players;
   const empty = Math.max(0, 3 - players.length);
   const [name, setName] = useState(lastName);
+  const look = useLook(name);
   const me = view.you.playerId;
 
   function play(e: FormEvent) {
     e.preventDefault();
-    if (name.trim()) room.send({ t: "play", name: name.trim() });
+    if (name.trim()) room.send({ t: "play", name: name.trim(), avatar: look.look.avatar, color: look.look.color });
   }
 
   const pickersOf = (id: string) => players.filter((p) => p.connected && view.wishes[p.id] === id);
@@ -86,9 +88,15 @@ export function Lobby({ room, view, say }: Props) {
             <ul className="players">
               {players.map((p) => (
                 <li key={p.id} className={p.connected ? "player" : "player player-away"}>
-                  <Avatar player={p} />
                   {p.id === me ? (
-                    <button type="button" className="player-name-btn" aria-label={`${p.name}, change your name`} title="Change your name" onClick={() => setRenaming(true)}>
+                    <button type="button" className="player-avatar-btn" aria-label="Change your avatar" onClick={() => setRenaming(true)}>
+                      <Avatar player={p} />
+                    </button>
+                  ) : (
+                    <Avatar player={p} />
+                  )}
+                  {p.id === me ? (
+                    <button type="button" className="player-name-btn" aria-label={`${p.name}, change your name or avatar`} title="Change your name or avatar" onClick={() => setRenaming(true)}>
                       {p.name}
                     </button>
                   ) : (
@@ -112,6 +120,7 @@ export function Lobby({ room, view, say }: Props) {
 
           {me || !host ? null : (
             <form className="screen-play" onSubmit={play}>
+              <AvatarMaker look={look.look} fromName={look.fromName} taken={players.map((p) => p.color)} size={88} onChange={look.change} />
               <label htmlFor="screen-name" className="label">
                 Playing too? Your name
               </label>
@@ -164,9 +173,14 @@ export function Lobby({ room, view, say }: Props) {
                   </span>
                   {pickersOf(game.id).length ? (
                     <span className="tile-picks" aria-label={`Picked by ${pickersOf(game.id).map((p) => p.name).join(", ")}`}>
-                      {pickersOf(game.id).map((p) => (
+                      {(pickersOf(game.id).length > 3 ? pickersOf(game.id).slice(0, 2) : pickersOf(game.id)).map((p) => (
                         <Avatar key={p.id} player={p} size={32} />
                       ))}
+                      {pickersOf(game.id).length > 3 ? (
+                        <span className="avatar tile-picks-more" style={{ width: 32, height: 32 }} aria-hidden="true">
+                          +{pickersOf(game.id).length - 2}
+                        </span>
+                      ) : null}
                     </span>
                   ) : null}
                 </button>
@@ -176,13 +190,14 @@ export function Lobby({ room, view, say }: Props) {
         </main>
       </div>
 
-      {renaming && me ? (
+      {renaming && me && players.some((p) => p.id === me) ? (
         <RenameDialog
-          current={players.find((p) => p.id === me)?.name ?? ""}
+          current={players.find((p) => p.id === me)!}
           others={players.filter((p) => p.id !== me)}
           onClose={() => setRenaming(false)}
-          onSave={(newName) => {
-            room.send({ t: "rename", name: newName });
+          onSave={(newName, newLook) => {
+            room.send({ t: "rename", name: newName, avatar: newLook.avatar, color: newLook.color });
+            saveLook(newLook);
             setRenaming(false);
           }}
         />

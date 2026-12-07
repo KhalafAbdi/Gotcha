@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { maxNameLength } from "../../shared/protocol.ts";
+import { AvatarMaker, useLook } from "../components/AvatarPicker";
 import { LogoMark } from "../components/Logo";
 import { cleanCode, codeLength, lastName, markHost, newRoomCode, saveIdentity } from "../room";
 
@@ -9,6 +10,7 @@ export function Landing() {
   const [code, setCode] = useState("");
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState(lastName);
+  const me = useLook(name);
   const ready = code.length === codeLength;
 
   function makeRoom(event: FormEvent) {
@@ -17,7 +19,7 @@ export function Landing() {
     if (!clean) return;
     const room = newRoomCode();
     markHost(room);
-    saveIdentity(room, { playerId: null, name: clean });
+    saveIdentity(room, { playerId: null, name: clean, avatar: me.look.avatar, color: me.look.color });
     navigate(`/room/${room}`);
   }
 
@@ -41,6 +43,7 @@ export function Landing() {
           <label htmlFor="host-name" className="name-label">
             What should we call you?
           </label>
+          <AvatarMaker look={me.look} fromName={me.fromName} onChange={me.change} />
           <input
             id="host-name"
             className="name-input"
