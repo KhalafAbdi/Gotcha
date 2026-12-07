@@ -16,6 +16,7 @@ const loaders: Record<PlayId, () => Promise<{ screens: PlayScreens }>> = {
   hunt: () => import("./hunt"),
   jolt: () => import("./jolt"),
   pair: () => import("./pair"),
+  who: () => import("./who"),
 };
 
 function screensOf(id: PlayId): PlayScreens {

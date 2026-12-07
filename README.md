@@ -5,7 +5,7 @@
 Party games for a team in the same room, with no ads and no accounts. One person makes a room, everyone else joins
 from their own phone or laptop with a four-letter code, and the host picks what to play.
 
-2–10 players. Thirteen games:
+2–10 players. Fourteen games:
 
 | Game | Mode | Players | In one line |
 |---|---|---|---|
@@ -22,6 +22,7 @@ from their own phone or laptop with a four-letter code, and the host picks what 
 | Hunt | Versus | 2–10 | A number is called, tap it first |
 | Jolt | Versus | 2–10 | Wait for it, then tap |
 | Pair | Versus | 2–10 | One symbol matches, find it first |
+| Who’s who | Versus | 3–10 | Answer about you, guess who said it |
 
 ## How it works
 

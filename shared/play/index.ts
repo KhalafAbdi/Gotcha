@@ -10,6 +10,7 @@ import { nightfallRules } from "./nightfall.ts";
 import { oneWordRules } from "./one-word.ts";
 import { pairRules } from "./pair.ts";
 import { punchlineRules } from "./punchline.ts";
+import { whoRules } from "./who.ts";
 import type { GameRules, PlayId } from "./types.ts";
 
 // oxlint-disable-next-line no-explicit-any -- each game has its own state, settings and view
@@ -26,6 +27,7 @@ export const playRules: Record<PlayId, GameRules<any, any, any>> = {
   hunt: huntRules,
   jolt: joltRules,
   pair: pairRules,
+  who: whoRules,
 };
 
 export function isPlayId(id: unknown): id is PlayId {
