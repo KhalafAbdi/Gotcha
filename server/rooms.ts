@@ -249,6 +249,21 @@ function pickColor(room: Room, want: string | null, member?: Member): string {
   return playerColors.find((c) => !taken.has(c)) ?? playerColors[room.members.length % playerColors.length];
 }
 
+/**
+ * Frees the seat of someone who has been gone longer than the grace period and isn’t part of a game in progress,
+ * so a full room doesn’t stay full of people who left. True if a seat was freed.
+ */
+function freeSeat(room: Room): boolean {
+  const here = new Set(connectedIds(room));
+  const now = Date.now();
+  const inGame = JSON.stringify([room.game, room.play?.state ?? null]);
+  const gone = room.members.find((m) => !here.has(m.id) && (m.leftAt === undefined || now - m.leftAt >= graceMs) && !inGame.includes(m.id));
+  if (!gone) return false;
+  room.members.splice(room.members.indexOf(gone), 1);
+  room.wishes.delete(gone.id);
+  return true;
+}
+
 /** The member with this id, or with this name if they've been away, or a new one. A string is why not. */
 function claimMember(room: Room, playerId: unknown, name: string, wish: LookWish = {}): Member | string {
   const known = room.members.find((m) => m.id === playerId);
@@ -258,7 +273,7 @@ function claimMember(room: Room, playerId: unknown, name: string, wish: LookWish
   const same = room.members.find((m) => m.name.toLowerCase() === name.toLowerCase());
   if (same && here.has(same.id)) return `Someone here is already called ${same.name}`;
   if (same) return same;
-  if (room.members.length >= maxPlayers) return `This room is full. It takes ${maxPlayers} players`;
+  if (room.members.length >= maxPlayers && !freeSeat(room)) return `This room is full. It takes ${maxPlayers} players`;
   const avatar = cleanAvatar(wish.avatar) ?? lookFromName(name).avatar;
   const member = { id: crypto.randomUUID(), name, color: pickColor(room, cleanColor(wish.color)), avatar };
   room.members.push(member);
